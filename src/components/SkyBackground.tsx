@@ -31,8 +31,8 @@ export default function SkyBackground({ phase }: { phase: SkyPhase }) {
         ))}
       </div>
       <div className="sky-sun" />
-      <div className="sky-moon" />
       <div className="sky-clouds sky-clouds-back" />
+      <div className="sky-moon" />
       <div className="sky-clouds sky-clouds-front" />
     </div>
   );
