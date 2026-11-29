@@ -177,7 +177,7 @@ export const featured: FeaturedItem[] = [
     subtitle: "Streaming Platform",
     href: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
     image: "",
-    gradient: "from-slate-800 to-slate-950",
+    gradient: "from-rose-700 to-red-950",
   },
   {
     tag: "Web Development",
@@ -185,7 +185,7 @@ export const featured: FeaturedItem[] = [
     subtitle: "Cruise Planning Website",
     href: "https://planningourcruise.com",
     image: "",
-    gradient: "from-blue-950 to-slate-800",
+    gradient: "from-sky-600 to-blue-900",
   },
   {
     tag: "Frontend Development",
