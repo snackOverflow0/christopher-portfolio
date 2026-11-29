@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import Section from "./Section";
 import { involvement } from "../data/portfolio";
 
 // "Community & Involvement": filterable list of entries, plus an Events photo gallery.
@@ -23,11 +25,12 @@ export default function Involvement() {
   if (involvement.length === 0) return null;
 
   return (
-    <section id="involvement" className="py-10">
-      <h2 className="text-xl font-semibold text-fg">Community &amp; Involvement</h2>
-      <p className="mt-1 text-sm text-fg/60">
-        Hackathons, pitching competitions, and events that connect my work with the wider tech community.
-      </p>
+    <Section
+      id="involvement"
+      title="Community and involvement"
+      subtitle="Hackathons, pitching competitions and events outside the classroom."
+      count={involvement.length}
+    >
 
       {categories.length > 2 && (
         <div className="mt-4 flex flex-wrap gap-2">
@@ -48,9 +51,9 @@ export default function Involvement() {
         </div>
       )}
 
-      <div className="mt-6 divide-y divide-fg/10 border-t border-dashed border-fg/20">
+      <div className="divide-y divide-line">
         {shown.map((e) => (
-          <article key={e.title} className="flex flex-col gap-4 py-6 sm:flex-row">
+          <article key={e.title} className="flex flex-col gap-4 py-4 first:pt-0 sm:flex-row">
             {e.certificateImage && (
               <button
                 type="button"
@@ -96,8 +99,8 @@ export default function Involvement() {
       </div>
 
       {photos.length > 0 && (
-        <div className="mt-6" id="events">
-          <h3 className="text-lg font-semibold text-fg">Events</h3>
+        <div className="mt-5 border-t border-line pt-5" id="events">
+          <h3 className="text-[15px] font-medium text-muted">Event photos</h3>
           <p className="mt-1 text-sm text-fg/60">Photos from events, pitches, and moments outside the IDE.</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {photos.map((p) => (
@@ -114,7 +117,7 @@ export default function Involvement() {
         </div>
       )}
 
-      {lightbox && (
+      {lightbox && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -135,8 +138,9 @@ export default function Involvement() {
             className="max-h-[90vh] max-w-full rounded-lg object-contain"
             onClick={(ev) => ev.stopPropagation()}
           />
-        </div>
+        </div>,
+        document.body
       )}
-    </section>
+    </Section>
   );
 }

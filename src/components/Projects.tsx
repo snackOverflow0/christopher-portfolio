@@ -1,44 +1,68 @@
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
 import { projects, allProjectsHref } from "../data/portfolio";
 import type { Project } from "../types";
 
-function ProjectCard({ project }: { project: Project }) {
-  const { title, role, description, image, href, stack } = project;
-  return (
-    <article className="flex flex-col rounded-xl border border-dashed border-line p-2">
-      {/* Screenshot (falls back to a plain block until you add an image) */}
-      {image ? (
-        <img src={image} alt={title} className="aspect-[4/3] w-full rounded-lg object-cover object-top" />
-      ) : (
-        <div className="grid aspect-[4/3] place-items-center rounded-lg bg-card text-sm text-muted">Add screenshot</div>
-      )}
+const VISIBLE = 3;
 
-      <div className="flex-1 px-2 pb-3 pt-4">
-        <h3 className="text-xl font-medium">{title}</h3>
-        <p className="mt-1 text-sm font-semibold">{role}</p>
-        <p className="mt-2 text-sm/6 text-muted">{description}</p>
-        <div className="mt-4 flex gap-2 text-lg text-muted">
+// List rows with a thumbnail, like Marwie's client and personal projects.
+function ProjectRow({ project }: { project: Project }) {
+  const { title, role, description, image, href, stack } = project;
+  const src = image && !image.startsWith("/") && !image.startsWith("http") ? `/${image}` : image;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="group flex items-center gap-4 border-b border-line py-3 last:border-0 first:pt-0"
+    >
+      {src ? (
+        <img src={src} alt="" loading="lazy" className="h-12 w-20 shrink-0 rounded-lg border border-line object-cover object-top" />
+      ) : (
+        <div className="grid h-12 w-20 shrink-0 place-items-center rounded-lg border border-line bg-chip text-lg font-semibold text-soft">
+          {title.charAt(0)}
+        </div>
+      )}
+      <div className="min-w-0 flex-1">
+        <h3 className="flex items-center gap-1.5 text-[15px] font-semibold">
+          {title}
+          <ArrowUpRight className="size-3.5 text-soft opacity-0 transition group-hover:opacity-100" />
+        </h3>
+        <p className="line-clamp-2 text-sm text-muted">{description}</p>
+        <div className="mt-1.5 flex gap-2 text-sm text-soft">
           {stack.map((Icon, i) => <Icon key={i} />)}
         </div>
       </div>
-
-      <a href={href} className="mx-2 flex items-center justify-end gap-1 border-t border-dashed border-line py-3 font-mono text-[11px] uppercase tracking-[0.15em] text-muted hover:text-fg">
-        Visit site <ArrowUpRight className="size-3" />
-      </a>
-    </article>
+      <span className="hidden shrink-0 text-right text-sm text-soft sm:block">{role}</span>
+    </a>
   );
 }
 
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll ? projects : projects.slice(0, VISIBLE);
+  const hidden = projects.length - VISIBLE;
+
   return (
-    <Section id="projects" title="Projects">
-      <div className="grid gap-4 sm:grid-cols-3">
-        {projects.map((p) => <ProjectCard key={p.title} project={p} />)}
-      </div>
-      <div className="mt-8 text-center">
-        <a href={allProjectsHref} className="inline-flex items-center gap-3 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-white/90">
-          Explore All Projects <ChevronRight className="size-4" />
+    <Section id="projects" title="Projects" count={projects.length}>
+      {shown.map((p) => <ProjectRow key={p.title} project={p} />)}
+      <div className="mt-4 flex justify-center gap-2">
+        {hidden > 0 && (
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="rounded-full border border-line bg-chip px-4 py-1.5 text-sm hover:border-fg/30"
+          >
+            {showAll ? "Show less" : `+ ${hidden} more`}
+          </button>
+        )}
+        <a
+          href={allProjectsHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 rounded-full border border-line bg-chip px-4 py-1.5 text-sm hover:border-fg/30"
+        >
+          All on GitHub <ArrowUpRight className="size-3.5" />
         </a>
       </div>
     </Section>
