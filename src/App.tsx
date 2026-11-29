@@ -1,6 +1,8 @@
 import useSky from "./hooks/useSky";
 import useMotion from "./hooks/useMotion";
 import ScrollProgress from "./components/ScrollProgress";
+import CommandPalette from "./components/CommandPalette";
+import Toaster from "./components/Toaster";
 import SkyBackground from "./components/SkyBackground";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
@@ -45,6 +47,8 @@ export default function App() {
         </div>
       </main>
       <FloatingActions />
+      <CommandPalette onMode={setMode} />
+      <Toaster />
     </>
   );
 }
