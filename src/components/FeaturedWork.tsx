@@ -17,7 +17,7 @@ export default function FeaturedWork() {
           href={item.href}
           target="_blank"
           rel="noreferrer"
-          className={`group relative flex items-center justify-between gap-4 overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-br bg-cover bg-center p-5 text-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)] sm:p-6 ${item.gradient}`}
+          className={`shine group relative flex items-center justify-between gap-4 overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-br bg-cover bg-center p-5 text-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)] sm:p-6 ${item.gradient}`}
         >
           {item.image && <div className="absolute inset-0 bg-black/45" />}
           <div className="relative min-w-0">

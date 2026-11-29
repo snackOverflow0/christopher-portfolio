@@ -21,6 +21,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { profile, projects, involvement } from "../data/portfolio";
 import type { SkyMode, SkyPhase } from "../hooks/useSky";
 import { openPalette } from "./CommandPalette";
+import LiveStatus from "./LiveStatus";
 
 interface NavItem { label: string; href: string; icon: LucideIcon; count?: number; external?: boolean }
 
@@ -179,8 +180,8 @@ export default function Sidebar({ mode, phase, onMode }: Props) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between px-2 pb-1 pt-3 text-xs text-soft">
-        <span>{profile.location} · GMT+8</span>
+      <div className="flex items-center justify-between gap-2 px-2 pb-1 pt-3 text-xs text-soft">
+        <LiveStatus />
         <div className="flex items-center gap-1">
           <a href={`mailto:${profile.email}`} aria-label="Email" className="rounded-full border border-line p-1.5 hover:text-fg">
             <Mail className="size-3.5" />
