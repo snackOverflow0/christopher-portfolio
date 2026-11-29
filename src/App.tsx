@@ -1,11 +1,8 @@
 import useSky from "./hooks/useSky";
 import SkyBackground from "./components/SkyBackground";
-import { profile } from "./data/portfolio";
-
-import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
-import Community from "./components/Community";
 import Involvement from "./components/Involvement";
 import FeaturedWork from "./components/FeaturedWork";
 import Projects from "./components/Projects";
@@ -18,30 +15,30 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
 
-// The page is just the sections stacked in order. Reorder or remove lines to change the page.
+// Layout: sky behind everything, floating sidebar on the left, one column of sections.
+// Reorder or remove lines below to change the page.
 export default function App() {
-  const { phase, setMode } = useSky();
-  const theme = phase === "night" ? "dark" : "light";
-  const toggle = () => setMode(phase === "night" ? "day" : "night");
+  const { mode, phase, setMode } = useSky();
 
   return (
     <>
       <SkyBackground phase={phase} />
-      <Navbar theme={theme} onToggleTheme={toggle} logo={profile.initials} />
-      <main className="mx-auto max-w-[720px] px-5">
-        <Hero />
-        <Experience />
-        <Community />
-        <Involvement />
-        <FeaturedWork />
-        <Projects />
-        <Technologies />
-        <Certifications />
-        <Education />
-        <Hobbies />
-        <GitHubActivity />
-        <Contact />
-        <Footer />
+      <Sidebar mode={mode} phase={phase} onMode={setMode} />
+      <main className="lg:pl-[284px]">
+        <div className="mx-auto max-w-[680px] space-y-4 px-3 pb-10 pt-20 sm:px-5 lg:pt-12">
+          <Hero />
+          <FeaturedWork />
+          <Experience />
+          <Projects />
+          <Involvement />
+          <Technologies />
+          <Certifications />
+          <Education />
+          <Hobbies />
+          <GitHubActivity />
+          <Contact />
+          <Footer />
+        </div>
       </main>
       <FloatingActions />
     </>
