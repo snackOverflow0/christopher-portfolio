@@ -1,4 +1,6 @@
 import useSky from "./hooks/useSky";
+import useMotion from "./hooks/useMotion";
+import ScrollProgress from "./components/ScrollProgress";
 import SkyBackground from "./components/SkyBackground";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
@@ -19,9 +21,11 @@ import FloatingActions from "./components/FloatingActions";
 // Reorder or remove lines below to change the page.
 export default function App() {
   const { mode, phase, setMode } = useSky();
+  useMotion();
 
   return (
     <>
+      <ScrollProgress />
       <SkyBackground phase={phase} />
       <Sidebar mode={mode} phase={phase} onMode={setMode} />
       <main className="lg:pl-[284px]">

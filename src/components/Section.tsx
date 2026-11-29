@@ -14,7 +14,7 @@ interface Props {
 // Every section is a frosted card with a small heading row, like Marwie Ang's layout.
 export default function Section({ id, title, subtitle, count, action, children }: Props) {
   return (
-    <section id={id} className="glass scroll-mt-24 rounded-[20px] p-5 sm:p-6 lg:scroll-mt-6">
+    <section id={id} data-reveal data-spotlight className="glass scroll-mt-24 rounded-[20px] p-5 sm:p-6 lg:scroll-mt-6">
       <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
         <div>
           <h2 className="text-[15px] font-medium text-muted">{title}</h2>

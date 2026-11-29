@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
 import { projects, allProjectsHref } from "../data/portfolio";
@@ -7,7 +7,7 @@ import type { Project } from "../types";
 const VISIBLE = 3;
 
 // List rows with a thumbnail, like Marwie's client and personal projects.
-function ProjectRow({ project }: { project: Project }) {
+function ProjectRow({ project, index }: { project: Project; index: number }) {
   const { title, role, description, image, href, stack } = project;
   const src = image && !image.startsWith("/") && !image.startsWith("http") ? `/${image}` : image;
   return (
@@ -15,6 +15,8 @@ function ProjectRow({ project }: { project: Project }) {
       href={href}
       target="_blank"
       rel="noreferrer"
+      data-stagger
+      style={{ "--i": index } as CSSProperties}
       className="group flex items-center gap-4 border-b border-line py-3 last:border-0 first:pt-0"
     >
       {src ? (
@@ -46,7 +48,7 @@ export default function Projects() {
 
   return (
     <Section id="projects" title="Projects" count={projects.length}>
-      {shown.map((p) => <ProjectRow key={p.title} project={p} />)}
+      {shown.map((p, i) => <ProjectRow key={p.title} project={p} index={i} />)}
       <div className="mt-4 flex justify-center gap-2">
         {hidden > 0 && (
           <button

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { featured } from "../data/portfolio";
 
@@ -8,13 +9,14 @@ export default function FeaturedWork() {
 
   return (
     <div id="highlights" className="space-y-3">
-      {featured.slice(0, 2).map((item) => (
+      {featured.slice(0, 2).map((item, i) => (
         <a
           key={item.title}
+          data-reveal
+          style={{ ...(item.image ? { backgroundImage: `url(${item.image})` } : {}), "--delay": `${i * 90}ms` } as CSSProperties}
           href={item.href}
           target="_blank"
           rel="noreferrer"
-          style={item.image ? { backgroundImage: `url(${item.image})` } : undefined}
           className={`group relative flex items-center justify-between gap-4 overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-br bg-cover bg-center p-5 text-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)] sm:p-6 ${item.gradient}`}
         >
           {item.image && <div className="absolute inset-0 bg-black/45" />}

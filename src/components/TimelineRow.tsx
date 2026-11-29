@@ -4,7 +4,7 @@ interface Props { date: string; title: string; org?: string; place?: string }
 
 export default function TimelineRow({ date, title, org, place }: Props) {
   return (
-    <div className="border-b border-line py-3 last:border-0 last:pb-0 first:pt-0">
+    <div data-stagger className="border-b border-line py-3 last:border-0 last:pb-0 first:pt-0">
       <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 className="text-[15px]">
           <span className="font-semibold">{title}</span>
