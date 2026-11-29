@@ -24,6 +24,12 @@ export default function useMotion() {
         else io.observe(el);
       });
     observeAll();
+
+    // Links like /#backend: jump to the section once the page has rendered.
+    if (window.location.hash.length > 1) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target) window.setTimeout(() => target.scrollIntoView({ block: "start" }), 50);
+    }
     // Sections that mount later (e.g. after data loads) get picked up too.
     const mo = new MutationObserver(observeAll);
     mo.observe(document.body, { childList: true, subtree: true });
