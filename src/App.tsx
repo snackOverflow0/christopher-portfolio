@@ -10,6 +10,7 @@ import Experience from "./components/Experience";
 import Involvement from "./components/Involvement";
 import FeaturedWork from "./components/FeaturedWork";
 import Projects from "./components/Projects";
+import Backend from "./components/Backend";
 import Technologies from "./components/Technologies";
 import Certifications from "./components/Certifications";
 import Education from "./components/Education";
@@ -36,6 +37,7 @@ export default function App() {
           <FeaturedWork />
           <Experience />
           <Projects />
+          <Backend />
           <Involvement />
           <Technologies />
           <Certifications />

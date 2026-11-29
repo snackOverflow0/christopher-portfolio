@@ -27,6 +27,19 @@ export interface Certifications { main: Credential; training: Training[] }
 
 export interface Hobbies { text: string; tags: string[]; photos: string[] }
 
+/** A backend/API repository shown in the Backend engineering section. */
+export interface RepoProject {
+  name: string;          // GitHub repo name, used for the link
+  title: string;
+  description: string;
+  kind: "NestJS" | "Node.js";
+  language: "TypeScript" | "JavaScript" | "HTML";
+  tags: string[];
+}
+
+export interface LanguageStat { label: string; count: number; color: string }
+export interface GitHubStats { publicRepos: number; since: string; languages: LanguageStat[] }
+
 /** One entry in "Community & Involvement" (hackathon, pitching contest, talk, meetup...). */
 export interface EventPhoto { src: string; alt: string }
 export interface InvolvementEntry {
