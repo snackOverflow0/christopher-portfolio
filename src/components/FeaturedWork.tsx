@@ -1,45 +1,31 @@
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import Section from "./Section";
+import { ArrowRight } from "lucide-react";
 import { featured } from "../data/portfolio";
 
-// Accordion-style cards: the hovered card grows wide, the others shrink to slim strips.
+// Colored banner cards, like Marwie's "Out now" and course banners.
+// The first two items from `featured` in src/data/portfolio.ts are shown.
 export default function FeaturedWork() {
-  const [active, setActive] = useState(0);
+  if (featured.length === 0) return null;
 
   return (
-    <Section id="highlights" title="Featured Work">
-      <div className="flex h-72 gap-2">
-        {featured.map((item, i) => {
-          const isOpen = i === active;
-          return (
-            <a
-              key={item.title}
-              href={item.href}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              style={item.image ? { backgroundImage: `url(${item.image})` } : undefined}
-              className={`relative flex flex-col justify-end overflow-hidden rounded-2xl border border-line bg-cover bg-center bg-gradient-to-br p-5 transition-[flex] duration-500 ${item.gradient} ${isOpen ? "flex-1" : "w-24 flex-none"}`}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-              <div className="relative text-white">
-                {isOpen ? (
-                  <>
-                    <p className="font-mono text-[10px] uppercase tracking-widest">{item.tag}</p>
-                    <h3 className="mt-2 text-3xl/9 font-light">{item.title}</h3>
-                    <p className="mt-2 text-sm">{item.subtitle}</p>
-                    <p className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest">
-                      View <ArrowUpRight className="size-3" />
-                    </p>
-                  </>
-                ) : (
-                  <p className="font-mono text-[11px] uppercase">{item.tag}</p>
-                )}
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </Section>
+    <div id="highlights" className="space-y-3">
+      {featured.slice(0, 2).map((item) => (
+        <a
+          key={item.title}
+          href={item.href}
+          target="_blank"
+          rel="noreferrer"
+          style={item.image ? { backgroundImage: `url(${item.image})` } : undefined}
+          className={`group relative flex items-center justify-between gap-4 overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-br bg-cover bg-center p-5 text-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)] sm:p-6 ${item.gradient}`}
+        >
+          {item.image && <div className="absolute inset-0 bg-black/45" />}
+          <div className="relative min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-white/75">{item.tag}</p>
+            <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
+            <p className="text-sm text-white/80">{item.subtitle}</p>
+          </div>
+          <ArrowRight className="relative size-5 shrink-0 transition group-hover:translate-x-1" />
+        </a>
+      ))}
+    </div>
   );
 }
