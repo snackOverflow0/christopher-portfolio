@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the night sky (data-theme="dark"), not the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* 1) Theme colors live in CSS variables. useSky sets <html data-theme> (light for day and
       sunset, dark for night) and <html data-sky> (day, dusk or night). */
 :root,
@@ -167,3 +170,21 @@ body {
   [data-reveal], [data-reveal] [data-stagger] { opacity: 1; transform: none; transition: none; }
   .sidebar-in { animation: none; }
 }
+
+/* Hero: rotating gradient ring, typing caret, pulsing status dot */
+@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.avatar-ring {
+  background: conic-gradient(from var(--ring-angle), #38bdf8, #a78bfa, #f472b6, #fbbf24, #38bdf8);
+  box-shadow: 0 0 40px -6px rgba(167, 139, 250, 0.55);
+  animation: ring-spin 7s linear infinite;
+}
+@keyframes ring-spin { to { --ring-angle: 360deg; } }
+.caret { animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 9999px; background: #10b981; }
+.pulse-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: #10b981;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@keyframes pulse-ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .avatar-ring, .caret, .pulse-dot::after { animation: none; } }
