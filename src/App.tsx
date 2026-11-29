@@ -1,4 +1,5 @@
-import useTheme from "./hooks/useTheme";
+import useSky from "./hooks/useSky";
+import SkyBackground from "./components/SkyBackground";
 import { profile } from "./data/portfolio";
 
 import Navbar from "./components/Navbar";
@@ -19,10 +20,13 @@ import FloatingActions from "./components/FloatingActions";
 
 // The page is just the sections stacked in order. Reorder or remove lines to change the page.
 export default function App() {
-  const { theme, toggle } = useTheme();
+  const { phase, setMode } = useSky();
+  const theme = phase === "night" ? "dark" : "light";
+  const toggle = () => setMode(phase === "night" ? "day" : "night");
 
   return (
     <>
+      <SkyBackground phase={phase} />
       <Navbar theme={theme} onToggleTheme={toggle} logo={profile.initials} />
       <main className="mx-auto max-w-[720px] px-5">
         <Hero />
