@@ -245,3 +245,8 @@ body {
 [data-reveal] .lang-seg { transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 120ms + 250ms); }
 [data-reveal].is-visible .lang-seg { transform: none; }
 @media (prefers-reduced-motion: reduce) { .lang-seg { transform: none !important; } .repo-card:hover { transform: none; } }
+
+/* Thin, quiet horizontal scrollbar (contribution calendar) */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.thin-scroll::-webkit-scrollbar { height: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9999px; }

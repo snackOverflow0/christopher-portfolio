@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
 import { profile, githubStats, backendProjects } from "../data/portfolio";
@@ -11,6 +11,7 @@ const LEVELS = ["bg-line", "bg-emerald-900", "bg-emerald-700", "bg-emerald-500",
 
 export default function GitHubActivity() {
   const [data, setData] = useState<ContributionData | null>(null);
+  const calendar = useRef<HTMLDivElement>(null);
 
   // Public API that returns the contribution calendar for any GitHub username.
   useEffect(() => {
@@ -21,6 +22,11 @@ export default function GitHubActivity() {
   }, []);
 
   const days = data?.contributions ?? [];
+
+  // Start the calendar scrolled to the most recent weeks.
+  useEffect(() => {
+    if (calendar.current) calendar.current.scrollLeft = calendar.current.scrollWidth;
+  }, [days.length]);
   // The grid fills top-to-bottom, so pad the first column so days land on the right weekday.
   const padding = days.length ? new Date(days[0].date).getDay() : 0;
   const totalLang = githubStats.languages.reduce((n, l) => n + l.count, 0);
@@ -65,7 +71,7 @@ export default function GitHubActivity() {
       </div>
 
       {/* Contribution calendar */}
-      <div className="mt-5 overflow-x-auto border-t border-line pt-5">
+      <div ref={calendar} className="thin-scroll mt-5 overflow-x-auto border-t border-line pb-1 pt-5">
         {days.length ? (
           <div className="grid w-max grid-flow-col grid-rows-7 gap-[3.98px]">
             {Array.from({ length: padding }).map((_, i) => <span key={"p" + i} className="size-2" />)}
