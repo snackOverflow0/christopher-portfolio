@@ -18,7 +18,7 @@ export default function Hero() {
   const hasResume = p.resumeUrl && p.resumeUrl !== "#";
 
   return (
-    <section id="top" className="glass scroll-mt-24 rounded-[20px] p-5 sm:p-7">
+    <section id="top" data-reveal data-spotlight className="glass scroll-mt-24 rounded-[20px] p-5 sm:p-7">
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
         {/* Black-and-white round photo, like Marwie's */}
         {p.avatar ? (

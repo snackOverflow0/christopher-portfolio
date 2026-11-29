@@ -4,7 +4,7 @@ import { profile } from "../data/portfolio";
 export default function Footer() {
   const links = profile.socials.filter((s) => s.href !== "#" && s.label !== "Email");
   return (
-    <footer className="glass flex flex-col items-center justify-between gap-3 rounded-[20px] px-5 py-4 text-sm text-soft sm:flex-row">
+    <footer data-reveal className="glass flex flex-col items-center justify-between gap-3 rounded-[20px] px-5 py-4 text-sm text-soft sm:flex-row">
       <p>
         © {new Date().getFullYear()} <span className="text-fg">{profile.name}</span> · {profile.quote}
       </p>

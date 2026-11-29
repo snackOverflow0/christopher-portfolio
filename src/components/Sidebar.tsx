@@ -195,7 +195,7 @@ export default function Sidebar({ mode, phase, onMode }: Props) {
       </header>
 
       {/* Desktop: floating sidebar */}
-      <aside className="fixed bottom-4 left-4 top-4 z-30 hidden w-[264px] lg:block">{panel}</aside>
+      <aside className="sidebar-in fixed bottom-4 left-4 top-4 z-30 hidden w-[264px] lg:block">{panel}</aside>
 
       {/* Mobile: slide-in drawer */}
       <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`}>
