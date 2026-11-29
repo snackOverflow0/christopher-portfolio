@@ -1,16 +1,18 @@
-// One row: small date on the left, details on the right.
+// One row: title · org on the left, date on the right, place underneath.
 // Reused by Experience, Education and Certifications.
 interface Props { date: string; title: string; org?: string; place?: string }
 
 export default function TimelineRow({ date, title, org, place }: Props) {
   return (
-    <div className="grid gap-1 sm:grid-cols-[11.5rem_1fr] sm:gap-0">
-      <p className="pt-1 text-xs text-muted">{date}</p>
-      <div>
-        <h3 className="text-lg font-semibold">{title}</h3>
-        {org && <p className="text-sm font-semibold">{org}</p>}
-        {place && <p className="text-sm text-muted">{place}</p>}
+    <div className="border-b border-line py-3 last:border-0 last:pb-0 first:pt-0">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h3 className="text-[15px]">
+          <span className="font-semibold">{title}</span>
+          {org && <span className="text-muted"> · {org}</span>}
+        </h3>
+        <span className="shrink-0 text-sm text-soft">{date}</span>
       </div>
+      {place && <p className="mt-0.5 text-sm text-soft">{place}</p>}
     </div>
   );
 }

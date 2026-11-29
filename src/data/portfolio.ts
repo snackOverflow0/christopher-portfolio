@@ -40,6 +40,8 @@ import {
   SiPostgresql,
   SiSupabase,
   SiVercel,
+  SiNextdotjs,
+  SiDocker,
 } from "react-icons/si";
 
 // ============================================================
@@ -239,6 +241,19 @@ export const projects: Project[] = [
     href: "https://github.com/snackOverflow0/lti-review-platform",
 
     stack: [FaReact, FaJs, SiTailwindcss, SiVercel],
+  },
+
+  {
+    title: "Clip Studio",
+    role: "Team Project",
+
+    description:
+      "A class team project built with Next.js and Supabase, containerized with Docker for local development, with our instructor added as a collaborator on GitHub and Supabase.",
+
+    image: "",
+    href: "https://github.com/snackOverflow0/clip-studio",
+
+    stack: [SiNextdotjs, SiSupabase, SiDocker],
   },
 ];
 
