@@ -14,6 +14,7 @@ import {
   Mail,
   Moon,
   Search,
+  Server,
   Sun,
   Sunset,
   Users,
@@ -44,6 +45,8 @@ export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => voi
     const list: Action[] = [
       { id: "experience", group: "Go to", label: "Experience", icon: Briefcase, run: () => go("#experience") },
       { id: "projects", group: "Go to", label: "Projects", icon: FolderGit2, run: () => go("#projects") },
+      { id: "backend", group: "Go to", label: "Backend engineering", icon: Server, run: () => go("#backend") },
+      { id: "github-stats", group: "Go to", label: "GitHub at a glance", icon: FaGithub, run: () => go("#github") },
       { id: "involvement", group: "Go to", label: "Community and involvement", icon: Users, run: () => go("#involvement") },
       { id: "stack", group: "Go to", label: "Stack", icon: Layers, run: () => go("#stack") },
       { id: "education", group: "Go to", label: "Education", icon: GraduationCap, run: () => go("#education") },

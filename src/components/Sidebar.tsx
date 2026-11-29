@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
+  Activity,
   Briefcase,
   Clock,
   FileText,
@@ -10,6 +11,7 @@ import {
   Mail,
   Menu,
   Search,
+  Server,
   Moon,
   Sun,
   Sunset,
@@ -18,7 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { profile, projects, involvement } from "../data/portfolio";
+import { profile, projects, involvement, backendProjects } from "../data/portfolio";
 import type { SkyMode, SkyPhase } from "../hooks/useSky";
 import { openPalette } from "./CommandPalette";
 import LiveStatus from "./LiveStatus";
@@ -28,11 +30,13 @@ interface NavItem { label: string; href: string; icon: LucideIcon; count?: numbe
 const main: NavItem[] = [
   { label: "Experience", href: "#experience", icon: Briefcase },
   { label: "Projects", href: "#projects", icon: FolderGit2, count: projects.length },
+  { label: "Backend", href: "#backend", icon: Server, count: backendProjects.length },
   { label: "Involvement", href: "#involvement", icon: Users, count: involvement.length },
   { label: "Stack", href: "#stack", icon: Layers },
 ];
 
 const explore: NavItem[] = [
+  { label: "GitHub stats", href: "#github", icon: Activity },
   { label: "Education", href: "#education", icon: GraduationCap },
   { label: "Outside the IDE", href: "#hobbies", icon: Heart },
   ...(profile.resumeUrl && profile.resumeUrl !== "#"

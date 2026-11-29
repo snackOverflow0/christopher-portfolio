@@ -235,3 +235,13 @@ body {
 }
 .shine:hover::after { transform: translateX(120%); }
 @media (prefers-reduced-motion: reduce) { .shine::after { display: none; } }
+
+/* Backend repo cards: lift and glow on hover */
+.repo-card { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.6s ease; }
+.repo-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--accent) 70%, transparent); }
+[data-reveal].is-visible .repo-card[data-stagger]:hover { transform: translateY(-3px); transition-delay: 0s; }
+
+/* Language bar grows in when its card is revealed */
+[data-reveal] .lang-seg { transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 120ms + 250ms); }
+[data-reveal].is-visible .lang-seg { transform: none; }
+@media (prefers-reduced-motion: reduce) { .lang-seg { transform: none !important; } .repo-card:hover { transform: none; } }

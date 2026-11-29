@@ -10,6 +10,8 @@ import type {
   Certifications,
   CommunityInfo,
   FeaturedItem,
+  GitHubStats,
+  RepoProject,
   Hobbies,
   InvolvementEntry,
   Job,
@@ -42,6 +44,9 @@ import {
   SiVercel,
   SiNextdotjs,
   SiDocker,
+  SiTypescript,
+  SiNestjs,
+  SiPrisma,
 } from "react-icons/si";
 
 // ============================================================
@@ -174,6 +179,14 @@ export const involvement: InvolvementEntry[] = [
 
 export const featured: FeaturedItem[] = [
   {
+    tag: "Startup pitch · Philippine Startup Challenge XI",
+    title: "Padaan: The Road There",
+    subtitle: "Commute guide for Region I by jeepney, tricycle, bus and boat",
+    href: "https://github.com/snackOverflow0/padaan",
+    image: "",
+    gradient: "from-emerald-600 to-teal-900",
+  },
+  {
     tag: "Featured Project",
     title: "StreamFlix",
     subtitle: "Streaming Platform",
@@ -204,6 +217,32 @@ export const featured: FeaturedItem[] = [
 // ============================================================
 
 export const projects: Project[] = [
+  {
+    title: "LTI Travel Agency Management System",
+    role: "Client Project",
+
+    description:
+      "Internal platform for a US travel agency: CRM, itineraries, bookings, automations, financial management and softphone integration.",
+
+    image: "",
+    href: "https://github.com/snackOverflow0/lti-travel-agency-management-system",
+
+    stack: [],
+  },
+
+  {
+    title: "Padaan: The Road There",
+    role: "Startup · Team GEIST",
+
+    description:
+      "A mobile-first travel guide showing how to reach Region I destinations by local transport (jeepney, tricycle, habal-habal, bus, boat), with road maps, fare and time estimates, offline packs and trip planning.",
+
+    image: "",
+    href: "https://github.com/snackOverflow0/padaan",
+
+    stack: [SiTypescript, FaReact],
+  },
+
   {
     title: "StreamFlix",
     role: "Full-Stack Development",
@@ -393,4 +432,83 @@ export const hobbies: Hobbies = {
   ],
 
   photos: [], // Add your own photos when available
+};
+
+// ============================================================
+// BACKEND ENGINEERING (API repositories on GitHub)
+// ============================================================
+
+export const backendProjects: RepoProject[] = [
+  { name: "hyperdrive-api", title: "HyperDrive API", kind: "NestJS", language: "TypeScript",
+    description: "Ride-share and delivery logistics engine with a relational PostgreSQL design.",
+    tags: ["NestJS", "Prisma", "PostgreSQL"] },
+  { name: "medvantage-core", title: "Medvantage Core", kind: "NestJS", language: "TypeScript",
+    description: "Multi-tenant clinical workflow backend with strict role-based access control.",
+    tags: ["NestJS", "Prisma", "PostgreSQL", "Redis"] },
+  { name: "fleetpulse-api", title: "FleetPulse API", kind: "NestJS", language: "TypeScript",
+    description: "Multi-tenant logistics and real-time delivery tracking across hubs, fleets and shipments.",
+    tags: ["TypeScript", "Event-driven", "Multi-tenant"] },
+  { name: "workflow-hub-api", title: "WorkFlow Hub API", kind: "NestJS", language: "TypeScript",
+    description: "SaaS backend with dual-token security and streamed media uploads.",
+    tags: ["NestJS", "Prisma", "JWT"] },
+  { name: "MiniCommerce-api", title: "MiniCommerce API", kind: "NestJS", language: "TypeScript",
+    description: "Commerce backend with refresh tokens, Redis caching and rate limiting.",
+    tags: ["NestJS", "Prisma", "Redis"] },
+  { name: "TaskOrbit-api", title: "TaskOrbit API", kind: "NestJS", language: "TypeScript",
+    description: "Multi-tenant project management API.",
+    tags: ["NestJS", "Prisma", "PostgreSQL"] },
+  { name: "TaskForge-api", title: "TaskForge API", kind: "NestJS", language: "TypeScript",
+    description: "Production-style task API with JWT and refresh-token authentication.",
+    tags: ["NestJS", "Prisma", "PostgreSQL"] },
+  { name: "taskFlow-api", title: "TaskFlow API", kind: "NestJS", language: "TypeScript",
+    description: "Task management API with JWT authentication.",
+    tags: ["NestJS", "Prisma", "PostgreSQL"] },
+  { name: "nestjs-backend-engineering-journey", title: "Backend Engineering Labs", kind: "NestJS", language: "TypeScript",
+    description: "A structured set of labs covering NestJS, PostgreSQL, Prisma, Docker and JWT auth.",
+    tags: ["NestJS", "Docker", "Learning"] },
+  { name: "sari-sari-store-smart-inventory-system", title: "Sari-Sari Store Inventory", kind: "Node.js", language: "JavaScript",
+    description: "Smart inventory system for neighborhood sari-sari stores.",
+    tags: ["Node.js", "Inventory"] },
+  { name: "ecommerce-api", title: "E-commerce API", kind: "Node.js", language: "JavaScript",
+    description: "Scalable e-commerce REST API.",
+    tags: ["Express", "PostgreSQL"] },
+  { name: "payment-simulation-api", title: "Payment Simulation API", kind: "Node.js", language: "JavaScript",
+    description: "Simulates payment processing flows for testing checkouts.",
+    tags: ["Express", "Payments"] },
+  { name: "habit-tracker-api", title: "Habit Tracker API", kind: "Node.js", language: "JavaScript",
+    description: "Tracks habits and streaks.",
+    tags: ["Express", "PostgreSQL"] },
+  { name: "expense-tracker-api", title: "Expense Tracker API", kind: "Node.js", language: "JavaScript",
+    description: "REST API for tracking expenses.",
+    tags: ["Express", "REST"] },
+  { name: "study-streak-api", title: "Study Streak API", kind: "Node.js", language: "JavaScript",
+    description: "Tracks study habits and daily streaks.",
+    tags: ["Express", "REST"] },
+  { name: "focusflow-task-manager", title: "FocusFlow", kind: "Node.js", language: "HTML",
+    description: "Full-stack task manager with a clean, modern interface.",
+    tags: ["Full-stack", "Tasks"] },
+  { name: "weather-api", title: "Weather API", kind: "Node.js", language: "JavaScript",
+    description: "Fetches and serves live weather data.",
+    tags: ["Express", "External API"] },
+  { name: "node-docker-crud", title: "Node Docker CRUD", kind: "Node.js", language: "JavaScript",
+    description: "CRUD service running in Docker.",
+    tags: ["Node.js", "Docker"] },
+];
+
+// Icons for the Backend engineering filter chips.
+export const backendIcons = { NestJS: SiNestjs, "Node.js": FaNodeJs, Prisma: SiPrisma };
+
+// ============================================================
+// GITHUB AT A GLANCE (update the numbers now and then)
+// ============================================================
+
+export const githubStats: GitHubStats = {
+  publicRepos: 52,
+  since: "January 2026",
+  languages: [
+    { label: "JavaScript", count: 28, color: "#f1e05a" },
+    { label: "TypeScript", count: 18, color: "#3178c6" },
+    { label: "HTML", count: 2, color: "#e34c26" },
+    { label: "Other", count: 4, color: "#94a3b8" },
+  ],
 };

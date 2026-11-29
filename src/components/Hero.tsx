@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
-import { profile, projects, involvement, education } from "../data/portfolio";
+import { profile, projects, education, githubStats } from "../data/portfolio";
 import Typewriter from "./Typewriter";
 import CountUp from "./CountUp";
 
@@ -9,8 +9,8 @@ const startYear = parseInt(education[0]?.date ?? "", 10);
 const years = Number.isFinite(startYear) ? Math.max(1, new Date().getFullYear() - startYear) : 0;
 
 const stats = [
-  { value: String(projects.length), label: "Projects built", href: "#projects" },
-  { value: String(involvement.length), label: involvement.length === 1 ? "Startup pitch" : "Events and pitches", href: "#involvement" },
+  { value: String(githubStats.publicRepos), label: "GitHub repos", href: "#github" },
+  { value: String(projects.length), label: "Featured projects", href: "#projects" },
   ...(years ? [{ value: `${years}+ yrs`, label: "Learning to code", href: "#education" }] : []),
 ];
 
