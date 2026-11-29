@@ -188,3 +188,28 @@ body {
 }
 @keyframes pulse-ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.8); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .avatar-ring, .caret, .pulse-dot::after { animation: none; } }
+
+/* Sky depth: cloud layers move at different speeds with scroll and pointer */
+.sky-parallax { position: absolute; inset: -6% -4%; will-change: transform; }
+.sky-parallax-back {
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--sy, 0) * -0.04px + var(--py, 0) * -6px), 0);
+}
+.sky-parallax-front {
+  transform: translate3d(calc(var(--px, 0) * -26px), calc(var(--sy, 0) * -0.11px + var(--py, 0) * -14px), 0);
+}
+
+/* Shooting stars: a thin streak that crosses part of the sky every ~24s */
+.shooting-star {
+  position: absolute; width: 120px; height: 1.5px; border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  opacity: 0; transform: rotate(-28deg);
+  animation: shoot 24s linear infinite;
+}
+@keyframes shoot {
+  0% { opacity: 0; transform: rotate(-28deg) translateX(0); }
+  1% { opacity: 1; }
+  4% { opacity: 0; transform: rotate(-28deg) translateX(-340px); }
+  100% { opacity: 0; transform: rotate(-28deg) translateX(-340px); }
+}
+.sky[data-phase="dusk"] .shooting-star, .sky[data-phase="day"] .shooting-star { display: none; }
+@media (prefers-reduced-motion: reduce) { .shooting-star { display: none; } }
