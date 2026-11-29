@@ -248,7 +248,7 @@ export const projects: Project[] = [
     role: "Team Project",
 
     description:
-      "A class team project built with Next.js and Supabase, containerized with Docker for local development, with our instructor added as a collaborator on GitHub and Supabase.",
+      "A team web app built with Next.js and Supabase, running in Docker for local development.",
 
     image: "",
     href: "https://github.com/snackOverflow0/clip-studio",

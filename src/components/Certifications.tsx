@@ -7,8 +7,10 @@ const label = "font-mono text-[11px] uppercase tracking-[0.2em] text-muted";
 
 export default function Certifications() {
   const { main, training } = certifications;
+  // Hidden until you add a real certificate in src/data/portfolio.ts.
+  if (!main.title && training.length === 0) return null;
   return (
-    <Section title="Certifications" action={{ label: "View All", href: "#" }}>
+    <Section id="certifications" title="Certifications">
       <p className={label}>Professional credential</p>
       <div className="mt-4 grid items-center gap-1 sm:grid-cols-[11.5rem_1fr]">
         <p className="text-xs text-muted">{main.date}</p>

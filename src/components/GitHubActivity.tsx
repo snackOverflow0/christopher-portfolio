@@ -24,8 +24,8 @@ export default function GitHubActivity() {
   const padding = days.length ? new Date(days[0].date).getDay() : 0;
 
   return (
-    <Section title="GitHub Activity">
-      <div className="overflow-x-auto rounded-2xl border border-dashed border-line p-6">
+    <Section id="github" title="GitHub">
+      <div className="overflow-x-auto">
         {days.length ? (
           <div className="grid w-max grid-flow-col grid-rows-7 gap-[3.98px]">
             {Array.from({ length: padding }).map((_, i) => <span key={"p" + i} className="size-2" />)}
