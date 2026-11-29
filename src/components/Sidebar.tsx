@@ -9,6 +9,7 @@ import {
   Layers,
   Mail,
   Menu,
+  Search,
   Moon,
   Sun,
   Sunset,
@@ -19,6 +20,7 @@ import {
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { profile, projects, involvement } from "../data/portfolio";
 import type { SkyMode, SkyPhase } from "../hooks/useSky";
+import { openPalette } from "./CommandPalette";
 
 interface NavItem { label: string; href: string; icon: LucideIcon; count?: number; external?: boolean }
 
@@ -125,7 +127,16 @@ export default function Sidebar({ mode, phase, onMode }: Props) {
         <Mail className="size-4" /> Contact
       </a>
 
-      <nav className="-mx-1 mt-3 flex-1 overflow-y-auto px-1">
+      <button
+        onClick={() => { close(); openPalette(); }}
+        className="mt-2 flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] text-soft transition hover:bg-chip hover:text-fg"
+      >
+        <Search className="size-[17px]" />
+        <span className="flex-1 text-left">Search</span>
+        <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[11px]">Ctrl K</kbd>
+      </button>
+
+      <nav className="-mx-1 mt-1 flex-1 overflow-y-auto px-1">
         {main.map(item)}
         {group("Explore", explore.map(item))}
         {group(
@@ -189,9 +200,14 @@ export default function Sidebar({ mode, phase, onMode }: Props) {
       {/* Mobile top bar */}
       <header className="glass fixed inset-x-3 top-3 z-40 flex items-center justify-between rounded-2xl px-4 py-2.5 lg:hidden">
         <a href="#top" className="font-semibold">{profile.name}</a>
-        <button onClick={() => setOpen(true)} aria-label="Open menu" className="rounded-lg p-1.5 hover:bg-chip">
-          <Menu className="size-5" />
-        </button>
+        <div className="flex items-center gap-1">
+          <button onClick={openPalette} aria-label="Search" className="rounded-lg p-1.5 hover:bg-chip">
+            <Search className="size-5" />
+          </button>
+          <button onClick={() => setOpen(true)} aria-label="Open menu" className="rounded-lg p-1.5 hover:bg-chip">
+            <Menu className="size-5" />
+          </button>
+        </div>
       </header>
 
       {/* Desktop: floating sidebar */}
