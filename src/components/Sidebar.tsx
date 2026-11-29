@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Briefcase,
+  Clock,
   FileText,
   FolderGit2,
   GraduationCap,
@@ -9,9 +10,7 @@ import {
   Mail,
   Menu,
   Moon,
-  PanelLeftClose,
   Sun,
-  SunMoon,
   Sunset,
   Users,
   X,
@@ -39,7 +38,7 @@ const explore: NavItem[] = [
 ];
 
 const skyOptions: { mode: SkyMode; label: string; icon: LucideIcon }[] = [
-  { mode: "auto", label: "Auto", icon: SunMoon },
+  { mode: "auto", label: "Auto (your time)", icon: Clock },
   { mode: "day", label: "Day", icon: Sun },
   { mode: "dusk", label: "Sunset", icon: Sunset },
   { mode: "night", label: "Night", icon: Moon },
@@ -116,9 +115,6 @@ export default function Sidebar({ mode, phase, onMode }: Props) {
         <button onClick={close} aria-label="Close menu" className="rounded-lg p-1.5 text-soft hover:bg-chip hover:text-fg lg:hidden">
           <X className="size-4" />
         </button>
-        <a href="#top" aria-label="Back to top" className="hidden rounded-lg p-1.5 text-soft hover:bg-chip hover:text-fg lg:block">
-          <PanelLeftClose className="size-4" />
-        </a>
       </div>
 
       <a
