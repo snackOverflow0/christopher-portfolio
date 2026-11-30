@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { goToSection } from "../router";
 import {
   ArrowRight,
   Briefcase,
@@ -33,7 +34,7 @@ export function openPalette() {
   window.dispatchEvent(new Event("open-palette"));
 }
 
-const go = (hash: string) => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+const go = goToSection;
 
 export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => void }) {
   const [open, setOpen] = useState(false);
