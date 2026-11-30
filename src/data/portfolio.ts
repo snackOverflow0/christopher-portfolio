@@ -214,12 +214,14 @@ export const featured: FeaturedItem[] = [
 
 // ============================================================
 // PROJECTS
+// kind: "client" shows under Client projects, "personal" under Personal projects.
 // ============================================================
 
 export const projects: Project[] = [
   {
     title: "LTI Travel Agency Management System",
-    role: "Client Project",
+    role: "US travel agency",
+    kind: "client",
 
     description:
       "Internal platform for a US travel agency: CRM, itineraries, bookings, automations, financial management and softphone integration.",
@@ -233,6 +235,7 @@ export const projects: Project[] = [
   {
     title: "Padaan: The Road There",
     role: "Startup · Team GEIST",
+    kind: "personal",
 
     description:
       "A mobile-first travel guide showing how to reach Region I destinations by local transport (jeepney, tricycle, habal-habal, bus, boat), with road maps, fare and time estimates, offline packs and trip planning.",
@@ -246,6 +249,7 @@ export const projects: Project[] = [
   {
     title: "StreamFlix",
     role: "Full-Stack Development",
+    kind: "personal",
 
     description:
       "A streaming platform project featuring user authentication, profiles, subscription management, content browsing, and administrative functionality. Built with a focus on application integration, security, and responsive interfaces.",
@@ -258,7 +262,8 @@ export const projects: Project[] = [
 
   {
     title: "Planning Our Cruise",
-    role: "Frontend Development",
+    role: "Cruise travel website",
+    kind: "client",
 
     description:
       "A cruise planning website that organizes cruise types and itinerary catalogs, helping travelers explore cruise options and access consultation features through a responsive interface.",
@@ -271,7 +276,8 @@ export const projects: Project[] = [
 
   {
     title: "LTI Review Platform",
-    role: "Frontend Development",
+    role: "US travel agency",
+    kind: "client",
 
     description:
       "A review platform concept for Luxury Travel Institute clients, focused on a clean user experience, responsive layouts, and a straightforward review submission journey.",
@@ -285,6 +291,7 @@ export const projects: Project[] = [
   {
     title: "Clip Studio",
     role: "Team Project",
+    kind: "personal",
 
     description:
       "A team web app built with Next.js and Supabase, running in Docker for local development.",
