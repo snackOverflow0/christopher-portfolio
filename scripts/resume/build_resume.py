@@ -118,8 +118,7 @@ story.append(entry(
     [
         "Built 18 REST API projects, including multi-tenant logistics and clinical workflow backends with "
         "role-based access control, JWT refresh tokens, Redis caching and rate limiting.",
-        "StreamFlix: streaming platform (React, Node.js, Supabase) with subscriptions and an admin console "
-        "protected by server-side role checks.",
+        "StreamFlix: streaming platform with subscriptions and a role-protected admin console.",
     ],
 ))
 
@@ -132,6 +131,10 @@ story.append(KeepTogether([
 story += heading("Activities")
 story.append(Paragraph(
     "<b>Participant, Team GEIST</b> - Philippine Startup Challenge XI, DICT Region 1 regional pitch of Padaan (Oct 2026)",
+    S["body"],
+))
+story.append(Paragraph(
+    "<b>Participant</b> - 6th City of San Fernando ICT Summit: Accelerating Digital Transformation (Apr 2024)",
     S["body"],
 ))
 story.append(Paragraph(

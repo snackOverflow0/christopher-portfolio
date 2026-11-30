@@ -175,6 +175,18 @@ export const involvement: InvolvementEntry[] = [
     ],
   },
   {
+    category: "Summits",
+    date: "April 18, 2024",
+    title: "6th City of San Fernando ICT Summit \u2013 Accelerating Digital Transformation",
+    organizer: "City Government of San Fernando, La Union",
+    role: "Participant",
+    location: "City of San Fernando, La Union",
+    photos: [
+      { src: "/images/ict-summit-session.jpg", alt: "A talk on the e-commerce ecosystem during the 6th ICT Summit" },
+      { src: "/images/ict-summit-poster.jpg", alt: "6th City of San Fernando ICT Summit event poster, April 18, 2024" },
+    ],
+  },
+  {
     category: "Contests",
     date: "2022 \u00b7 Grade 12",
     title: "Web Design Contest",
