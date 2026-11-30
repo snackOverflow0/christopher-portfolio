@@ -20,7 +20,23 @@ export interface Membership { name: string; meta: string; description: string; v
 export interface CommunityInfo { title: string; description: string; href: string }
 export interface FeaturedItem { tag: string; title: string; subtitle: string; href: string; image: string; gradient: string }
 /** kind decides the section: "client" (work for clients) or "personal" (own, school and team projects). */
-export interface Project { title: string; role: string; kind: "client" | "personal"; description: string; image: string; href: string; stack: IconType[] }
+export interface Shot { src: string; caption: string }
+export interface Project {
+  slug: string;            // page lives at /projects/<slug>
+  title: string;
+  summary: string;         // one line under the title
+  role: string;            // tag on the right of the row
+  kind: "client" | "personal";
+  client: string;          // shown in the client row on the project page
+  liveUrl: string;         // "" if there is no public site
+  repoUrl: string;         // "" if the code is private
+  image: string;           // list thumbnail
+  shots: Shot[];           // gallery on the project page
+  note?: string;           // small line under the gallery
+  overview: string[];
+  features: string[];
+  stack: IconType[];
+}
 
 export interface Credential { date: string; title: string; issuer: string; href: string; image: string }
 export interface Training { date: string; title: string; issuer: string }
