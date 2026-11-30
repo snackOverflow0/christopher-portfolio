@@ -56,7 +56,7 @@ import {
 export const profile: Profile = {
   name: "Christopher Castelo",
   initials: "CC",
-  avatar: "", // Add your professional photo in public/images/avatar.jpg
+  avatar: "/images/avatar.jpg",
 
   role: "Full-Stack Developer",
   specialty: "React, TypeScript & Backend Engineering",
