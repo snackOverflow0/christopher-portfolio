@@ -87,10 +87,10 @@ story.append(entry(
 ))
 story.append(entry(
     "Frontend Developer",
-    "Luxury Travel Institute | LTI Review Platform | Freelance, Remote",
+    "Luxury Travel Institute | LTI Review Platform (lti-review-platform.onrender.com) | Freelance, Remote",
     [
-        "Built a review platform in React, TypeScript and Tailwind CSS with rating summaries, filters by rating, "
-        "destination and category, and a write-a-review flow.",
+        "Rebuilt a verified-review platform in React, TypeScript and Supabase with an admin moderation console, "
+        "invite-based client verification, advisor ratings and public replies.",
         "Limited posting to verified clients with Supabase auth and row-level security.",
     ],
 ))
