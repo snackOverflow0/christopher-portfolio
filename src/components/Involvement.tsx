@@ -53,22 +53,25 @@ export default function Involvement() {
 
       <div className="divide-y divide-line">
         {shown.map((e) => (
-          <article key={e.title} className="flex flex-col gap-4 py-4 first:pt-0 sm:flex-row">
-            {e.certificateImage && (
-              <button
-                type="button"
-                onClick={() => setLightbox({ src: e.certificateImage!, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}` })}
-                className="w-full shrink-0 overflow-hidden rounded-xl border border-fg/10 sm:w-48"
-                aria-label="View certificate"
-              >
-                <img
-                  src={e.certificateImage}
-                  alt={`${e.certificateLabel ?? "Certificate"} — ${e.title}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </button>
-            )}
+          <article key={e.title + e.date} className="flex flex-col gap-4 py-4 first:pt-0 sm:flex-row">
+            {(() => {
+              const thumb = e.certificateImage
+                ? { src: e.certificateImage, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}`, label: "View certificate" }
+                : e.photos[0]
+                  ? { src: e.photos[0].src, alt: e.photos[0].alt, label: "View photo" }
+                  : null;
+              if (!thumb) return null;
+              return (
+                <button
+                  type="button"
+                  onClick={() => setLightbox({ src: thumb.src, alt: thumb.alt })}
+                  className="w-full shrink-0 overflow-hidden rounded-xl border border-fg/10 sm:w-48"
+                  aria-label={thumb.label}
+                >
+                  <img src={thumb.src} alt={thumb.alt} loading="lazy" className="h-full w-full object-cover" />
+                </button>
+              );
+            })()}
 
             <div className="min-w-0">
               <p className="text-[11px] font-medium uppercase tracking-widest text-fg/50">
