@@ -19,12 +19,31 @@ import GitHubActivity from "./components/GitHubActivity";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
+import ProjectPage from "./components/ProjectPage";
+import { useEffect } from "react";
+import { goToSection, usePath } from "./router";
 
 // Layout: sky behind everything, floating sidebar on the left, one column of sections.
 // Reorder or remove lines below to change the page.
 export default function App() {
   const { mode, phase, setMode } = useSky();
   useMotion();
+  const path = usePath();
+  const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+
+  // On a project page, section links like "#stack" (sidebar, footer) go back home first.
+  useEffect(() => {
+    if (path === "/") return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a");
+      const href = a?.getAttribute("href");
+      if (!href || !href.startsWith("#") || href.length < 2) return;
+      e.preventDefault();
+      goToSection(href);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [path]);
 
   return (
     <>
@@ -33,19 +52,28 @@ export default function App() {
       <Sidebar mode={mode} phase={phase} onMode={setMode} />
       <main className="lg:pl-[284px]">
         <div className="mx-auto max-w-[680px] space-y-4 px-3 pb-10 pt-20 sm:px-5 lg:pt-12">
-          <Hero />
-          <FeaturedWork />
-          <Experience />
-          <Projects />
-          <Backend />
-          <Involvement />
-          <Technologies />
-          <Certifications />
-          <Education />
-          <Hobbies />
-          <GitHubActivity />
-          <Contact />
-          <Footer />
+          {slug ? (
+            <>
+              <ProjectPage slug={decodeURIComponent(slug)} />
+              <Footer />
+            </>
+          ) : (
+            <>
+              <Hero />
+              <FeaturedWork />
+              <Experience />
+              <Projects />
+              <Backend />
+              <Involvement />
+              <Technologies />
+              <Certifications />
+              <Education />
+              <Hobbies />
+              <GitHubActivity />
+              <Contact />
+              <Footer />
+            </>
+          )}
         </div>
       </main>
       <FloatingActions />
