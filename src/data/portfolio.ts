@@ -73,7 +73,7 @@ export const profile: Profile = {
   outro:
     "Currently building real-world projects, strengthening my backend engineering skills, and preparing to contribute to a professional development team.",
 
-  resumeUrl: "#", // Replace with your actual resume PDF
+  resumeUrl: "/Christopher-Castelo-Resume.pdf", // built by scripts/resume/build_resume.py
   location: "La Union, PH",
   email: "castelochristopher00@gmail.com",
   calendarUrl: "#", // Add a booking link if you have one
