@@ -183,7 +183,7 @@ export const featured: FeaturedItem[] = [
     title: "Padaan: The Road There",
     subtitle: "Commute guide for Region I by jeepney, tricycle, bus and boat",
     href: "https://github.com/snackOverflow0/padaan",
-    image: "",
+    image: "/images/psc-presenting.jpg",
     gradient: "from-emerald-600 to-teal-900",
   },
   {
@@ -191,7 +191,7 @@ export const featured: FeaturedItem[] = [
     title: "StreamFlix",
     subtitle: "Streaming Platform",
     href: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
-    image: "",
+    image: "/images/streamflix.jpg",
     gradient: "from-rose-700 to-red-950",
   },
   {
@@ -199,7 +199,7 @@ export const featured: FeaturedItem[] = [
     title: "Planning Our Cruise",
     subtitle: "Cruise Planning Website",
     href: "https://planningourcruise.com",
-    image: "",
+    image: "/images/planningourcruise.png",
     gradient: "from-sky-600 to-blue-900",
   },
   {
@@ -207,7 +207,7 @@ export const featured: FeaturedItem[] = [
     title: "LTI Review Platform",
     subtitle: "Client Review Website",
     href: "https://github.com/snackOverflow0/lti-review-platform",
-    image: "",
+    image: "/images/lti-review-platform.jpg",
     gradient: "from-zinc-800 to-black",
   },
 ];
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     description:
       "Internal platform for a US travel agency: CRM, itineraries, bookings, automations, financial management and softphone integration.",
 
-    image: "",
+    image: "/images/lti-travel-agency-system.jpg",
     href: "https://github.com/snackOverflow0/lti-travel-agency-management-system",
 
     stack: [],
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     description:
       "A mobile-first travel guide showing how to reach Region I destinations by local transport (jeepney, tricycle, habal-habal, bus, boat), with road maps, fare and time estimates, offline packs and trip planning.",
 
-    image: "",
+    image: "/images/psc-presenting.jpg",
     href: "https://github.com/snackOverflow0/padaan",
 
     stack: [SiTypescript, FaReact],
@@ -254,7 +254,7 @@ export const projects: Project[] = [
     description:
       "A streaming platform project featuring user authentication, profiles, subscription management, content browsing, and administrative functionality. Built with a focus on application integration, security, and responsive interfaces.",
 
-    image: "images/streamflix.jpg",
+    image: "/images/streamflix.jpg",
     href: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
 
     stack: [FaReact, FaJs, SiSupabase, SiVercel],
@@ -268,7 +268,7 @@ export const projects: Project[] = [
     description:
       "A cruise planning website that organizes cruise types and itinerary catalogs, helping travelers explore cruise options and access consultation features through a responsive interface.",
 
-    image: "images/planningourcruise.png",
+    image: "/images/planningourcruise.png",
     href: "https://planningourcruise.com",
 
     stack: [FaReact, FaJs, SiTailwindcss, SiVite],
@@ -282,7 +282,7 @@ export const projects: Project[] = [
     description:
       "A review platform concept for Luxury Travel Institute clients, focused on a clean user experience, responsive layouts, and a straightforward review submission journey.",
 
-    image: "",
+    image: "/images/lti-review-platform.jpg",
     href: "https://github.com/snackOverflow0/lti-review-platform",
 
     stack: [FaReact, FaJs, SiTailwindcss, SiVercel],
@@ -296,7 +296,7 @@ export const projects: Project[] = [
     description:
       "A team web app built with Next.js and Supabase, running in Docker for local development.",
 
-    image: "",
+    image: "/images/clip-studio.jpg",
     href: "https://github.com/snackOverflow0/clip-studio",
 
     stack: [SiNextdotjs, SiSupabase, SiDocker],

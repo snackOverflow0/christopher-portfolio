@@ -23,9 +23,9 @@ function ProjectRow({ project, index, onPreview }: { project: Project; index: nu
       className="group flex items-center gap-4 border-b border-line py-3 last:border-0 first:pt-0"
     >
       {src ? (
-        <img src={src} alt="" loading="lazy" className="h-12 w-20 shrink-0 rounded-lg border border-line object-cover object-top" />
+        <img src={src} alt="" loading="lazy" className="h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 rounded-lg border border-line object-cover object-top transition duration-300 group-hover:scale-[1.04] group-hover:shadow-md" />
       ) : (
-        <div className="grid h-12 w-20 shrink-0 place-items-center rounded-lg border border-line bg-chip text-lg font-semibold text-soft">
+        <div className="grid h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 place-items-center rounded-lg border border-line bg-chip text-lg font-semibold text-soft">
           {title.charAt(0)}
         </div>
       )}
