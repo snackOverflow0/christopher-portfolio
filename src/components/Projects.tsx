@@ -4,18 +4,19 @@ import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
 import { projects, allProjectsHref } from "../data/portfolio";
 import type { Project } from "../types";
+import { linkTo } from "../router";
 
 const VISIBLE = 3;
 
 // List rows with a thumbnail, like Marwie's client and personal projects.
 function ProjectRow({ project, index, onPreview }: { project: Project; index: number; onPreview: (src: string | null) => void }) {
-  const { title, role, description, image, href, stack } = project;
+  const { title, role, summary, image, slug } = project;
+  const href = `/projects/${slug}`;
   const src = image && !image.startsWith("/") && !image.startsWith("http") ? `/${image}` : image;
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noreferrer"
+      onClick={linkTo(href)}
       data-stagger
       style={{ "--i": index } as CSSProperties}
       onMouseEnter={() => onPreview(src || null)}
@@ -32,12 +33,9 @@ function ProjectRow({ project, index, onPreview }: { project: Project; index: nu
       <div className="min-w-0 flex-1">
         <h3 className="flex items-center gap-1.5 text-[15px] font-semibold">
           {title}
-          <ArrowUpRight className="size-3.5 text-soft opacity-0 transition group-hover:opacity-100" />
+          <ArrowUpRight className="size-3.5 -translate-x-1 text-soft opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
         </h3>
-        <p className="line-clamp-2 text-sm text-muted">{description}</p>
-        <div className="mt-1.5 flex gap-2 text-sm text-soft">
-          {stack.map((Icon, i) => <Icon key={i} />)}
-        </div>
+        <p className="line-clamp-2 text-sm text-muted">{summary}</p>
       </div>
       <span className="hidden shrink-0 text-right text-sm text-soft sm:block">{role}</span>
     </a>

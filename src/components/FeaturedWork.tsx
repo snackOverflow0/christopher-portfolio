@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { featured } from "../data/portfolio";
+import { isInternal, linkTo } from "../router";
 
 // Colored banner cards, like Marwie's "Out now" and course banners.
 // The first two items from `featured` in src/data/portfolio.ts are shown.
@@ -15,8 +16,7 @@ export default function FeaturedWork() {
           data-reveal
           style={{ "--delay": `${i * 90}ms` } as CSSProperties}
           href={item.href}
-          target="_blank"
-          rel="noreferrer"
+          {...(isInternal(item.href) ? { onClick: linkTo(item.href) } : { target: "_blank", rel: "noreferrer" })}
           className={`shine group relative flex items-center justify-between gap-4 overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-br p-5 min-h-[132px] text-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)] sm:p-6 ${item.gradient}`}
         >
           {item.image && (
