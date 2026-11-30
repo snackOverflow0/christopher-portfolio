@@ -109,8 +109,7 @@ story.append(entry(
     "Clip Studio",
     "Next.js, TypeScript, Supabase, PostgreSQL, Docker | clip-studio-nu.vercel.app",
     [
-        "Team short-video app with face-tracked AR effects (MediaPipe), a clip editor, moderation with an audit "
-        "trail, Supabase row-level security and creator analytics charts.",
+        "Team short-video app with MediaPipe AR effects, moderation audit trail and creator analytics.",
     ],
 ))
 story.append(entry(
@@ -133,6 +132,10 @@ story.append(KeepTogether([
 story += heading("Activities")
 story.append(Paragraph(
     "<b>Participant, Team GEIST</b> - Philippine Startup Challenge XI, DICT Region 1 regional pitch of Padaan (Oct 2026)",
+    S["body"],
+))
+story.append(Paragraph(
+    "<b>Participant</b> - Web Design Contest, Lorma College (2021 and 2022, senior high school)",
     S["body"],
 ))
 

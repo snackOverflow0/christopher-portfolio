@@ -174,6 +174,28 @@ export const involvement: InvolvementEntry[] = [
       { src: "/images/psc-poster.png", alt: "Philippine Startup Challenge Region 1 event poster" },
     ],
   },
+  {
+    category: "Contests",
+    date: "2022 \u00b7 Grade 12",
+    title: "Web Design Contest",
+    organizer: "Lorma College",
+    role: "Participant",
+    location: "Lorma College, San Fernando, La Union",
+    photos: [
+      { src: "/images/webdesign-contest-2.jpg", alt: "Web design contest participants with the judges and organizers at Lorma College" },
+    ],
+  },
+  {
+    category: "Contests",
+    date: "2021 \u00b7 Grade 11",
+    title: "Web Design Contest",
+    organizer: "Lorma College",
+    role: "Participant",
+    location: "Lorma College, San Fernando, La Union",
+    photos: [
+      { src: "/images/webdesign-contest-1.jpg", alt: "Building a website during the Lorma College web design contest" },
+    ],
+  },
 ];
 
 // ============================================================
