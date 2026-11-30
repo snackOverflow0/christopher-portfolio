@@ -109,6 +109,12 @@ export const profile: Profile = {
 export const experience: Job[] = [
   {
     date: "Project-based",
+    title: "Full Stack Developer",
+    org: "Luxury Travel Institute — LTI Travel Agency Management System",
+    place: "Remote",
+  },
+  {
+    date: "Project-based",
     title: "Web Developer",
     org: "Planning Our Cruise",
     place: "Remote",
@@ -182,16 +188,16 @@ export const featured: FeaturedItem[] = [
     tag: "Startup pitch · Philippine Startup Challenge XI",
     title: "Padaan: The Road There",
     subtitle: "Commute guide for Region I by jeepney, tricycle, bus and boat",
-    href: "https://github.com/snackOverflow0/padaan",
-    image: "/images/psc-presenting.jpg",
+    href: "/projects/padaan",
+    image: "/projects/padaan/explore.jpg",
     gradient: "from-emerald-600 to-teal-900",
   },
   {
     tag: "Featured Project",
     title: "StreamFlix",
     subtitle: "Streaming Platform",
-    href: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
-    image: "/images/streamflix.jpg",
+    href: "/projects/streamflix",
+    image: "/projects/streamflix/home.jpg",
     gradient: "from-rose-700 to-red-950",
   },
   {
@@ -219,87 +225,172 @@ export const featured: FeaturedItem[] = [
 
 export const projects: Project[] = [
   {
+    slug: "lti-travel-agency-system",
     title: "LTI Travel Agency Management System",
+    summary: "Back-office platform that runs a US travel agency's clients, bookings and money",
     role: "US travel agency",
     kind: "client",
-
-    description:
-      "Internal platform for a US travel agency: CRM, itineraries, bookings, automations, financial management and softphone integration.",
-
+    client: "Luxury Travel Institute",
+    liveUrl: "",
+    repoUrl: "",
     image: "/images/lti-travel-agency-system.jpg",
-    href: "https://github.com/snackOverflow0/lti-travel-agency-management-system",
-
+    shots: [],
+    note: "Internal system, so screenshots are not shown to protect client data.",
+    overview: [
+      "A custom management system built for Luxury Travel Institute, a US travel agency. Advisors and owners run their whole workflow in one place: client profiles, trips and itineraries, bookings, commissions and payouts, and client email.",
+      "I build and ship it release by release, matching the features the team relied on in their previous platform while keeping the agency's own design, with US time zones throughout.",
+    ],
+    features: [
+      "CRM with client profiles, contacts and trip history.",
+      "Itinerary builder and a photo library migrated from the old platform.",
+      "Bookings with per-booking commissions, advisor payouts and financial statements.",
+      "Cruise line statement import that creates contacts and bookings and schedules client emails automatically.",
+      "Email tab with transactional email through Brevo and website inquiries routed into contacts.",
+      "Softphone button for the team's Phone.com accounts and staff accounts managed by the owners.",
+    ],
     stack: [],
   },
-
   {
-    title: "Padaan: The Road There",
-    role: "Startup · Team GEIST",
-    kind: "personal",
-
-    description:
-      "A mobile-first travel guide showing how to reach Region I destinations by local transport (jeepney, tricycle, habal-habal, bus, boat), with road maps, fare and time estimates, offline packs and trip planning.",
-
-    image: "/images/psc-presenting.jpg",
-    href: "https://github.com/snackOverflow0/padaan",
-
-    stack: [SiTypescript, FaReact],
-  },
-
-  {
-    title: "StreamFlix",
-    role: "Full-Stack Development",
-    kind: "personal",
-
-    description:
-      "A streaming platform project featuring user authentication, profiles, subscription management, content browsing, and administrative functionality. Built with a focus on application integration, security, and responsive interfaces.",
-
-    image: "/images/streamflix.jpg",
-    href: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
-
-    stack: [FaReact, FaJs, SiSupabase, SiVercel],
-  },
-
-  {
+    slug: "planning-our-cruise",
     title: "Planning Our Cruise",
+    summary: "Cruise planning site that helps travelers find a voyage and talk to an expert",
     role: "Cruise travel website",
     kind: "client",
-
-    description:
-      "A cruise planning website that organizes cruise types and itinerary catalogs, helping travelers explore cruise options and access consultation features through a responsive interface.",
-
-    image: "/images/planningourcruise.png",
-    href: "https://planningourcruise.com",
-
+    client: "Luxury Travel Institute",
+    liveUrl: "https://planningourcruise.com",
+    repoUrl: "",
+    image: "/projects/planning-our-cruise/home.jpg",
+    shots: [
+      { src: "/projects/planning-our-cruise/home.jpg", caption: "Home" },
+      { src: "/projects/planning-our-cruise/cruise-search.jpg", caption: "Cruise finder" },
+      { src: "/projects/planning-our-cruise/destinations.jpg", caption: "Popular destinations" },
+    ],
+    overview: [
+      "A cruise planning website for Luxury Travel Institute. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.",
+      "Inquiries from the site flow into the agency's management system so advisors can follow up quickly.",
+    ],
+    features: [
+      "Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search.",
+      "Destination carousel with featured river, ocean and expedition itineraries.",
+      "Cruise types, itinerary videos and an Our Team page.",
+      "Contact and consultation flow connected to the agency's CRM.",
+      "Responsive layout tuned for phones and tablets.",
+    ],
     stack: [FaReact, FaJs, SiTailwindcss, SiVite],
   },
-
   {
+    slug: "lti-review-platform",
     title: "LTI Review Platform",
+    summary: "Verified client reviews for a US travel agency, Trustpilot style",
     role: "US travel agency",
     kind: "client",
-
-    description:
-      "A review platform concept for Luxury Travel Institute clients, focused on a clean user experience, responsive layouts, and a straightforward review submission journey.",
-
-    image: "/images/lti-review-platform.jpg",
-    href: "https://github.com/snackOverflow0/lti-review-platform",
-
-    stack: [FaReact, FaJs, SiTailwindcss, SiVercel],
+    client: "Luxury Travel Institute",
+    liveUrl: "",
+    repoUrl: "https://github.com/snackOverflow0/lti-review-platform",
+    image: "/projects/lti-review-platform/reviews.jpg",
+    shots: [
+      { src: "/projects/lti-review-platform/reviews.jpg", caption: "Reviews home" },
+      { src: "/projects/lti-review-platform/review-feed.jpg", caption: "Review feed and filters" },
+      { src: "/projects/lti-review-platform/categories.jpg", caption: "Categories" },
+      { src: "/projects/lti-review-platform/write-review.jpg", caption: "Write a review" },
+      { src: "/projects/lti-review-platform/sign-in.jpg", caption: "Client sign in" },
+    ],
+    note: "UI data is mocked.",
+    overview: [
+      "A review site where Luxury Travel Institute's clients share their travel experiences. It follows a Trustpilot-style layout in the agency's navy, cream and gold, with text-first reviews and editorial typography.",
+      "Only verified clients can post. The rule is enforced in the database, not just the interface.",
+    ],
+    features: [
+      "Rating summary, review counts and a feed sorted by most recent, top rated or verified.",
+      "Filters by star rating, destination and experience category.",
+      "Category browser for ocean, river, expedition and other trip types.",
+      "Write-a-review form for signed-in, verified clients.",
+      "Supabase auth with row-level security, plus a demo mode for previews.",
+    ],
+    stack: [FaReact, SiTypescript, SiTailwindcss, SiSupabase],
   },
-
   {
+    slug: "padaan",
+    title: "Padaan: The Road There",
+    summary: "Step-by-step commute guide and trip planner for Region I",
+    role: "Startup · Team GEIST",
+    kind: "personal",
+    client: "Team GEIST · Philippine Startup Challenge XI",
+    liveUrl: "https://padaan.vercel.app",
+    repoUrl: "https://github.com/snackOverflow0/padaan",
+    image: "/projects/padaan/explore.jpg",
+    shots: [
+      { src: "/projects/padaan/explore.jpg", caption: "Explore" },
+      { src: "/projects/padaan/destinations.jpg", caption: "All destinations" },
+      { src: "/projects/padaan/route-map.jpg", caption: "Route on the map" },
+      { src: "/projects/padaan/trip-planner.jpg", caption: "Trip planner" },
+    ],
+    note: "Route data is sample data until verified by local contributors.",
+    overview: [
+      "Padaan shows exactly how to reach places in Region I by local transport: which jeepney, tricycle, habal-habal, bus or boat to take, what to look for, how much it costs and how long it takes.",
+      "Our team pitched it at the Philippine Startup Challenge XI regional round. The interface follows Google Maps, with a draggable bottom sheet on phones and a side panel on desktop.",
+    ],
+    features: [
+      "Explore destinations with category, route status and budget filters.",
+      "Route details with each leg's fare, time, landmark to look for and last-confirmed date.",
+      "Real road maps from wherever you start, drawn with Leaflet.",
+      "Trip planner that builds a day-by-day itinerary you can print or save as PDF.",
+      "Saved places, offline region packs and a 3-step contribute flow.",
+    ],
+    stack: [SiTypescript, FaReact, SiTailwindcss, SiVercel],
+  },
+  {
+    slug: "clip-studio",
     title: "Clip Studio",
+    summary: "Short-video app with AR effects, moderation and creator analytics",
     role: "Team Project",
     kind: "personal",
-
-    description:
-      "A team web app built with Next.js and Supabase, running in Docker for local development.",
-
-    image: "/images/clip-studio.jpg",
-    href: "https://github.com/snackOverflow0/clip-studio",
-
+    client: "Team project",
+    liveUrl: "https://clip-studio-nu.vercel.app",
+    repoUrl: "https://github.com/snackOverflow0/clip-studio",
+    image: "/projects/clip-studio/feed.jpg",
+    shots: [
+      { src: "/projects/clip-studio/feed.jpg", caption: "For You feed" },
+      { src: "/projects/clip-studio/creator-studio.jpg", caption: "Creator Studio analytics" },
+      { src: "/projects/clip-studio/discover.jpg", caption: "Discover" },
+      { src: "/projects/clip-studio/moderation.jpg", caption: "Moderation queue" },
+    ],
+    note: "UI data is mocked.",
+    overview: [
+      "A short-video app for clips up to 30 seconds that works on web and mobile from one backend. Creators record with live effects, viewers watch and react, and moderators review reports.",
+      "Built with Next.js and a Supabase schema with row-level security and an audit trail, running in Docker for local development.",
+    ],
+    features: [
+      "Camera with face-tracked AR effects (MediaPipe) and a 2D fallback, with effects baked into the recording.",
+      "Editor with trimming, filters, location tags and AI caption and hashtag suggestions.",
+      "For You feed, Discover, hashtags, comments, shares and notifications.",
+      "Creator Studio with views, watch-through, engagement and audience charts.",
+      "Moderation queue, appeals and a traceable decision log.",
+    ],
     stack: [SiNextdotjs, SiSupabase, SiDocker],
+  },
+  {
+    slug: "streamflix",
+    title: "StreamFlix",
+    summary: "Streaming platform with separate viewer and admin experiences",
+    role: "Full-Stack Development",
+    kind: "personal",
+    client: "Personal project",
+    liveUrl: "",
+    repoUrl: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
+    image: "/projects/streamflix/home.jpg",
+    shots: [{ src: "/projects/streamflix/home.jpg", caption: "Catalog" }],
+    overview: [
+      "A production-style streaming platform with a viewer app and a separate administrator console.",
+      "Admin access is enforced by the backend through user roles, so the frontend route alone grants nothing.",
+    ],
+    features: [
+      "Sign in, profiles and subscription management.",
+      "Catalog browsing with hover previews and playback.",
+      "Protected admin console for content and users.",
+      "Supabase database with a Node.js backend.",
+    ],
+    stack: [FaReact, FaJs, SiSupabase, SiVercel],
   },
 ];
 
