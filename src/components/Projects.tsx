@@ -67,25 +67,46 @@ function HoverPreview({ src }: { src: string | null }) {
   );
 }
 
-export default function Projects() {
+// One group of rows ("Client projects" or "Personal projects") with its own "+ N more".
+function ProjectGroup({ title, list, onPreview }: { title: string; list: Project[]; onPreview: (src: string | null) => void }) {
   const [showAll, setShowAll] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
-  const shown = showAll ? projects : projects.slice(0, VISIBLE);
-  const hidden = projects.length - VISIBLE;
-
+  const shown = showAll ? list : list.slice(0, VISIBLE);
+  const hidden = list.length - VISIBLE;
+  if (list.length === 0) return null;
   return (
-    <Section id="projects" title="Projects" count={projects.length}>
-      {shown.map((p, i) => <ProjectRow key={p.title} project={p} index={i} onPreview={setPreview} />)}
-      <HoverPreview src={preview} />
-      <div className="mt-4 flex justify-center gap-2">
-        {hidden > 0 && (
+    <div>
+      <div className="mb-2 flex items-baseline justify-between">
+        <h3 className="text-sm font-semibold text-fg">{title}</h3>
+        <span className="text-xs tabular-nums text-soft">{String(list.length).padStart(2, "0")}</span>
+      </div>
+      {shown.map((p, i) => <ProjectRow key={p.title} project={p} index={i} onPreview={onPreview} />)}
+      {hidden > 0 && (
+        <div className="mt-3 flex justify-center">
           <button
             onClick={() => setShowAll((v) => !v)}
             className="rounded-full border border-line bg-chip px-4 py-1.5 text-sm hover:border-fg/30"
           >
             {showAll ? "Show less" : `+ ${hidden} more`}
           </button>
-        )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Projects() {
+  const [preview, setPreview] = useState<string | null>(null);
+  const client = projects.filter((p) => p.kind === "client");
+  const personal = projects.filter((p) => p.kind === "personal");
+
+  return (
+    <Section id="projects" title="Projects" count={projects.length}>
+      <div className="space-y-6">
+        <ProjectGroup title="Client projects" list={client} onPreview={setPreview} />
+        <ProjectGroup title="Personal projects" list={personal} onPreview={setPreview} />
+      </div>
+      <HoverPreview src={preview} />
+      <div className="mt-5 flex justify-center">
         <a
           href={allProjectsHref}
           target="_blank"
