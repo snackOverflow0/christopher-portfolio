@@ -17,7 +17,7 @@ export default function FloatingActions() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className="glass fixed bottom-5 right-5 z-40 grid size-11 place-items-center rounded-full text-muted hover:text-fg"
+      className="glass fixed bottom-[5.75rem] right-[1.625rem] z-40 grid size-11 place-items-center rounded-full text-muted hover:text-fg"
     >
       <ArrowUp className="size-4" />
     </button>

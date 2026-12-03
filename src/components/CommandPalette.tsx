@@ -19,8 +19,7 @@ import {
   Sun,
   Sunset,
   Users,
-  type LucideIcon,
-} from "lucide-react";
+  type LucideIcon, MessageCircle } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import { profile } from "../data/portfolio";
@@ -62,6 +61,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => voi
           );
         },
       },
+      { id: "ask-ai", group: "Actions", label: "Ask the AI assistant", hint: "chat", icon: MessageCircle, run: () => window.dispatchEvent(new Event("open-support-chat")) },
       { id: "email", group: "Actions", label: "Send an email", icon: Mail, run: () => { window.location.href = `mailto:${profile.email}`; } },
       { id: "github", group: "Actions", label: "Open GitHub", hint: `@${profile.githubUser}`, icon: FaGithub, run: () => window.open(`https://github.com/${profile.githubUser}`, "_blank", "noreferrer") },
       { id: "sky-auto", group: "Sky", label: "Auto (your time)", icon: Clock, run: () => onMode("auto") },

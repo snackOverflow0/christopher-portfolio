@@ -1,0 +1,72 @@
+// Built-in replies for the support chat, used when the AI endpoint isn't configured
+// (or can't be reached). They read straight from the portfolio data, so they stay current.
+import { backendProjects, education, experience, involvement, profile, projects, technologies } from "../../data/portfolio";
+
+const has = (q: string, words: string[]) => words.some((w) => q.includes(w));
+const projectLink = (p: (typeof projects)[number]) => `[${p.title}](/projects/${p.slug})`;
+const email = `[${profile.email}](mailto:${profile.email})`;
+
+function findProject(q: string) {
+  return projects.find((p) => {
+    const names = [p.title, p.slug.replace(/-/g, " "), p.title.split(":")[0]].map((n) => n.toLowerCase());
+    return names.some((n) => q.includes(n)) || (p.slug === "lti-travel-agency-system" && has(q, ["management system", "back office", "crm"]));
+  });
+}
+
+export function builtInAnswer(raw: string): string {
+  const q = raw.toLowerCase().replace(/[^\w\s.@-]/g, " ");
+
+  if (has(q, ["hi", "hello", "hey", "good morning", "good evening", "kumusta"]) && q.trim().split(/\s+/).length <= 4) {
+    return `Hi! I can tell you about Christopher's projects, skills, experience or how to work with him. What would you like to know?`;
+  }
+
+  const p = findProject(q);
+  if (p) {
+    const links = [p.liveUrl && `[live site](${p.liveUrl})`, p.repoUrl && `[code](${p.repoUrl})`].filter(Boolean).join(" · ");
+    return `**${p.title}**: ${p.summary} (${p.kind === "client" ? `client: ${p.client}` : p.client.toLowerCase()}).\n\n${p.features.slice(0, 3).map((f) => `- ${f}`).join("\n")}\n\nMore on the ${projectLink(p)} page${links ? ` (${links})` : ""}.`;
+  }
+
+  if (has(q, ["hire", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
+    return `Christopher is open to projects and junior developer roles. The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
+  }
+  if (has(q, ["contact", "email", "reach", "message", "talk", "linkedin"])) {
+    return `You can email Christopher at ${email}, or use the contact form at the bottom of this page. His code is on [GitHub](https://github.com/${profile.githubUser}).`;
+  }
+  if (has(q, ["resume", "cv", "curriculum"])) {
+    return `Here's his [resume (PDF)](${profile.resumeUrl}). It's one page and lists his experience, projects and skills.`;
+  }
+  if (has(q, ["client", "experience", "worked", "work history", "employ", "company", "lti", "luxury travel"])) {
+    return `Christopher's client work so far is with **Luxury Travel Institute**, a US travel agency:\n\n${experience.map((j) => `- ${j.title}: ${j.org.replace("Luxury Travel Institute — ", "")}`).join("\n")}\n\nSee ${projects.filter((x) => x.kind === "client").map(projectLink).join(", ")}.`;
+  }
+  if (has(q, ["backend", "api", "nestjs", "nest", "prisma", "redis", "database", "server"])) {
+    return `He has built ${backendProjects.length} backend APIs with NestJS, Prisma and PostgreSQL, for example:\n\n${backendProjects.slice(0, 4).map((r) => `- [${r.title}](https://github.com/${profile.githubUser}/${r.name}): ${r.description}`).join("\n")}`;
+  }
+  if (has(q, ["skill", "stack", "tech", "language", "framework", "know", "tools", "react", "typescript", "next", "supabase"])) {
+    const all = technologies.flat().map((t) => t.label);
+    return `His main stack is React, TypeScript and Node.js. He also works with ${all.filter((t) => !["React", "Node.js"].includes(t)).join(", ")}, plus Next.js, NestJS, Prisma, Redis and Docker.`;
+  }
+  if (has(q, ["project", "portfolio", "built", "build", "made", "app", "website", "show"])) {
+    return `Here are his projects:\n\n${projects.map((x) => `- ${projectLink(x)}: ${x.summary}`).join("\n")}`;
+  }
+  if (has(q, ["school", "study", "student", "education", "degree", "college", "university", "graduat"])) {
+    const e = education[0];
+    return `He's studying ${e.title} at ${e.org}, ${e.place} (${e.date}).`;
+  }
+  if (has(q, ["contest", "competition", "summit", "startup", "pitch", "award", "event", "involvement"])) {
+    return `Community and events:\n\n${involvement.map((i) => `- ${i.title} (${i.date}), ${i.role}`).join("\n")}`;
+  }
+  if (has(q, ["where", "location", "based", "live", "timezone", "time zone", "from"])) {
+    return `Christopher is based in ${profile.location} (UTC+8) and works remotely with clients in the US.`;
+  }
+  if (has(q, ["who", "about", "yourself", "christopher", "introduce"])) {
+    return `Christopher Castelo is a ${profile.role} (${profile.specialty}) from ${profile.location}. ${profile.outro}`;
+  }
+  return `I'm not sure about that one. I can help with Christopher's projects, skills, experience, resume or contact details. For anything else, email him at ${email}.`;
+}
+
+export const QUICK_PROMPTS = [
+  "What has he built?",
+  "What's his tech stack?",
+  "Is he available for work?",
+  "Tell me about Clip Studio",
+];
