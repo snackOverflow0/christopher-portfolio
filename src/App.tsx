@@ -19,6 +19,7 @@ import GitHubActivity from "./components/GitHubActivity";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
+import ChatWidget from "./components/chat/ChatWidget";
 import ProjectPage from "./components/ProjectPage";
 import { useEffect } from "react";
 import { goToSection, usePath } from "./router";
@@ -77,6 +78,7 @@ export default function App() {
         </div>
       </main>
       <FloatingActions />
+      <ChatWidget />
       <CommandPalette onMode={setMode} />
       <Toaster />
     </>
