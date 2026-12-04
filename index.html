@@ -1,22 +1,19 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-sky="day">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#2e68a0" />
+    <meta name="theme-color" content="#f6f8fa" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="/images/clouds.webp" type="image/webp" />
-    <!-- Set the sky before React loads so night visitors never see a flash of the day sky -->
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..800&display=swap" rel="stylesheet" />
+    <!-- Apply the saved light/dark choice before React loads, so there is no flash -->
     <script>
       (function () {
         var m = "auto";
-        try { m = localStorage.getItem("sky-mode") || "auto"; } catch (e) {}
-        var h = new Date().getHours();
-        var p = m !== "auto" ? m : h >= 6 && h < 17 ? "day" : h >= 17 && h < 19 ? "dusk" : "night";
-        document.documentElement.dataset.sky = p;
-        document.documentElement.dataset.theme = p === "night" ? "dark" : "light";
+        try { m = localStorage.getItem("color-mode") || "auto"; } catch (e) {}
+        var dark = m === "dark" || (m === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();
     </script>
     <meta name="description" content="Christopher Castelo — Full Stack Developer building thoughtful web experiences and reliable backend systems." />

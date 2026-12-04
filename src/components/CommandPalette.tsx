@@ -4,7 +4,6 @@ import { goToSection } from "../router";
 import {
   ArrowRight,
   Briefcase,
-  Clock,
   Copy,
   CornerDownLeft,
   FileText,
@@ -17,13 +16,13 @@ import {
   Search,
   Server,
   Sun,
-  Sunset,
+  Monitor,
   Users,
   type LucideIcon, MessageCircle } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import { profile } from "../data/portfolio";
-import type { SkyMode } from "../hooks/useSky";
+import type { ThemeMode } from "../hooks/useTheme";
 import { toast } from "./Toaster";
 
 interface Action { id: string; group: string; label: string; hint?: string; icon: LucideIcon | IconType; run: () => void }
@@ -35,7 +34,7 @@ export function openPalette() {
 
 const go = goToSection;
 
-export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => void }) {
+export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => void }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
@@ -64,10 +63,9 @@ export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => voi
       { id: "ask-ai", group: "Actions", label: "Ask the AI assistant", hint: "chat", icon: MessageCircle, run: () => window.dispatchEvent(new Event("open-support-chat")) },
       { id: "email", group: "Actions", label: "Send an email", icon: Mail, run: () => { window.location.href = `mailto:${profile.email}`; } },
       { id: "github", group: "Actions", label: "Open GitHub", hint: `@${profile.githubUser}`, icon: FaGithub, run: () => window.open(`https://github.com/${profile.githubUser}`, "_blank", "noreferrer") },
-      { id: "sky-auto", group: "Sky", label: "Auto (your time)", icon: Clock, run: () => onMode("auto") },
-      { id: "sky-day", group: "Sky", label: "Day", icon: Sun, run: () => onMode("day") },
-      { id: "sky-dusk", group: "Sky", label: "Sunset", icon: Sunset, run: () => onMode("dusk") },
-      { id: "sky-night", group: "Sky", label: "Night", icon: Moon, run: () => onMode("night") },
+      { id: "theme-auto", group: "Theme", label: "Sync with system", icon: Monitor, run: () => onMode("auto") },
+      { id: "theme-light", group: "Theme", label: "Light", icon: Sun, run: () => onMode("light") },
+      { id: "theme-dark", group: "Theme", label: "Dark", icon: Moon, run: () => onMode("dark") },
     ];
     if (profile.resumeUrl && profile.resumeUrl !== "#") {
       list.splice(9, 0, { id: "resume", group: "Actions", label: "Open resume", icon: FileText, run: () => window.open(profile.resumeUrl, "_blank", "noreferrer") });
@@ -125,14 +123,14 @@ export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => voi
   let lastGroup = "";
 
   return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-start justify-center bg-black/30 px-4 pt-[14vh] backdrop-blur-[2px]" onClick={() => setOpen(false)}>
+    <div className="fixed inset-0 z-[70] flex items-start justify-center bg-black/40 px-4 pt-[12vh]" onClick={() => setOpen(false)}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="palette-in glass-solid w-full max-w-[560px] overflow-hidden rounded-2xl shadow-2xl"
+        className="palette-in glass-solid w-full max-w-[640px] overflow-hidden rounded-md"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search className="size-4 text-soft" />
@@ -142,7 +140,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => voi
             onChange={(e) => { setQuery(e.target.value); setCursor(0); }}
             placeholder="Search sections and actions…"
             aria-label="Search"
-            className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-soft"
+            className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-soft"
           />
           <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-soft">Esc</kbd>
         </div>
@@ -158,7 +156,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: SkyMode) => voi
                 <button
                   onMouseMove={() => setCursor(i)}
                   onClick={() => run(a)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] ${i === cursor ? "bg-chip" : ""}`}
+                  className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm ${i === cursor ? "bg-chip" : ""}`}
                 >
                   <Icon className="size-4 shrink-0 text-soft" />
                   <span className="flex-1">{a.label}</span>

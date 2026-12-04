@@ -159,12 +159,12 @@ export default function ChatWidget() {
         <section
           role="dialog"
           aria-label="Support chat"
-          className="chat-in fixed inset-x-0 bottom-0 z-[70] flex h-[min(640px,88dvh)] flex-col overflow-hidden rounded-t-3xl border border-line bg-glass-strong shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[390px] sm:rounded-3xl"
+          className="chat-in fixed inset-x-0 bottom-0 z-[70] flex h-[min(640px,88dvh)] flex-col overflow-hidden rounded-t-xl border border-line bg-bg shadow-[var(--overlay-shadow)] sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[390px] sm:rounded-md"
         >
-          <header className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <header className="flex items-center gap-3 border-b border-line bg-subtle px-4 py-3">
             <div className="relative">
               <img src={profile.avatar} alt="" className="size-10 rounded-full object-cover" />
-              <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[var(--glass-strong)] bg-emerald-500" />
+              <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[var(--bg)] bg-success" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">Ask about Christopher</p>
@@ -172,20 +172,20 @@ export default function ChatWidget() {
                 <Sparkles className="size-3" /> {aiReady === false ? "Quick answers" : "AI assistant"} · usually instant
               </p>
             </div>
-            <button onClick={reset} aria-label="Start over" title="Start over" className="rounded-full p-2 text-soft transition hover:bg-chip hover:text-fg"><RotateCcw className="size-4" /></button>
-            <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-2 text-soft transition hover:bg-chip hover:text-fg"><X className="size-4" /></button>
+            <button onClick={reset} aria-label="Start over" title="Start over" className="rounded-full p-2 text-soft transition hover:bg-neutral-muted hover:text-fg"><RotateCcw className="size-4" /></button>
+            <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-2 text-soft transition hover:bg-neutral-muted hover:text-fg"><X className="size-4" /></button>
           </header>
 
           <div ref={listRef} className="thin-scroll flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {messages.map((m) =>
               m.role === "user" ? (
                 <div key={m.id} className="flex justify-end">
-                  <p className="max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-accent px-3.5 py-2 text-sm text-white [html[data-theme=dark]_&]:text-slate-900">{m.content}</p>
+                  <p className="max-w-[82%] whitespace-pre-wrap rounded-md rounded-br-md bg-accent-emphasis px-3.5 py-2 text-sm text-white">{m.content}</p>
                 </div>
               ) : (
                 <div key={m.id} className="flex items-end gap-2">
                   <img src={profile.avatar} alt="" className="size-6 shrink-0 rounded-full object-cover" />
-                  <div className="max-w-[85%] rounded-2xl rounded-bl-md border border-line bg-card px-3.5 py-2 text-sm leading-relaxed">
+                  <div className="max-w-[85%] rounded-md rounded-bl-md border border-line bg-subtle px-3.5 py-2 text-sm leading-relaxed">
                     {m.content ? <Rich text={m.content} /> : (
                       <span className="flex gap-1 py-1.5" aria-label="Typing">
                         {[0, 1, 2].map((i) => <span key={i} className="size-1.5 animate-bounce rounded-full bg-soft" style={{ animationDelay: `${i * 120}ms` }} />)}
@@ -198,14 +198,14 @@ export default function ChatWidget() {
             {showQuick && (
               <div className="flex flex-wrap gap-2 pl-8 pt-1">
                 {QUICK_PROMPTS.map((q) => (
-                  <button key={q} onClick={() => send(q)} className="rounded-full border border-line bg-chip px-3 py-1.5 text-xs font-medium transition hover:border-accent/50 hover:text-accent">{q}</button>
+                  <button key={q} onClick={() => send(q)} className="btn btn-sm">{q}</button>
                 ))}
               </div>
             )}
           </div>
 
           <form onSubmit={submit} className="border-t border-line p-3">
-            <div className="flex items-end gap-2 rounded-2xl border border-line bg-card px-3 py-2 focus-within:border-accent/60">
+            <div className="flex items-end gap-2 rounded-md border border-line bg-card px-3 py-2 focus-within:border-accent/60">
               <textarea
                 ref={inputRef}
                 value={input}
@@ -218,7 +218,7 @@ export default function ChatWidget() {
                 className="max-h-28 min-h-[24px] flex-1 resize-none bg-transparent py-0.5 text-sm outline-none placeholder:text-soft"
               />
               <button type="submit" disabled={!input.trim() || busy} aria-label="Send"
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-white transition disabled:opacity-30 [html[data-theme=dark]_&]:text-slate-900">
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-emphasis text-white transition disabled:opacity-30">
                 <ArrowUp className="size-4" />
               </button>
             </div>
@@ -231,7 +231,7 @@ export default function ChatWidget() {
 
       {/* Nudge */}
       {nudge && !open && (
-        <button onClick={() => { setOpen(true); setNudge(false); }} className="chat-in glass fixed bottom-6 right-[5.25rem] z-[60] max-w-[220px] rounded-2xl rounded-br-md px-3.5 py-2.5 text-left text-xs shadow-lg">
+        <button onClick={() => { setOpen(true); setNudge(false); }} className="chat-in glass fixed bottom-6 right-[5.25rem] z-[60] max-w-[220px] rounded-md rounded-br-md px-3.5 py-2.5 text-left text-xs shadow-lg">
           <span className="font-semibold">Questions about my work?</span>
           <span className="block text-soft">Ask my assistant 👋</span>
         </button>
@@ -242,7 +242,7 @@ export default function ChatWidget() {
         onClick={() => { setOpen((o) => !o); setNudge(false); }}
         aria-label={open ? "Close chat" : "Open support chat"}
         aria-expanded={open}
-        className={`fixed bottom-5 right-5 z-[60] grid size-14 place-items-center rounded-full bg-accent text-white shadow-[0_12px_30px_-8px_rgba(14,90,138,0.65)] transition hover:scale-105 active:scale-95 [html[data-theme=dark]_&]:text-slate-900 ${open ? "max-sm:hidden" : ""}`}
+        className={`fixed bottom-5 right-5 z-[60] grid size-14 place-items-center rounded-full bg-accent-emphasis text-white shadow-lg transition hover:brightness-110 ${open ? "max-sm:hidden" : ""}`}
       >
         {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
         {!open && <span className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-white bg-emerald-500" />}

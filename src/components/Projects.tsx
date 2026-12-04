@@ -24,20 +24,20 @@ function ProjectRow({ project, index, onPreview }: { project: Project; index: nu
       className="group flex items-center gap-4 border-b border-line py-3 last:border-0 first:pt-0"
     >
       {src ? (
-        <img src={src} alt="" loading="lazy" className="h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 rounded-lg border border-line object-cover object-top transition duration-300 group-hover:scale-[1.04] group-hover:shadow-md" />
+        <img src={src} alt="" loading="lazy" className="h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 rounded-md border border-line object-cover object-top transition duration-300 group-hover:scale-[1.04] group-hover:shadow-md" />
       ) : (
-        <div className="grid h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 place-items-center rounded-lg border border-line bg-chip text-lg font-semibold text-soft">
+        <div className="grid h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 place-items-center rounded-md border border-line bg-chip text-lg font-semibold text-soft">
           {title.charAt(0)}
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <h3 className="flex items-center gap-1.5 text-[15px] font-semibold">
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent group-hover:underline">
           {title}
           <ArrowUpRight className="size-3.5 -translate-x-1 text-soft opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
         </h3>
         <p className="line-clamp-2 text-sm text-muted">{summary}</p>
       </div>
-      <span className="hidden shrink-0 text-right text-sm text-soft sm:block">{role}</span>
+      <span className="gh-label hidden shrink-0 sm:inline-flex">{role}</span>
     </a>
   );
 }
@@ -56,7 +56,7 @@ function HoverPreview({ src }: { src: string | null }) {
   return createPortal(
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[55] w-64 overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-[opacity,scale] duration-300 ${src ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
+      className={`pointer-events-none fixed left-0 top-0 z-[55] w-64 overflow-hidden rounded-md border border-white/20 shadow-2xl transition-[opacity,scale] duration-300 ${src ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
       style={{ transform: `translate3d(${pos.x + 24}px, ${pos.y - 80}px, 0)` }}
     >
       {src && <img src={src} alt="" className="aspect-[16/10] w-full object-cover object-top" />}
@@ -75,14 +75,14 @@ function ProjectGroup({ title, list, onPreview }: { title: string; list: Project
     <div>
       <div className="mb-2 flex items-baseline justify-between">
         <h3 className="text-sm font-semibold text-fg">{title}</h3>
-        <span className="text-xs tabular-nums text-soft">{String(list.length).padStart(2, "0")}</span>
+        <span className="counter">{list.length}</span>
       </div>
       {shown.map((p, i) => <ProjectRow key={p.title} project={p} index={i} onPreview={onPreview} />)}
       {hidden > 0 && (
         <div className="mt-3 flex justify-center">
           <button
             onClick={() => setShowAll((v) => !v)}
-            className="rounded-full border border-line bg-chip px-4 py-1.5 text-sm hover:border-fg/30"
+            className="btn"
           >
             {showAll ? "Show less" : `+ ${hidden} more`}
           </button>
@@ -109,7 +109,7 @@ export default function Projects() {
           href={allProjectsHref}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 rounded-full border border-line bg-chip px-4 py-1.5 text-sm hover:border-fg/30"
+          className="btn"
         >
           All on GitHub <ArrowUpRight className="size-3.5" />
         </a>

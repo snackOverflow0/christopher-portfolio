@@ -7,10 +7,10 @@ export default function Hobbies() {
     <Section id="hobbies" title="Outside the IDE">
       <div className="flex items-center justify-between gap-8">
         <div className="max-w-sm">
-          <p className="text-[15px]/7 text-muted">{text}</p>
+          <p className="text-sm/7 text-muted">{text}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {tags.map((t) => (
-              <span key={t} className="rounded-full border border-line bg-chip px-3 py-1 text-xs font-medium">{t}</span>
+              <span key={t} className="gh-topic">{t}</span>
             ))}
           </div>
         </div>
@@ -24,7 +24,7 @@ export default function Hobbies() {
                 src={src}
                 alt=""
                 style={{ transform: `rotate(${i * 6 - 3}deg) translateX(${i * 10}px)`, zIndex: 3 - i }}
-                className="absolute inset-0 h-full w-full rounded-2xl object-cover shadow-2xl"
+                className="absolute inset-0 h-full w-full rounded-md border border-line object-cover shadow-lg"
               />
             ))}
           </div>

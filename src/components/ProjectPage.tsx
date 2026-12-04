@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects } from "../data/portfolio";
 import { linkTo } from "../router";
@@ -29,7 +29,7 @@ function Lightbox({ shots, index, onClose, onMove }: { shots: Shot[]; index: num
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={shot.caption} className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onClick={onClose}>
       <figure className="relative max-w-6xl" onClick={(e) => e.stopPropagation()}>
-        <img src={shot.src} alt={shot.caption} className="max-h-[82vh] w-auto rounded-xl border border-white/15 shadow-2xl" />
+        <img src={shot.src} alt={shot.caption} className="max-h-[82vh] w-auto rounded-md border border-white/15 shadow-2xl" />
         <figcaption className="mt-3 text-center text-sm text-white/75">
           {shot.caption} · {index + 1} / {shots.length}
         </figcaption>
@@ -59,7 +59,7 @@ function Gallery({ project }: { project: Project }) {
     <div className="space-y-4">
       {shots.map((s, i) => (
         <figure key={s.src} data-reveal style={{ transitionDelay: `${Math.min(i, 3) * 60}ms` }}>
-          <button onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-2xl border border-line bg-chip shadow-[0_18px_40px_-24px_rgba(15,23,42,0.55)]" aria-label={`Open ${s.caption}`}>
+          <button onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-md border border-line bg-chip shadow-[0_18px_40px_-24px_rgba(15,23,42,0.55)]" aria-label={`Open ${s.caption}`}>
             <img src={s.src} alt={s.caption} loading={i === 0 ? "eager" : "lazy"} className="w-full transition duration-500 group-hover:scale-[1.015]" />
           </button>
           <figcaption className="mt-2 text-center text-xs text-soft">{s.caption}</figcaption>
@@ -73,7 +73,7 @@ function Gallery({ project }: { project: Project }) {
 
 function NotFound() {
   return (
-    <section className="glass rounded-[20px] p-8 text-center">
+    <section className="glass rounded-md p-8 text-center">
       <h1 className="text-xl font-semibold">Project not found</h1>
       <a href="/#projects" onClick={linkTo("/")} className="mt-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" /> All projects
@@ -94,7 +94,6 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
   if (!project) return <NotFound />;
   const next = projects[(index + 1) % projects.length];
-  const visit = project.liveUrl || project.repoUrl;
 
   const back = (e: MouseEvent<HTMLAnchorElement>) => {
     linkTo("/")(e);
@@ -102,17 +101,28 @@ export default function ProjectPage({ slug }: { slug: string }) {
   };
 
   return (
-    <article className="glass rounded-[20px] p-5 sm:p-8">
-      <a href="/#projects" onClick={back} className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-fg">
+    <article>
+      <a href="/#projects" onClick={back} className="link inline-flex items-center gap-1.5 text-sm">
         <ArrowLeft className="size-4" /> All projects
       </a>
 
-      <header className="mt-6">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">{project.title}</h1>
-        <p className="mt-3 text-[15px] text-muted">{project.summary}</p>
+      {/* Repository-style title row */}
+      <header className="mt-4 flex flex-wrap items-center gap-2 border-b border-line pb-4">
+        <BookMarked className="size-5 text-muted" />
+        <h1 className="text-xl font-semibold">{project.title}</h1>
+        <span className="gh-label">{project.liveUrl || project.repoUrl ? "Public" : "Private"}</span>
+        <div className="ml-auto flex gap-2">
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn-sm"><FaGithub className="size-3.5" /> Code</a>
+          )}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary">Visit site <ArrowUpRight className="size-3.5" /></a>
+          )}
+        </div>
       </header>
+      <p className="mt-4 text-base text-muted">{project.summary}</p>
 
-      <div className="my-7 flex items-center justify-between gap-4 border-y border-line py-4">
+      <div className="my-6 flex items-center gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-chip text-sm font-semibold">
             {project.client.charAt(0)}
@@ -122,56 +132,50 @@ export default function ProjectPage({ slug }: { slug: string }) {
             <p className="truncate text-sm text-soft">{project.role}</p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-4 text-sm">
-          {project.repoUrl && project.liveUrl && (
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label="Source on GitHub" className="text-muted hover:text-fg">
-              <FaGithub className="size-4" />
-            </a>
-          )}
-          {visit ? (
-            <a href={visit} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-fg">
-              {project.liveUrl ? "Visit" : "Code"} <ArrowUpRight className="size-4" />
-            </a>
-          ) : (
-            <span className="text-soft">Private</span>
-          )}
-        </div>
       </div>
 
+      <div className="glass overflow-hidden rounded-md">
+        <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 text-sm font-semibold">
+          <BookOpen className="size-4 text-muted" /> README
+        </div>
+        <div className="p-4 sm:p-6">
       <Gallery project={project} />
 
-      <section className="mt-10">
-        <h2 className="text-lg font-semibold">Overview</h2>
-        <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted">
+      <section className="mt-8">
+        <h2 className="border-b border-line pb-2 text-xl font-semibold">Overview</h2>
+        <div className="mt-3 space-y-3 text-base leading-relaxed">
           {project.overview.map((t) => <p key={t}>{t}</p>)}
         </div>
       </section>
 
       <section className="mt-8">
-        <h2 className="text-lg font-semibold">Features</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted marker:text-soft">
+        <h2 className="border-b border-line pb-2 text-xl font-semibold">Features</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed marker:text-soft">
           {project.features.map((f) => <li key={f}>{f}</li>)}
         </ul>
       </section>
 
       {project.stack.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-lg font-semibold">Stack</h2>
+          <h2 className="border-b border-line pb-2 text-xl font-semibold">Stack</h2>
           <div className="mt-3 flex flex-wrap gap-3 text-xl text-muted">
             {project.stack.map((Icon, i) => <Icon key={i} />)}
           </div>
         </section>
       )}
 
+        </div>
+      </div>
+
       <a
         href={`/projects/${next.slug}`}
         onClick={linkTo(`/projects/${next.slug}`)}
-        className="group mt-10 flex items-center gap-4 rounded-2xl border border-line bg-chip p-3 transition hover:border-fg/30"
+        className="repo-card group mt-6 flex items-center gap-4 rounded-md border border-line p-3"
       >
-        <img src={next.image} alt="" className="h-14 w-24 shrink-0 rounded-lg border border-line object-cover object-top" />
+        <img src={next.image} alt="" className="h-14 w-24 shrink-0 rounded-md border border-line object-cover object-top" />
         <div className="min-w-0 flex-1">
-          <p className="text-xs uppercase tracking-wider text-soft">Next project</p>
-          <p className="truncate font-medium">{next.title}</p>
+          <p className="text-xs text-muted">Next project</p>
+          <p className="truncate font-semibold text-accent group-hover:underline">{next.title}</p>
         </div>
         <ChevronRight className="size-5 text-soft transition group-hover:translate-x-1" />
       </a>

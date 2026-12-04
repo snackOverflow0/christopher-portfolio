@@ -5,29 +5,31 @@ interface Props {
   id?: string;
   title: string;
   subtitle?: string;
-  /** Small number shown at the right of the heading, like "04". */
+  /** Number shown in a counter next to the heading. */
   count?: number;
   action?: { label: string; href: string };
   children: ReactNode;
 }
 
-// Every section is a frosted card with a small heading row, like Marwie Ang's layout.
+// Every section is a GitHub "Box": bordered, 6px corners, a grey header row with the title.
 export default function Section({ id, title, subtitle, count, action, children }: Props) {
   return (
-    <section id={id} data-reveal data-spotlight className="glass scroll-mt-24 rounded-[20px] p-5 sm:p-6 lg:scroll-mt-6">
-      <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
-        <div>
-          <h2 className="text-[15px] font-medium text-muted">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-sm text-soft">{subtitle}</p>}
+    <section id={id} className="glass scroll-mt-16 overflow-hidden rounded-md">
+      <div className="flex items-center justify-between gap-4 border-b border-line bg-subtle px-4 py-3">
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 text-sm font-semibold">
+            {title}
+            {count !== undefined && <span className="counter">{count}</span>}
+          </h2>
+          {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
         </div>
-        {count !== undefined && <span className="text-sm tabular-nums text-soft">{String(count).padStart(2, "0")}</span>}
         {action && (
-          <a href={action.href} className="flex shrink-0 items-center gap-1 text-sm text-soft hover:text-fg">
+          <a href={action.href} target="_blank" rel="noreferrer" className="link flex shrink-0 items-center gap-1 text-sm">
             {action.label} <ArrowUpRight className="size-3.5" />
           </a>
         )}
       </div>
-      {children}
+      <div className="p-4">{children}</div>
     </section>
   );
 }

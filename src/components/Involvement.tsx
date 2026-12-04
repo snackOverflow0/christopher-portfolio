@@ -39,11 +39,7 @@ export default function Involvement() {
               key={c}
               type="button"
               onClick={() => setActive(c)}
-              className={`rounded-full border px-3 py-1 text-xs transition ${
-                active === c
-                  ? "border-fg bg-fg text-bg"
-                  : "border-fg/20 text-fg/70 hover:border-fg/50"
-              }`}
+              className={`btn btn-sm ${active === c ? "!border-accent-emphasis !bg-accent-emphasis !text-white" : ""}`}
             >
               {c}
             </button>
@@ -65,7 +61,7 @@ export default function Involvement() {
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: thumb.src, alt: thumb.alt })}
-                  className="w-full shrink-0 overflow-hidden rounded-xl border border-fg/10 sm:w-48"
+                  className="w-full shrink-0 overflow-hidden rounded-md border border-fg/10 sm:w-48"
                   aria-label={thumb.label}
                 >
                   <img src={thumb.src} alt={thumb.alt} loading="lazy" className="h-full w-full object-cover" />
@@ -74,10 +70,10 @@ export default function Involvement() {
             })()}
 
             <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-widest text-fg/50">
+              <p className="text-xs text-muted">
                 {e.category} · {e.date}
               </p>
-              <h3 className="mt-1 text-base font-medium text-fg">{e.title}</h3>
+              <h3 className="mt-0.5 text-base font-semibold text-fg">{e.title}</h3>
               <p className="text-sm font-semibold text-fg/80">{e.organizer}</p>
               <p className="mt-2 text-sm text-fg/70">
                 <span className="font-semibold">Role:</span> {e.role}
@@ -91,7 +87,7 @@ export default function Involvement() {
                 <button
                   type="button"
                   onClick={() => setLightbox({ src: e.certificateImage!, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}` })}
-                  className="mt-2 text-[11px] font-medium uppercase tracking-widest text-fg/60 hover:text-fg"
+                  className="link mt-2 text-xs"
                 >
                   View certificate ↗
                 </button>
@@ -103,7 +99,7 @@ export default function Involvement() {
 
       {photos.length > 0 && (
         <div className="mt-5 border-t border-line pt-5" id="events">
-          <h3 className="text-[15px] font-medium text-muted">Event photos</h3>
+          <h3 className="text-sm font-medium text-muted">Event photos</h3>
           <p className="mt-1 text-sm text-fg/60">Photos from events, pitches, and moments outside the IDE.</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {photos.map((p) => (
@@ -111,7 +107,7 @@ export default function Involvement() {
                 key={p.src}
                 type="button"
                 onClick={() => setLightbox(p)}
-                className="aspect-[4/3] overflow-hidden rounded-xl border border-fg/10"
+                className="aspect-[4/3] overflow-hidden rounded-md border border-fg/10"
               >
                 <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
               </button>
@@ -138,7 +134,7 @@ export default function Involvement() {
           <img
             src={lightbox.src}
             alt={lightbox.alt}
-            className="max-h-[90vh] max-w-full rounded-lg object-contain"
+            className="max-h-[90vh] max-w-full rounded-md object-contain"
             onClick={(ev) => ev.stopPropagation()}
           />
         </div>,
