@@ -1,10 +1,9 @@
-import useSky from "./hooks/useSky";
+import useTheme from "./hooks/useTheme";
 import useMotion from "./hooks/useMotion";
-import ScrollProgress from "./components/ScrollProgress";
 import CommandPalette from "./components/CommandPalette";
 import Toaster from "./components/Toaster";
-import SkyBackground from "./components/SkyBackground";
-import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
+import ProfileCard from "./components/ProfileCard";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
 import Involvement from "./components/Involvement";
@@ -24,10 +23,11 @@ import ProjectPage from "./components/ProjectPage";
 import { useEffect } from "react";
 import { goToSection, usePath } from "./router";
 
-// Layout: sky behind everything, floating sidebar on the left, one column of sections.
+// Layout, like a GitHub profile: global header with tabs, profile column on the left,
+// sections on the right.
 // Reorder or remove lines below to change the page.
 export default function App() {
-  const { mode, phase, setMode } = useSky();
+  const { mode, theme, setMode } = useTheme();
   useMotion();
   const path = usePath();
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
@@ -48,18 +48,19 @@ export default function App() {
 
   return (
     <>
-      <ScrollProgress />
-      <SkyBackground phase={phase} />
-      <Sidebar mode={mode} phase={phase} onMode={setMode} />
-      <main className="lg:pl-[284px]">
-        <div className="mx-auto max-w-[680px] space-y-4 px-3 pb-10 pt-20 sm:px-5 lg:pt-12">
-          {slug ? (
-            <>
-              <ProjectPage slug={decodeURIComponent(slug)} />
-              <Footer />
-            </>
-          ) : (
-            <>
+      <Header mode={mode} theme={theme} onMode={setMode} onProjectPage={!!slug} />
+      <main className="mx-auto max-w-[1280px] px-4 pb-10 pt-6 md:px-6 lg:px-8">
+        {slug ? (
+          <div className="mx-auto max-w-[1012px] space-y-6">
+            <ProjectPage slug={decodeURIComponent(slug)} />
+            <Footer />
+          </div>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-[minmax(0,256px)_minmax(0,1fr)] lg:grid-cols-[296px_minmax(0,1fr)]">
+            <aside className="md:pt-0">
+              <ProfileCard />
+            </aside>
+            <div className="min-w-0 space-y-6">
               <Hero />
               <FeaturedWork />
               <Experience />
@@ -73,9 +74,9 @@ export default function App() {
               <GitHubActivity />
               <Contact />
               <Footer />
-            </>
-          )}
-        </div>
+            </div>
+          </div>
+        )}
       </main>
       <FloatingActions />
       <ChatWidget />

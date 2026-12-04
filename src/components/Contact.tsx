@@ -32,8 +32,8 @@ export default function Contact() {
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
   };
 
-  const input = "w-full rounded-xl border border-line bg-chip px-3.5 py-2.5 text-[15px] outline-none placeholder:text-soft focus:border-accent";
-  const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-red-500">{errors[f]}</p>;
+  const input = "gh-input";
+  const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
 
   return (
     <Section id="contact" title="Contact" subtitle="Freelance web projects, collaborations or just a hello.">
@@ -59,7 +59,7 @@ export default function Contact() {
           <p className="text-xs text-soft">
             Opens your email app with this message, addressed to {profile.email}.
           </p>
-          <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg hover:opacity-90">
+          <button type="submit" className="btn btn-primary">
             <Send className="size-4" /> Send
           </button>
         </div>

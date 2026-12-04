@@ -1,40 +1,39 @@
-import type { CSSProperties } from "react";
-import { ArrowRight } from "lucide-react";
+import { BookMarked, ArrowUpRight } from "lucide-react";
 import { featured } from "../data/portfolio";
 import { isInternal, linkTo } from "../router";
 
-// Colored banner cards, like Marwie's "Out now" and course banners.
-// The first two items from `featured` in src/data/portfolio.ts are shown.
+// "Pinned" cards, like the pinned repositories on a GitHub profile.
 export default function FeaturedWork() {
   if (featured.length === 0) return null;
-
   return (
-    <div id="highlights" className="space-y-3">
-      {featured.slice(0, 2).map((item, i) => (
-        <a
-          key={item.title}
-          data-reveal
-          style={{ "--delay": `${i * 90}ms` } as CSSProperties}
-          href={item.href}
-          {...(isInternal(item.href) ? { onClick: linkTo(item.href) } : { target: "_blank", rel: "noreferrer" })}
-          className={`shine group relative flex items-center justify-between gap-4 overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-br p-5 min-h-[132px] text-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.45)] sm:p-6 ${item.gradient}`}
-        >
-          {item.image && (
-            <img
-              src={item.image}
-              alt=""
-              loading="lazy"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%] object-cover opacity-90 transition duration-700 group-hover:scale-105 [mask-image:linear-gradient(to_right,transparent,black_55%)]"
-            />
-          )}
-          <div className="relative min-w-0 max-w-[60%] drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-white/75">{item.tag}</p>
-            <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
-            <p className="text-sm text-white/80">{item.subtitle}</p>
-          </div>
-          <ArrowRight className="relative size-9 rounded-full bg-black/30 p-2 backdrop-blur shrink-0 transition group-hover:translate-x-1" />
-        </a>
-      ))}
+    <div id="highlights">
+      <h2 className="mb-2 text-base font-normal">Pinned</h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {featured.slice(0, 4).map((item) => {
+          const internal = isInternal(item.href);
+          return (
+            <a
+              key={item.title}
+              href={item.href}
+              {...(internal ? { onClick: linkTo(item.href) } : { target: "_blank", rel: "noreferrer" })}
+              className="repo-card group flex flex-col rounded-md border border-line bg-bg p-4"
+            >
+              <div className="flex items-center gap-2">
+                <BookMarked className="size-4 shrink-0 text-muted" />
+                <span className="truncate text-sm font-semibold text-accent group-hover:underline">{item.title}</span>
+                <span className="gh-label ml-auto">{item.tag.split("·")[0].trim()}</span>
+              </div>
+              <p className="mt-2 flex-1 text-xs text-muted">{item.subtitle}</p>
+              {item.image && (
+                <img src={item.image} alt="" loading="lazy" className="mt-3 aspect-[2/1] w-full rounded-md border border-line object-cover object-top" />
+              )}
+              <p className="mt-3 inline-flex items-center gap-1 text-xs text-muted">
+                {internal ? "Case study" : "Live site"} <ArrowUpRight className="size-3" />
+              </p>
+            </a>
+          );
+        })}
+      </div>
     </div>
   );
 }

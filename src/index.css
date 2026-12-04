@@ -1,43 +1,67 @@
 @import "tailwindcss";
 
-/* dark: utilities follow the night sky (data-theme="dark"), not the OS setting */
+/* dark: utilities follow the chosen theme (data-theme="dark"), set by useTheme */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* 1) Theme colors live in CSS variables. useSky sets <html data-theme> (light for day and
-      sunset, dark for night) and <html data-sky> (day, dusk or night). */
+/* 1) GitHub (Primer) color tokens. useTheme sets <html data-theme="light" | "dark">. */
 :root,
 [data-theme="light"] {
-  --bg: #dbe8f3;
-  --glass: rgba(255, 255, 255, 0.66);
-  --glass-strong: rgba(255, 255, 255, 0.86);
-  --card: rgba(255, 255, 255, 0.55);
-  --chip: rgba(255, 255, 255, 0.72);
-  --fg: #0f172a;
-  --muted: #475569;
-  --soft: #64748b;
-  --line: rgba(15, 23, 42, 0.1);
-  --accent: #0e5a8a;
+  --bg: #ffffff;            /* canvas default */
+  --subtle: #f6f8fa;        /* canvas subtle: box headers, buttons */
+  --inset: #f6f8fa;
+  --header: #f6f8fa;        /* top bar */
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --card: #ffffff;
+  --chip: #f6f8fa;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --soft: #59636e;
+  --line: #d1d9e0;
+  --line-muted: #d1d9e0b3;
+  --accent: #0969da;        /* links */
+  --accent-emphasis: #0969da;
+  --accent-muted: #ddf4ff;
+  --success: #1f883d;
+  --success-hover: #1c8139;
+  --tab-active: #fd8c73;
+  --neutral-muted: #818b981f;
+  --btn-hover: #eff2f5;
+  --overlay-shadow: 0 1px 1px 0 #1f23280a, 0 1px 3px 0 #1f232814, 0 8px 24px 0 #42474e1f;
+  --cal-0: #eff2f5; --cal-1: #aceebb; --cal-2: #4ac26b; --cal-3: #2da44e; --cal-4: #116329;
 }
 [data-theme="dark"] {
-  --bg: #070b16;
-  --glass: rgba(9, 14, 28, 0.62);
-  --glass-strong: rgba(9, 14, 28, 0.86);
-  --card: rgba(255, 255, 255, 0.06);
-  --chip: rgba(255, 255, 255, 0.08);
-  --fg: #eef2f7;
-  --muted: #b4bfcd;
-  --soft: #8592a6;
-  --line: rgba(255, 255, 255, 0.1);
-  --accent: #93c5fd;
-}
-[data-sky="dusk"] {
-  --glass: rgba(255, 247, 241, 0.68);
-  --accent: #9a3f5c;
+  --bg: #0d1117;
+  --subtle: #151b23;
+  --inset: #010409;
+  --header: #010409;
+  --glass: #0d1117;
+  --glass-strong: #151b23;
+  --card: #0d1117;
+  --chip: #212830;
+  --fg: #f0f6fc;
+  --muted: #9198a1;
+  --soft: #9198a1;
+  --line: #3d444d;
+  --line-muted: #3d444db3;
+  --accent: #4493f8;
+  --accent-emphasis: #1f6feb;
+  --accent-muted: #388bfd1a;
+  --success: #238636;
+  --success-hover: #29903b;
+  --tab-active: #f78166;
+  --neutral-muted: #656c7633;
+  --btn-hover: #262c36;
+  --overlay-shadow: 0 0 0 1px #3d444d, 0 8px 24px 0 #010409;
+  --cal-0: #151b23; --cal-1: #033a16; --cal-2: #196c2e; --cal-3: #2ea043; --cal-4: #56d364;
 }
 
-/* 2) Expose the variables as Tailwind colors: bg-glass, text-fg, text-muted, border-line ... */
+/* 2) Expose the variables as Tailwind colors: bg-subtle, text-fg, text-muted, border-line ... */
 @theme inline {
   --color-bg: var(--bg);
+  --color-subtle: var(--subtle);
+  --color-inset: var(--inset);
+  --color-header: var(--header);
   --color-glass: var(--glass);
   --color-glass-strong: var(--glass-strong);
   --color-card: var(--card);
@@ -47,204 +71,96 @@
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-accent-emphasis: var(--accent-emphasis);
+  --color-accent-muted: var(--accent-muted);
+  --color-success: var(--success);
+  --color-neutral-muted: var(--neutral-muted);
+  --color-btn-hover: var(--btn-hover);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-html { scroll-behavior: smooth; }
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  transition: color 0.6s ease;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); }
+a { text-underline-offset: 0.2rem; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid var(--accent-emphasis); outline-offset: -2px; }
+textarea:focus-visible, input:focus-visible { outline: none; }
+
+@layer components {
+/* Boxes: every section, card and panel. Kept under the old "glass" names so all components follow. */
+.glass, .glass-solid { background: var(--bg); border: 1px solid var(--line); }
+.glass-solid { box-shadow: var(--overlay-shadow); }
+
+/* Primer-style building blocks */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap;
+  color: var(--fg); background: var(--subtle); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 0 #1f23280a; transition: background-color 80ms ease;
+}
+.btn:hover { background: var(--btn-hover); }
+.btn-sm { height: 28px; padding: 0 8px; font-size: 12px; }
+.btn-primary { color: #fff; background: var(--success); border-color: #1f232826; }
+.btn-primary:hover { background: var(--success-hover); }
+.btn-invisible { background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); }
+.btn-invisible:hover { background: var(--neutral-muted); color: var(--fg); }
+.gh-label {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 0 7px; height: 20px; border-radius: 9999px;
+  font-size: 12px; font-weight: 500; line-height: 18px; white-space: nowrap;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.gh-topic {
+  display: inline-flex; align-items: center; padding: 0 10px; height: 22px; border-radius: 9999px;
+  font-size: 12px; font-weight: 500; line-height: 22px;
+  color: var(--accent); background: var(--accent-muted);
+}
+.gh-topic:hover { background: var(--accent-emphasis); color: #fff; }
+.counter {
+  display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 2em;
+  font-size: 12px; font-weight: 500; line-height: 18px; text-align: center;
+  background: var(--neutral-muted); color: var(--fg);
+}
+.gh-input {
+  width: 100%; padding: 5px 12px; min-height: 32px; border-radius: 6px;
+  font-size: 14px; line-height: 20px; color: var(--fg);
+  background: var(--bg); border: 1px solid var(--line); outline: none;
+  box-shadow: inset 0 1px 0 0 #d1d9e033;
+}
+.gh-input:focus { border-color: var(--accent-emphasis); box-shadow: inset 0 0 0 1px var(--accent-emphasis); }
+.gh-input::placeholder { color: var(--muted); }
+.link { color: var(--accent); }
+.link:hover { text-decoration: underline; }
+.lang-dot { display: inline-block; width: 12px; height: 12px; border-radius: 9999px; border: 1px solid #1f23281a; }
 }
 
-/* Frosted panel used by the sidebar and every section. */
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-  transition: background-color 0.6s ease, border-color 0.6s ease;
-}
-
-/* 3) The sky ------------------------------------------------------------ */
-.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.sky-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
-.sky-day   { background: linear-gradient(180deg, #2b64a0 0%, #4f8bc4 35%, #8dbde3 70%, #c4def1 100%); }
-.sky-dusk  { background: linear-gradient(180deg, #2f3a6b 0%, #6b5a8e 30%, #c9788a 62%, #f3b47c 100%); }
-.sky-night { background: linear-gradient(180deg, #03060d 0%, #07102a 45%, #10204a 80%, #1a2d55 100%); }
-.sky[data-phase="day"] .sky-day,
-.sky[data-phase="dusk"] .sky-dusk,
-.sky[data-phase="night"] .sky-night { opacity: 1; }
-
-/* Clouds: one tileable image (2400x1350) repeated sideways and drifting slowly. */
-.sky-clouds {
-  position: absolute; inset: 0;
-  background: url("/images/clouds.webp") repeat-x 0 0 / auto 100%;
-  transition: filter 1.6s ease, opacity 1.6s ease;
-  animation: cloud-drift 240s linear infinite;
-}
-.sky-clouds-front {
-  opacity: 0.5;
-  transform: scale(1.35) scaleX(-1);
-  transform-origin: 50% 100%;
-  animation-duration: 150s;
-}
-@keyframes cloud-drift { to { background-position: -177.78vh 0; } }
-
-.sky[data-phase="dusk"] .sky-clouds { filter: sepia(0.45) saturate(1.7) hue-rotate(-25deg) brightness(0.95); }
-.sky[data-phase="night"] .sky-clouds { filter: brightness(0.32) saturate(0.6) hue-rotate(15deg); opacity: 0.7; }
-.sky[data-phase="night"] .sky-clouds-front { opacity: 0.22; }
-
-.sky-sun, .sky-moon { position: absolute; border-radius: 50%; transition: opacity 1.6s ease; opacity: 0; }
-.sky-sun {
-  top: -14vh; right: -6vw; width: 60vh; height: 60vh;
-  background: radial-gradient(circle, rgba(255, 249, 225, 0.95) 0%, rgba(255, 236, 170, 0.45) 22%, rgba(255, 236, 170, 0) 62%);
-}
-.sky-moon {
-  top: 9vh; right: 12vw; width: 9vh; height: 9vh;
-  background: radial-gradient(circle at 38% 38%, #fffdf0 0%, #ece4c4 60%, #d8cfa9 100%);
-  box-shadow: 0 0 40px 10px rgba(236, 228, 196, 0.25), 0 0 120px 40px rgba(160, 180, 230, 0.12);
-}
-.sky[data-phase="day"] .sky-sun { opacity: 1; }
-.sky[data-phase="dusk"] .sky-sun { opacity: 0.6; top: 30vh; filter: hue-rotate(-20deg) saturate(1.6); }
-.sky[data-phase="night"] .sky-moon { opacity: 1; }
-
-.sky-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
-.sky-stars span { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 6s ease-in-out infinite; }
-.sky[data-phase="night"] .sky-stars { opacity: 1; }
-.sky[data-phase="dusk"] .sky-stars { opacity: 0.25; }
-@keyframes twinkle { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
-
-/* 4) Scrolling rows (kept for any marquee use) */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee 40s linear infinite; }
-.marquee-reverse { animation: marquee 40s linear infinite reverse; }
-
-@media (prefers-reduced-motion: reduce) {
-  .sky-clouds, .sky-stars span, .marquee, .marquee-reverse { animation: none; }
-}
-
-/* 5) Motion ---------------------------------------------------------------- */
-/* Scroll reveal: elements start slightly low and transparent, then rise in. */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(22px) scale(0.985);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--delay, 0ms);
-}
-[data-reveal].is-visible { opacity: 1; transform: none; }
-/* Rows inside a revealed card arrive one after another. */
-[data-reveal] [data-stagger] {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 70ms + 120ms);
-}
-[data-reveal].is-visible [data-stagger] { opacity: 1; transform: none; }
-
-/* Cursor spotlight on cards */
-[data-spotlight] { position: relative; isolation: isolate; }
-[data-spotlight]::before {
-  content: "";
-  position: absolute; inset: 0; z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-[data-spotlight]:hover::before { opacity: 1; }
-:root, [data-theme="light"] { --spot: rgba(255, 255, 255, 0.75); }
-[data-theme="dark"] { --spot: rgba(147, 197, 253, 0.12); }
-
-/* Scroll progress bar */
-.scroll-progress { background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6); }
-
-/* Page-load entrance for the sidebar */
-@keyframes sidebar-in { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
-.sidebar-in { animation: sidebar-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal], [data-reveal] [data-stagger] { opacity: 1; transform: none; transition: none; }
-  .sidebar-in { animation: none; }
-}
-
-/* Hero: rotating gradient ring, typing caret, pulsing status dot */
-@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.avatar-ring {
-  background: conic-gradient(from var(--ring-angle), #38bdf8, #a78bfa, #f472b6, #fbbf24, #38bdf8);
-  box-shadow: 0 0 40px -6px rgba(167, 139, 250, 0.55);
-  animation: ring-spin 7s linear infinite;
-}
-@keyframes ring-spin { to { --ring-angle: 360deg; } }
+/* 5) Motion: GitHub is calm, so sections simply appear. */
+[data-reveal], [data-reveal] [data-stagger] { opacity: 1; transform: none; }
 .caret { animation: caret-blink 1s steps(1) infinite; }
 @keyframes caret-blink { 50% { opacity: 0; } }
-.pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 9999px; background: #10b981; }
-.pulse-dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; background: #10b981;
-  animation: pulse-ring 1.8s ease-out infinite;
-}
-@keyframes pulse-ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.8); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .avatar-ring, .caret, .pulse-dot::after { animation: none; } }
-
-/* Sky depth: cloud layers move at different speeds with scroll and pointer */
-.sky-parallax { position: absolute; inset: -6% -4%; will-change: transform; }
-.sky-parallax-back {
-  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--sy, 0) * -0.04px + var(--py, 0) * -6px), 0);
-}
-.sky-parallax-front {
-  transform: translate3d(calc(var(--px, 0) * -26px), calc(var(--sy, 0) * -0.11px + var(--py, 0) * -14px), 0);
-}
-
-/* Shooting stars: a thin streak that crosses part of the sky every ~24s */
-.shooting-star {
-  position: absolute; width: 120px; height: 1.5px; border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
-  opacity: 0; transform: rotate(-28deg);
-  animation: shoot 24s linear infinite;
-}
-@keyframes shoot {
-  0% { opacity: 0; transform: rotate(-28deg) translateX(0); }
-  1% { opacity: 1; }
-  4% { opacity: 0; transform: rotate(-28deg) translateX(-340px); }
-  100% { opacity: 0; transform: rotate(-28deg) translateX(-340px); }
-}
-.sky[data-phase="dusk"] .shooting-star, .sky[data-phase="day"] .shooting-star { display: none; }
-@media (prefers-reduced-motion: reduce) { .shooting-star { display: none; } }
+.pulse-dot { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: var(--success); }
 
 /* Command palette and toast */
-.glass-solid {
-  background: var(--glass-strong);
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
-}
 @keyframes palette-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
 .palette-in { animation: palette-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .toast-in { animation: toast-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-/* Light sweep across banner cards on hover */
-.shine::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, transparent 66%);
-  transform: translateX(-120%);
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.shine:hover::after { transform: translateX(120%); }
-@media (prefers-reduced-motion: reduce) { .shine::after { display: none; } }
-
-/* Backend repo cards: lift and glow on hover */
-.repo-card { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.6s ease; }
-.repo-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--accent) 70%, transparent); }
-[data-reveal].is-visible .repo-card[data-stagger]:hover { transform: translateY(-3px); transition-delay: 0s; }
-
-/* Language bar grows in when its card is revealed */
-[data-reveal] .lang-seg { transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 120ms + 250ms); }
-[data-reveal].is-visible .lang-seg { transform: none; }
-@media (prefers-reduced-motion: reduce) { .lang-seg { transform: none !important; } .repo-card:hover { transform: none; } }
+/* Repo cards: GitHub keeps them flat; only the border darkens a touch. */
+.repo-card { transition: border-color 80ms ease; }
+.repo-card:hover { border-color: color-mix(in srgb, var(--muted) 60%, var(--line)); }
 
 /* Thin, quiet horizontal scrollbar (contribution calendar) */
 .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

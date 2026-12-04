@@ -11,10 +11,10 @@ export default function Technologies() {
       <div className="space-y-3">
         {technologies.map((row, i) => (
           <div key={i} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
-            <p className="w-36 shrink-0 pt-1 text-sm text-soft">{LABELS[i] ?? "More"}</p>
+            <p className="w-36 shrink-0 pt-0.5 text-sm font-semibold">{LABELS[i] ?? "More"}</p>
             <div className="flex flex-wrap gap-1.5">
               {row.map(({ label, icon: Icon, color }) => (
-                <span key={label} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-chip px-2.5 py-1 text-sm">
+                <span key={label} className="inline-flex items-center gap-1.5 rounded-md border border-line bg-subtle px-2 py-0.5 text-[13px]">
                   <Icon className={color} /> {label}
                 </span>
               ))}
