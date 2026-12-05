@@ -5,6 +5,7 @@ import { openContact } from "./ContactModal";
 import {
   ArrowRight,
   Briefcase,
+  BriefcaseBusiness,
   Copy,
   CornerDownLeft,
   FileText,
@@ -44,6 +45,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
 
   const actions = useMemo<Action[]>(() => {
     const list: Action[] = [
+      { id: "services", group: "Go to", label: "Services", icon: BriefcaseBusiness, run: () => go("/services") },
       { id: "experience", group: "Go to", label: "Experience", icon: Briefcase, run: () => go("#experience") },
       { id: "projects", group: "Go to", label: "Projects", icon: FolderGit2, run: () => go("/projects") },
       { id: "backend", group: "Go to", label: "Backend APIs", icon: Server, run: () => go("/backend") },

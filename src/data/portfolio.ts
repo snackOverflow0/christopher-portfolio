@@ -8,6 +8,7 @@
 
 import type {
   Certifications,
+  Service,
   StackGroup,
   CommunityInfo,
   FeaturedItem,
@@ -714,4 +715,48 @@ export const stackGroups: StackGroup[] = [
     label: "CMS",
     items: [{ label: "WordPress", icon: FaWordpress, color: "text-sky-600", note: "Client sites" }],
   },
+];
+
+// ============================================================
+// SERVICES PAGE (/services): what I can be hired for. Each "examples" entry is a project
+// slug (opens /projects/<slug>) or a site path such as "/backend".
+// ============================================================
+
+export const services: Service[] = [
+  {
+    icon: "app",
+    title: "Web apps and dashboards",
+    summary: "Custom back-office systems that replace spreadsheets: clients, bookings, payments and reports in one place.",
+    includes: ["Role-based logins for staff and admins", "Data tables, search and filters", "Reports, exports and audit trails", "Hosting and deployment"],
+    examples: ["lti-travel-agency-system", "lti-review-platform"],
+  },
+  {
+    icon: "site",
+    title: "Websites and landing pages",
+    summary: "Fast, responsive business websites that explain what you offer and turn visitors into enquiries.",
+    includes: ["Responsive design for phones and desktops", "Contact and enquiry forms", "Basic SEO and analytics setup", "WordPress or React, whichever fits"],
+    examples: ["planning-our-cruise"],
+  },
+  {
+    icon: "api",
+    title: "Backend APIs",
+    summary: "Secure REST APIs and databases for your web or mobile app, built to grow with your users.",
+    includes: ["JWT login with refresh tokens", "PostgreSQL schema and migrations", "Caching and rate limiting", "API documentation for your frontend team"],
+    examples: ["/backend"],
+  },
+  {
+    icon: "automation",
+    title: "Integrations and automations",
+    summary: "Connect the tools you already use so routine work happens on its own.",
+    includes: ["Scheduled emails and statements", "Imports from spreadsheets and other systems", "Third-party APIs and webhooks", "Clear logs when something fails"],
+    examples: ["lti-travel-agency-system"],
+  },
+];
+
+// Steps shown under "How I work" on the Services page.
+export const serviceProcess = [
+  { title: "Discovery call", text: "We talk through the problem, who will use it and what success looks like." },
+  { title: "Plan and estimate", text: "You get a short written scope with milestones, so there are no surprises." },
+  { title: "Build in the open", text: "Regular previews on a live link and quick updates in your preferred channel." },
+  { title: "Launch and support", text: "I deploy, hand over the code and docs, and stay available for fixes." },
 ];

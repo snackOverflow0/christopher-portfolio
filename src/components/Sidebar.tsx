@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import {
   Activity,
   Briefcase,
+  BriefcaseBusiness,
   FileText,
   FolderGit2,
   Layers,
@@ -33,6 +34,7 @@ import { goToSection, linkTo, usePath } from "../router";
 interface NavItem { label: string; href: string; icon: LucideIcon; count?: number; external?: boolean }
 
 const main: NavItem[] = [
+  { label: "Services", href: "/services", icon: BriefcaseBusiness },
   { label: "Experience", href: "#experience", icon: Briefcase },
   { label: "Backend", href: "/backend", icon: Server, count: backendProjects.length },
   { label: "Community", href: "/community", icon: Users, count: involvement.length },

@@ -14,6 +14,7 @@ import BackendPage from "./components/Backend";
 import MoreWork from "./components/MoreWork";
 import StackPage from "./components/StackPage";
 import ProjectsPage from "./components/ProjectsPage";
+import ServicesPage from "./components/ServicesPage";
 import Technologies from "./components/Technologies";
 import GitHubActivity from "./components/GitHubActivity";
 import Footer from "./components/Footer";
@@ -38,6 +39,7 @@ export default function App() {
     "/community": CommunityPage,
     "/stack": StackPage,
     "/projects": ProjectsPage,
+    "/services": ServicesPage,
   };
   const Inner = pages[page];
   const inner = Inner ? <Inner /> : null;
