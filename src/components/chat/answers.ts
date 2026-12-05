@@ -1,6 +1,6 @@
 // Built-in replies for the support chat, used when the AI endpoint isn't configured
 // (or can't be reached). They read straight from the portfolio data, so they stay current.
-import { backendProjects, education, experience, involvement, profile, projects, technologies } from "../../data/portfolio";
+import { backendProjects, education, experience, involvement, profile, projects, stackGroups } from "../../data/portfolio";
 
 const has = (q: string, words: string[]) => words.some((w) => q.includes(w));
 const projectLink = (p: (typeof projects)[number]) => `[${p.title}](/projects/${p.slug})`;
@@ -27,7 +27,7 @@ export function builtInAnswer(raw: string): string {
   }
 
   if (has(q, ["hire", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
-    return `Christopher is open to projects and junior developer roles. The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
+    return `Christopher is open to freelance projects and junior developer roles. See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
   if (has(q, ["contact", "email", "reach", "message", "talk", "linkedin"])) {
     return `You can email Christopher at ${email}, or use the Contact button in the sidebar. His code is on [GitHub](https://github.com/${profile.githubUser}).`;
@@ -39,14 +39,13 @@ export function builtInAnswer(raw: string): string {
     return `Christopher's client work so far is with **Luxury Travel Institute**, a US travel agency:\n\n${experience.map((j) => `- ${j.title}: ${j.org.replace("Luxury Travel Institute — ", "")}`).join("\n")}\n\nSee ${projects.filter((x) => x.kind === "client").map(projectLink).join(", ")}.`;
   }
   if (has(q, ["backend", "api", "nestjs", "nest", "prisma", "redis", "database", "server"])) {
-    return `He has built ${backendProjects.length} backend APIs with NestJS, Prisma and PostgreSQL, for example:\n\n${backendProjects.slice(0, 4).map((r) => `- [${r.title}](https://github.com/${profile.githubUser}/${r.name}): ${r.description}`).join("\n")}`;
+    return `He has built ${backendProjects.length} backend APIs with NestJS, Prisma and PostgreSQL, for example:\n\n${backendProjects.slice(0, 4).map((r) => `- [${r.title}](https://github.com/${profile.githubUser}/${r.name}): ${r.description}`).join("\n")}\n\nAll of them are on the [Backend page](/backend).`;
   }
   if (has(q, ["skill", "stack", "tech", "language", "framework", "know", "tools", "react", "typescript", "next", "supabase"])) {
-    const all = technologies.flat().map((t) => t.label);
-    return `His main stack is React, TypeScript and Node.js. He also works with ${all.filter((t) => !["React", "Node.js"].includes(t)).join(", ")}, plus Next.js, NestJS, Prisma, Redis and Docker.`;
+    return `His main stack is React, TypeScript and Node.js.\n\n${stackGroups.map((g) => `- **${g.label}:** ${g.items.map((t) => t.label).join(", ")}`).join("\n")}\n\nThe [Stack page](/stack) shows where he uses each one.`;
   }
   if (has(q, ["project", "portfolio", "built", "build", "made", "app", "website", "show"])) {
-    return `Here are his projects:\n\n${projects.map((x) => `- ${projectLink(x)}: ${x.summary}`).join("\n")}`;
+    return `Here are his projects:\n\n${projects.map((x) => `- ${projectLink(x)}: ${x.summary}`).join("\n")}\n\nSee them all on the [Projects page](/projects).`;
   }
   if (has(q, ["school", "study", "student", "education", "degree", "college", "university", "graduat"])) {
     const e = education[0];
