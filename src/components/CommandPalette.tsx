@@ -4,6 +4,7 @@ import { goToSection } from "../router";
 import { openContact } from "./ContactModal";
 import {
   ArrowRight,
+  BookMarked,
   Briefcase,
   BriefcaseBusiness,
   Copy,
@@ -52,6 +53,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
       { id: "github-stats", group: "Go to", label: "GitHub", icon: FaGithub, run: () => go("#github") },
       { id: "community", group: "Go to", label: "Community", icon: Users, run: () => go("/community") },
       { id: "stack", group: "Go to", label: "Stack", icon: Layers, run: () => go("/stack") },
+      { id: "resources", group: "Go to", label: "Resources", icon: BookMarked, run: () => go("/resources") },
       { id: "about", group: "Go to", label: "More about me", icon: User, run: () => go("/about") },
       { id: "education", group: "Go to", label: "Education", icon: GraduationCap, run: () => go("/about#education") },
       { id: "hobbies", group: "Go to", label: "Outside the IDE", icon: Heart, run: () => go("/about#hobbies") },
