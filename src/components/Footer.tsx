@@ -9,7 +9,7 @@ export default function Footer() {
   ];
   return (
     <footer className="flex flex-col items-center gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:justify-between">
-      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
       <nav className="flex flex-wrap justify-center gap-x-5 gap-y-1">
         {links.map((l) => (
           <a key={l.label} href={l.href} target={l.href.startsWith("http") || l.href.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer" className="hover:text-accent">

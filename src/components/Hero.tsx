@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { profile, projects, education, githubStats } from "../data/portfolio";
 import { linkTo } from "../router";
 import CountUp from "./CountUp";
+import { openContact } from "./ContactModal";
 
 // Marwie's hero: round photo on the left; name, role and a resume button on the right; the intro
 // fading out into "More about me"; then three numbers with small arrows.
@@ -12,7 +13,7 @@ const years = Number.isFinite(startYear) ? Math.max(1, new Date().getFullYear() 
 const stats = [
   { value: String(githubStats.publicRepos), label: "GitHub repos", href: `https://github.com/${profile.githubUser}?tab=repositories` },
   { value: String(projects.length), label: "Featured projects", href: "#projects" },
-  ...(years ? [{ value: `${years}+ yrs`, label: "Learning to code", href: "/about" }] : []),
+  ...(years ? [{ value: `${years}+ yrs`, label: "Years coding", href: "/about" }] : []),
 ];
 
 export default function Hero() {
@@ -33,17 +34,8 @@ export default function Hero() {
         )}
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h1 className="text-[22px] font-semibold leading-tight">{p.name}</h1>
-              <p className="text-base text-muted">{p.role}</p>
-            </div>
-            {hasResume && (
-              <a href={p.resumeUrl} target="_blank" rel="noreferrer" aria-label="Resume" title="Resume" className="btn size-10 shrink-0 !rounded-full !p-0 text-muted">
-                <FileText className="size-4" />
-              </a>
-            )}
-          </div>
+          <h1 className="text-[22px] font-semibold leading-tight">{p.name}</h1>
+          <p className="text-base text-muted">{p.role}</p>
 
           <div className="mt-4 flex items-center gap-2 text-sm">
             <span className="pulse-dot" /> <span className="text-muted">Open for projects · {p.location}</span>
@@ -59,9 +51,13 @@ export default function Hero() {
             ))}
             . {p.outro}
           </p>
-          <a href="/about" onClick={linkTo("/about")} className="mt-1 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
-            <ArrowDown className="size-3.5" /> More about me
-          </a>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button onClick={openContact} className="btn btn-primary"><Mail className="size-4" /> Get in touch</button>
+            {hasResume && <a href={p.resumeUrl} target="_blank" rel="noreferrer" className="btn">Resume</a>}
+            <a href="/about" onClick={linkTo("/about")} className="ml-1 inline-flex items-center gap-1 text-sm text-muted hover:text-accent">
+              More about me <ArrowRight className="size-3.5" />
+            </a>
+          </div>
         </div>
       </div>
 

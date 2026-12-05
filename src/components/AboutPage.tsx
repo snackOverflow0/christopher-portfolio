@@ -1,7 +1,5 @@
-import { useEffect } from "react";
-import { ArrowLeft } from "lucide-react";
 import { profile } from "../data/portfolio";
-import { linkTo } from "../router";
+import PageHeader from "./PageHeader";
 import Education from "./Education";
 import Certifications from "./Certifications";
 import Hobbies from "./Hobbies";
@@ -11,19 +9,10 @@ import { openContact } from "./ContactModal";
 // outside code.
 export default function AboutPage() {
   const p = profile;
-  useEffect(() => {
-    document.title = `More about me · ${p.name}`;
-    return () => { document.title = `${p.name} — ${p.role}`; };
-  }, [p.name, p.role]);
-
   return (
     <div className="space-y-14">
-      <div>
-        <a href="/" onClick={linkTo("/")} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
-          <ArrowLeft className="size-4" /> Home
-        </a>
-        <h1 className="mt-6 text-[28px] font-semibold leading-tight">More about me</h1>
-        <div className="mt-5 space-y-4 text-base/7 text-muted">
+      <PageHeader title="More about me" meta={`${p.role} · ${p.location}`}>
+        <div className="space-y-4 text-base/7 text-muted">
           <p>
             I'm {p.name}, a {p.role.toLowerCase()} from {p.location}, focused on {p.specialty.replace(/ Engineering$/, " engineering")}.
           </p>
@@ -34,7 +23,6 @@ export default function AboutPage() {
             ))}
             . {p.outro}
           </p>
-          <p>{p.quote}</p>
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
           <button onClick={openContact} className="btn btn-primary">Get in touch</button>
@@ -42,7 +30,7 @@ export default function AboutPage() {
             <a href={p.resumeUrl} target="_blank" rel="noreferrer" className="btn">Resume</a>
           )}
         </div>
-      </div>
+      </PageHeader>
       <Education />
       <Certifications />
       <Hobbies />

@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
+import PageHeader from "./PageHeader";
 import Section from "./Section";
 import { involvement } from "../data/portfolio";
 
-// "Community", in Marwie's row style: thumbnail, event, role and date. A row opens to show the
-// details, photos and certificate. Content comes from `involvement` in src/data/portfolio.ts.
-
-const VISIBLE = 3;
+// The Community page (/community): hackathons, pitches and events in Marwie's row style. A row
+// opens to show the details, photos and certificate; all event photos follow in a gallery.
+// Content comes from `involvement` in src/data/portfolio.ts.
 
 export default function Involvement() {
-  const [open, setOpen] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
+  const [open, setOpen] = useState<string | null>(() => (involvement[0] ? involvement[0].title + involvement[0].date : null));
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
@@ -22,12 +21,18 @@ export default function Involvement() {
   }, [lightbox]);
 
   if (involvement.length === 0) return null;
-  const shown = showAll ? involvement : involvement.slice(0, VISIBLE);
-  const hidden = involvement.length - VISIBLE;
+  const photos = involvement.flatMap((e) => e.photos);
+  const kinds = Array.from(new Set(involvement.map((e) => e.category.toLowerCase())));
 
   return (
-    <Section id="community" title="Community" count={involvement.length}>
-      {shown.map((e) => {
+    <div className="space-y-12">
+    <PageHeader
+      title="Community"
+      meta={`${involvement.length} events · ${kinds.join(", ")}`}
+      lead="Pitching competitions, summits and contests I've joined outside the classroom, where I present ideas, learn from industry people and work in teams under time pressure."
+    />
+    <Section id="community" title="Events" count={involvement.length}>
+      {involvement.map((e) => {
         const key = e.title + e.date;
         const isOpen = open === key;
         const thumb = e.photos[0]?.src ?? e.certificateImage;
@@ -78,14 +83,6 @@ export default function Involvement() {
         );
       })}
 
-      {hidden > 0 && (
-        <div className="mt-3 flex justify-center">
-          <button onClick={() => setShowAll((v) => !v)} className="btn !rounded-full">
-            {showAll ? "Show less" : `+ ${hidden} more`}
-          </button>
-        </div>
-      )}
-
       {lightbox && createPortal(
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClick={() => setLightbox(null)}>
           <button type="button" aria-label="Close" className="absolute right-4 top-4 text-2xl text-white" onClick={() => setLightbox(null)}>×</button>
@@ -94,5 +91,18 @@ export default function Involvement() {
         document.body
       )}
     </Section>
+
+    {photos.length > 0 && (
+      <Section title="Photos" count={photos.length}>
+        <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-3">
+          {photos.map((ph) => (
+            <button key={ph.src} type="button" onClick={() => setLightbox(ph)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label={ph.alt}>
+              <img src={ph.src} alt={ph.alt} loading="lazy" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
+            </button>
+          ))}
+        </div>
+      </Section>
+    )}
+    </div>
   );
 }

@@ -27,7 +27,7 @@ import { openContact } from "./ContactModal";
 import { goToSection, linkTo, usePath } from "../router";
 
 // Marwie Ang's floating sidebar, in GitHub's colors: name and collapse button, Contact,
-// the main sections, an "Explore" and a "Portfolio" group, a box at the bottom (his "Poke"
+// home sections and the Backend and Community pages, an "Explore" and a "Portfolio" group, a box at the bottom (his "Poke"
 // box, here the AI assistant), then local time, theme, email and LinkedIn.
 
 interface NavItem { label: string; href: string; icon: LucideIcon; count?: number; external?: boolean }
@@ -35,8 +35,8 @@ interface NavItem { label: string; href: string; icon: LucideIcon; count?: numbe
 const main: NavItem[] = [
   { label: "Experience", href: "#experience", icon: Briefcase },
   { label: "Projects", href: "#projects", icon: FolderGit2, count: projects.length },
-  { label: "Backend", href: "#backend", icon: Server, count: backendProjects.length },
-  { label: "Community", href: "#community", icon: Users, count: involvement.length },
+  { label: "Backend", href: "/backend", icon: Server, count: backendProjects.length },
+  { label: "Community", href: "/community", icon: Users, count: involvement.length },
 ];
 
 const explore: NavItem[] = [
