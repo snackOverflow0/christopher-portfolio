@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ChevronDown } from "lucide-react";
 import Section from "./Section";
 import { involvement } from "../data/portfolio";
 
-// "Community & Involvement": filterable list of entries, plus an Events photo gallery.
-// All content comes from `involvement` in src/data/portfolio.ts.
+// "Community", in Marwie's row style: thumbnail, event, role and date. A row opens to show the
+// details, photos and certificate. Content comes from `involvement` in src/data/portfolio.ts.
+
+const VISIBLE = 3;
 
 export default function Involvement() {
-  const categories = ["All", ...Array.from(new Set(involvement.map((e) => e.category)))];
-  const [active, setActive] = useState("All");
+  const [open, setOpen] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
-  const shown = active === "All" ? involvement : involvement.filter((e) => e.category === active);
-  const photos = involvement.flatMap((e) => e.photos);
-
-  // Close the lightbox with Escape.
   useEffect(() => {
     if (!lightbox) return;
     const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && setLightbox(null);
@@ -23,120 +22,74 @@ export default function Involvement() {
   }, [lightbox]);
 
   if (involvement.length === 0) return null;
+  const shown = showAll ? involvement : involvement.slice(0, VISIBLE);
+  const hidden = involvement.length - VISIBLE;
 
   return (
-    <Section
-      id="involvement"
-      title="Community and involvement"
-      subtitle="Hackathons, pitching competitions and events outside the classroom."
-      count={involvement.length}
-    >
-
-      {categories.length > 2 && (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {categories.map((c) => (
+    <Section id="community" title="Community" count={involvement.length}>
+      {shown.map((e) => {
+        const key = e.title + e.date;
+        const isOpen = open === key;
+        const thumb = e.photos[0]?.src ?? e.certificateImage;
+        return (
+          <div key={key} className="border-b border-line last:border-0">
             <button
-              key={c}
               type="button"
-              onClick={() => setActive(c)}
-              className={`btn btn-sm ${active === c ? "!border-accent-emphasis !bg-accent-emphasis !text-white" : ""}`}
+              onClick={() => setOpen(isOpen ? null : key)}
+              aria-expanded={isOpen}
+              className="group flex w-full items-center gap-4 py-3.5 text-left"
             >
-              {c}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="divide-y divide-line">
-        {shown.map((e) => (
-          <article key={e.title + e.date} className="flex flex-col gap-4 py-4 first:pt-0 sm:flex-row">
-            {(() => {
-              const thumb = e.certificateImage
-                ? { src: e.certificateImage, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}`, label: "View certificate" }
-                : e.photos[0]
-                  ? { src: e.photos[0].src, alt: e.photos[0].alt, label: "View photo" }
-                  : null;
-              if (!thumb) return null;
-              return (
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ src: thumb.src, alt: thumb.alt })}
-                  className="w-full shrink-0 overflow-hidden rounded-md border border-fg/10 sm:w-48"
-                  aria-label={thumb.label}
-                >
-                  <img src={thumb.src} alt={thumb.alt} loading="lazy" className="h-full w-full object-cover" />
-                </button>
-              );
-            })()}
-
-            <div className="min-w-0">
-              <p className="text-xs text-muted">
-                {e.category} · {e.date}
-              </p>
-              <h3 className="mt-0.5 text-base font-semibold text-fg">{e.title}</h3>
-              <p className="text-sm font-semibold text-fg/80">{e.organizer}</p>
-              <p className="mt-2 text-sm text-fg/70">
-                <span className="font-semibold">Role:</span> {e.role}
-              </p>
-              <p className="text-sm text-fg/70">
-                <span className="font-semibold">Location:</span> {e.location}
-              </p>
-              {e.description && <p className="mt-2 text-sm text-fg/60">{e.description}</p>}
-              {e.certificateLabel && <p className="mt-2 text-sm text-fg/70">{e.certificateLabel}</p>}
-              {e.certificateImage && (
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ src: e.certificateImage!, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}` })}
-                  className="link mt-2 text-xs"
-                >
-                  View certificate ↗
-                </button>
+              {thumb ? (
+                <img src={thumb} alt="" loading="lazy" className="h-16 w-28 shrink-0 rounded-md border border-line object-cover sm:h-[72px] sm:w-32" />
+              ) : (
+                <div className="h-16 w-28 shrink-0 rounded-md border border-line bg-subtle sm:h-[72px] sm:w-32" />
               )}
-            </div>
-          </article>
-        ))}
-      </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="line-clamp-2 text-[15px] font-semibold group-hover:text-accent">{e.title}</h3>
+                <p className="truncate text-sm text-muted">{e.role} · {e.organizer}</p>
+              </div>
+              <span className="hidden shrink-0 text-right text-sm text-muted sm:block">{e.date}</span>
+              <ChevronDown className={`size-4 shrink-0 text-muted transition ${isOpen ? "rotate-180" : ""}`} />
+            </button>
 
-      {photos.length > 0 && (
-        <div className="mt-5 border-t border-line pt-5" id="events">
-          <h3 className="text-sm font-medium text-muted">Event photos</h3>
-          <p className="mt-1 text-sm text-fg/60">Photos from events, pitches, and moments outside the IDE.</p>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {photos.map((p) => (
-              <button
-                key={p.src}
-                type="button"
-                onClick={() => setLightbox(p)}
-                className="aspect-[4/3] overflow-hidden rounded-md border border-fg/10"
-              >
-                <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
-              </button>
-            ))}
+            {isOpen && (
+              <div className="pb-4 sm:pl-36">
+                <p className="text-sm text-muted sm:hidden">{e.date}</p>
+                <p className="text-sm text-muted">{e.category} · {e.location}</p>
+                {e.description && <p className="mt-2 text-sm">{e.description}</p>}
+                {(e.photos.length > 0 || e.certificateImage) && (
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {e.certificateImage && (
+                      <button type="button" onClick={() => setLightbox({ src: e.certificateImage!, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}` })} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View certificate">
+                        <img src={e.certificateImage} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      </button>
+                    )}
+                    {e.photos.map((ph) => (
+                      <button key={ph.src} type="button" onClick={() => setLightbox(ph)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View photo">
+                        <img src={ph.src} alt={ph.alt} loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {e.certificateLabel && <p className="mt-2 text-xs text-muted">{e.certificateLabel}</p>}
+              </div>
+            )}
           </div>
+        );
+      })}
+
+      {hidden > 0 && (
+        <div className="mt-3 flex justify-center">
+          <button onClick={() => setShowAll((v) => !v)} className="btn !rounded-full">
+            {showAll ? "Show less" : `+ ${hidden} more`}
+          </button>
         </div>
       )}
 
       {lightbox && createPortal(
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            aria-label="Close"
-            className="absolute right-4 top-4 text-2xl text-white"
-            onClick={() => setLightbox(null)}
-          >
-            ×
-          </button>
-          <img
-            src={lightbox.src}
-            alt={lightbox.alt}
-            className="max-h-[90vh] max-w-full rounded-md object-contain"
-            onClick={(ev) => ev.stopPropagation()}
-          />
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClick={() => setLightbox(null)}>
+          <button type="button" aria-label="Close" className="absolute right-4 top-4 text-2xl text-white" onClick={() => setLightbox(null)}>×</button>
+          <img src={lightbox.src} alt={lightbox.alt} className="max-h-[90vh] max-w-full rounded-md object-contain" onClick={(ev) => ev.stopPropagation()} />
         </div>,
         document.body
       )}

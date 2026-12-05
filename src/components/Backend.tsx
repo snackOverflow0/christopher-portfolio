@@ -47,13 +47,8 @@ export default function Backend() {
   const hidden = list.length - VISIBLE;
 
   return (
-    <Section
-      id="backend"
-      title="Backend engineering"
-      subtitle="APIs and backend systems I've built while sharpening my server-side skills."
-      count={backendProjects.length}
-    >
-      <div className="mb-4 inline-flex rounded-md border border-line bg-subtle p-0.5" role="tablist" aria-label="Filter backend projects">
+    <Section id="backend" title="Backend APIs" count={backendProjects.length}>
+      <div className="mb-4 mt-4 inline-flex rounded-md border border-line bg-subtle p-0.5" role="tablist" aria-label="Filter backend projects">
         {FILTERS.map((f) => {
           const n = f === "All" ? backendProjects.length : backendProjects.filter((r) => r.kind === f).length;
           const on = filter === f;

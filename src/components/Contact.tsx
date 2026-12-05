@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
-import Section from "./Section";
 import { profile } from "../data/portfolio";
 
 type Field = "first" | "last" | "email" | "message";
 const empty: Record<Field, string> = { first: "", last: "", email: "", message: "" };
 
-// Contact form like Marwie's. With no backend yet, Send opens the visitor's email app
+// Contact form like Marwie's, shown in the Contact pop-up (ContactModal). With no backend yet, Send opens the visitor's email app
 // with the message filled in, addressed to profile.email.
 export default function Contact() {
   const [values, setValues] = useState(empty);
@@ -36,11 +35,10 @@ export default function Contact() {
   const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
 
   return (
-    <Section id="contact" title="Contact" subtitle="Freelance web projects, collaborations or just a hello.">
       <form onSubmit={submit} noValidate className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <input className={input} placeholder="First name" value={values.first} onChange={set("first")} aria-label="First name" />
+            <input className={input} placeholder="First name" value={values.first} onChange={set("first")} aria-label="First name" autoFocus />
             {err("first")}
           </div>
           <div>
@@ -64,6 +62,5 @@ export default function Contact() {
           </button>
         </div>
       </form>
-    </Section>
   );
 }

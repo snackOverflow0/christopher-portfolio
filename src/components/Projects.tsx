@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
-import { projects, allProjectsHref } from "../data/portfolio";
+import { projects } from "../data/portfolio";
 import type { Project } from "../types";
 import { linkTo } from "../router";
 
@@ -21,7 +21,7 @@ function ProjectRow({ project, index, onPreview }: { project: Project; index: nu
       style={{ "--i": index } as CSSProperties}
       onMouseEnter={() => onPreview(src || null)}
       onMouseLeave={() => onPreview(null)}
-      className="group flex items-center gap-4 border-b border-line py-3 last:border-0 first:pt-0"
+      className="group flex items-center gap-4 border-b border-line py-3.5 last:border-0"
     >
       {src ? (
         <img src={src} alt="" loading="lazy" className="h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 rounded-md border border-line object-cover object-top transition duration-300 group-hover:scale-[1.04] group-hover:shadow-md" />
@@ -31,13 +31,13 @@ function ProjectRow({ project, index, onPreview }: { project: Project; index: nu
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent group-hover:underline">
+        <h3 className="flex items-center gap-1.5 text-[15px] font-semibold group-hover:text-accent">
           {title}
           <ArrowUpRight className="size-3.5 -translate-x-1 text-soft opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
         </h3>
         <p className="line-clamp-2 text-sm text-muted">{summary}</p>
       </div>
-      <span className="gh-label hidden shrink-0 sm:inline-flex">{role}</span>
+      <span className="hidden shrink-0 text-right text-sm text-muted sm:block">{role}</span>
     </a>
   );
 }
@@ -65,30 +65,23 @@ function HoverPreview({ src }: { src: string | null }) {
   );
 }
 
-// One group of rows ("Client projects" or "Personal projects") with its own "+ N more".
+// One Marwie section ("Client projects" or "Personal projects") with its own "+ N more".
 function ProjectGroup({ title, list, onPreview }: { title: string; list: Project[]; onPreview: (src: string | null) => void }) {
   const [showAll, setShowAll] = useState(false);
   const shown = showAll ? list : list.slice(0, VISIBLE);
   const hidden = list.length - VISIBLE;
   if (list.length === 0) return null;
   return (
-    <div>
-      <div className="mb-2 flex items-baseline justify-between">
-        <h3 className="text-sm font-semibold text-fg">{title}</h3>
-        <span className="counter">{list.length}</span>
-      </div>
+    <Section title={title} count={list.length}>
       {shown.map((p, i) => <ProjectRow key={p.title} project={p} index={i} onPreview={onPreview} />)}
       {hidden > 0 && (
         <div className="mt-3 flex justify-center">
-          <button
-            onClick={() => setShowAll((v) => !v)}
-            className="btn"
-          >
+          <button onClick={() => setShowAll((v) => !v)} className="btn !rounded-full">
             {showAll ? "Show less" : `+ ${hidden} more`}
           </button>
         </div>
       )}
-    </div>
+    </Section>
   );
 }
 
@@ -98,22 +91,10 @@ export default function Projects() {
   const personal = projects.filter((p) => p.kind === "personal");
 
   return (
-    <Section id="projects" title="Projects" count={projects.length}>
-      <div className="space-y-6">
-        <ProjectGroup title="Client projects" list={client} onPreview={setPreview} />
-        <ProjectGroup title="Personal projects" list={personal} onPreview={setPreview} />
-      </div>
+    <div id="projects" className="scroll-mt-20 space-y-14">
+      <ProjectGroup title="Client projects" list={client} onPreview={setPreview} />
+      <ProjectGroup title="Personal projects" list={personal} onPreview={setPreview} />
       <HoverPreview src={preview} />
-      <div className="mt-5 flex justify-center">
-        <a
-          href={allProjectsHref}
-          target="_blank"
-          rel="noreferrer"
-          className="btn"
-        >
-          All on GitHub <ArrowUpRight className="size-3.5" />
-        </a>
-      </div>
-    </Section>
+    </div>
   );
 }
