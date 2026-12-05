@@ -1,6 +1,6 @@
 {
   "rewrites": [
     { "source": "/projects/(.*)", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" }
+    { "source": "/(about|backend|community)", "destination": "/index.html" }
   ]
 }

@@ -7,10 +7,11 @@ import ContactModal from "./components/ContactModal";
 import AboutPage from "./components/AboutPage";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
-import Involvement from "./components/Involvement";
+import CommunityPage from "./components/Involvement";
 import FeaturedWork from "./components/FeaturedWork";
 import Projects from "./components/Projects";
-import Backend from "./components/Backend";
+import BackendPage from "./components/Backend";
+import MoreWork from "./components/MoreWork";
 import Technologies from "./components/Technologies";
 import GitHubActivity from "./components/GitHubActivity";
 import Footer from "./components/Footer";
@@ -27,7 +28,8 @@ export default function App() {
   useMotion();
   const path = usePath();
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
-  const isAbout = /^\/about\/?$/.test(path);
+  const page = path.replace(/\/$/, "") || "/";
+  const inner = page === "/about" ? <AboutPage /> : page === "/backend" ? <BackendPage /> : page === "/community" ? <CommunityPage /> : null;
   const [collapsed, setCollapsed] = useState(false);
 
   // On a project page, section links like "#stack" (sidebar, footer) go back home first.
@@ -48,15 +50,15 @@ export default function App() {
     <>
       <Sidebar mode={mode} theme={theme} onMode={setMode} collapsed={collapsed} onCollapse={setCollapsed} />
       <div className={`transition-[padding] duration-300 ${collapsed ? "" : "lg:pl-[272px]"}`}>
-        <main className={`mx-auto px-5 pb-12 pt-24 lg:pt-24 ${slug ? "max-w-[880px]" : "max-w-[640px]"}`}>
+        <main className={`mx-auto px-5 pb-12 pt-24 lg:pt-24 ${slug || page === "/backend" ? "max-w-[880px]" : "max-w-[640px]"}`}>
           {slug ? (
             <div className="space-y-14">
               <ProjectPage slug={decodeURIComponent(slug)} />
               <Footer />
             </div>
-          ) : isAbout ? (
+          ) : inner ? (
             <div className="space-y-16">
-              <AboutPage />
+              {inner}
               <Footer />
             </div>
           ) : (
@@ -65,10 +67,9 @@ export default function App() {
                 <Hero />
                 <FeaturedWork />
               </div>
-              <Involvement />
               <Experience />
               <Projects />
-              <Backend />
+              <MoreWork />
               <Technologies />
               <GitHubActivity />
               <Footer />
