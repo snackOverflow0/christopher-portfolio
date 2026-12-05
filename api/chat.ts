@@ -35,7 +35,7 @@ About: I build modern web applications and reliable backend systems using React,
 
 ## Experience
 - Full Stack Developer — Luxury Travel Institute — LTI Travel Agency Management System (Remote; Project-based)
-- Web Developer — Planning Our Cruise (Remote; Project-based)
+- Web Developer — Planning Our Cruise — US travel agency website (Remote; Project-based)
 - Frontend Developer — Luxury Travel Institute — LTI Review Platform (Remote; Project-based)
 
 ## Projects (each has a page on this site at /projects/<slug>)
@@ -46,9 +46,9 @@ I build and ship it release by release, matching the features the team relied on
 Features: CRM with client profiles, contacts and trip history. Itinerary builder and a photo library migrated from the old platform. Bookings with per-booking commissions, advisor payouts and financial statements. Cruise line statement import that creates contacts and bookings and schedules client emails automatically. Email tab with transactional email through Brevo and website inquiries routed into contacts. Softphone button for the team's Phone.com accounts and staff accounts managed by the owners.
 
 ### Planning Our Cruise [client project] — /projects/planning-our-cruise
-Cruise planning site that helps travelers find a voyage and talk to an expert. For: Luxury Travel Institute (Cruise travel website).
+Cruise planning website for a US travel agency, helping travelers find a voyage and talk to an advisor. For: Planning Our Cruise (US travel agency).
 Live: https://planningourcruise.com
-A cruise planning website for Luxury Travel Institute. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.
+The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.
 Inquiries from the site flow into the agency's management system so advisors can follow up quickly.
 Features: Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search. Destination carousel with featured river, ocean and expedition itineraries. Cruise types, itinerary videos and an Our Team page. Contact and consultation flow connected to the agency's CRM. Responsive layout tuned for phones and tablets.
 
