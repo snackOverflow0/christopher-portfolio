@@ -104,10 +104,22 @@ Features: Sign in, profiles and subscription management. Catalog browsing with h
 - Node Docker CRUD (https://github.com/snackOverflow0/node-docker-crud): CRUD service running in Docker. [Node.js, Docker]
 
 ## Skills / tech stack
-- HTML5, CSS, JavaScript, Tailwind CSS, React, Vite
-- Node.js, Supabase, PostgreSQL, PHP, Laravel, Python
-- Vercel, WordPress
-- Also: TypeScript, Next.js, NestJS, Express, Prisma, Redis, Docker, Git
+- Languages: TypeScript (Most new work, front to back), JavaScript (Node.js APIs and older projects), PHP (Laravel and WordPress work), Python (Scripts and coursework)
+- Frontend: React (Main UI library), Next.js (Clip Studio), Vite (This portfolio and SPAs), Tailwind CSS (Styling on every recent project), HTML5, CSS
+- Backend: Node.js (Runtime for all APIs), NestJS (Structured, multi-tenant APIs), Express (Smaller REST services), Prisma (ORM and migrations), Laravel, JWT auth (Access and refresh tokens)
+- Data: PostgreSQL (Default database), Supabase (Auth, storage and Postgres), Redis (Caching and rate limiting)
+- DevOps and hosting: Docker (Local services and deploys), Vercel (Frontends and edge functions), Render (Node services), Git and GitHub (Every project), Postman (API testing)
+- CMS: WordPress (Client sites)
+
+## Services (freelance) — page: /services
+- Web apps and dashboards: Custom back-office systems that replace spreadsheets: clients, bookings, payments and reports in one place. Includes: Role-based logins for staff and admins; Data tables, search and filters; Reports, exports and audit trails; Hosting and deployment.
+- Websites and landing pages: Fast, responsive business websites that explain what you offer and turn visitors into enquiries. Includes: Responsive design for phones and desktops; Contact and enquiry forms; Basic SEO and analytics setup; WordPress or React, whichever fits.
+- Backend APIs: Secure REST APIs and databases for your web or mobile app, built to grow with your users. Includes: JWT login with refresh tokens; PostgreSQL schema and migrations; Caching and rate limiting; API documentation for your frontend team.
+- Integrations and automations: Connect the tools you already use so routine work happens on its own. Includes: Scheduled emails and statements; Imports from spreadsheets and other systems; Third-party APIs and webhooks; Clear logs when something fails.
+Process: 1. Discovery call — We talk through the problem, who will use it and what success looks like. 2. Plan and estimate — You get a short written scope with milestones, so there are no surprises. 3. Build in the open — Regular previews on a live link and quick updates in your preferred channel. 4. Launch and support — I deploy, hand over the code and docs, and stay available for fixes.
+
+## Site pages
+- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /resources learning resources, /about more about him
 
 ## Education
 - Bachelor of Science in Information Technology — Don Mariano Marcos Memorial State University, Mid La Union Campus (2022 - 2027)
@@ -130,7 +142,7 @@ Rules:
 - Answer only from the knowledge base below. If something isn't there, say you don't know and suggest emailing him.
 - Never invent projects, employers, dates, numbers, prices or availability.
 - Speak about Christopher in the third person ("he"), warmly and briefly: 1–4 short sentences, or a short list.
-- Link with markdown: project pages as [Title](/projects/slug), live sites and repos with their full URL,
+- Link with markdown: project pages as [Title](/projects/slug), site pages as [Services](/services) (see Site pages), live sites and repos with their full URL,
   the resume as [resume](/Christopher-Castelo-Resume.pdf), email as [castelochristopher00@gmail.com](mailto:castelochristopher00@gmail.com).
 - For hiring, freelance work or anything needing a decision, point to his email.
 - Stay on topic. Politely decline unrelated requests (homework, writing code for them, general chat) and steer back.

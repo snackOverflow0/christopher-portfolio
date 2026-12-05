@@ -42,8 +42,11 @@ for (const pr of d.projects) {
 L.push("## Backend API projects on GitHub");
 for (const r of d.backendProjects) L.push(`- ${r.title} (https://github.com/${p.githubUser}/${r.name}): ${r.description} [${(r.tags ?? []).join(", ")}]`);
 L.push("", "## Skills / tech stack");
-for (const row of d.technologies) L.push("- " + row.map((t) => t.label).join(", "));
-L.push("- Also: TypeScript, Next.js, NestJS, Express, Prisma, Redis, Docker, Git");
+for (const g of d.stackGroups) L.push(`- ${g.label}: ${g.items.map((t) => t.label + (t.note ? ` (${t.note})` : "")).join(", ")}`);
+L.push("", "## Services (freelance) — page: /services");
+for (const sv of d.services) L.push(`- ${sv.title}: ${sv.summary} Includes: ${sv.includes.join("; ")}.`);
+L.push("Process: " + d.serviceProcess.map((st, i) => `${i + 1}. ${st.title} — ${st.text}`).join(" "));
+L.push("", "## Site pages", "- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /resources learning resources, /about more about him");
 L.push("", "## Education");
 for (const e of d.education) if (e.title) L.push(`- ${e.title} — ${e.org}${e.place ? `, ${e.place}` : ""} (${e.date})`);
 L.push("", "## Community and involvement");
