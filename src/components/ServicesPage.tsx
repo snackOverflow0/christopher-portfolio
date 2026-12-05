@@ -1,10 +1,11 @@
-import { AppWindow, Check, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
+import { useState } from "react";
+import { AppWindow, ArrowRight, Check, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Section from "./Section";
 import { services, serviceProcess, projects, profile } from "../data/portfolio";
 import type { Service } from "../types";
 import { linkTo } from "../router";
-import { openContact } from "./ContactModal";
+import InquiryForm from "./InquiryForm";
 
 // The Services page (/services), like Marwie's: what I can build for you, what each service
 // includes, real work as examples, how a project runs, and a way to get in touch.
@@ -18,6 +19,13 @@ function exampleLink(ref: string) {
 }
 
 export default function ServicesPage() {
+  // Picking "Inquire" on a service pre-selects it in the form; the key remounts the form.
+  const [help, setHelp] = useState({ value: "", n: 0 });
+  const inquire = (value = "") => {
+    setHelp((h) => ({ value, n: h.n + 1 }));
+    window.setTimeout(() => document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+  };
+
   return (
     <div className="space-y-14">
       <PageHeader
@@ -26,7 +34,7 @@ export default function ServicesPage() {
         lead={`I help small businesses and teams ship web apps, websites and APIs. I work remotely from ${profile.location}, and I'm used to working with clients in the US.`}
       >
         <div className="flex flex-wrap gap-2">
-          <button onClick={openContact} className="btn btn-primary">Start a project</button>
+          <button onClick={() => inquire()} className="btn btn-primary">Start a project</button>
           <a href="/projects" onClick={linkTo("/projects")} className="btn">See my work</a>
         </div>
       </PageHeader>
@@ -48,8 +56,9 @@ export default function ServicesPage() {
                     <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-[var(--success)]" /> {i}</li>
                   ))}
                 </ul>
-                {examples.length > 0 && (
-                  <p className="mt-auto pt-4 text-xs text-muted">
+                <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+                {examples.length > 0 ? (
+                  <p className="text-xs text-muted">
                     Example:{" "}
                     {examples.map((e, i) => (
                       <span key={e.href}>
@@ -58,7 +67,11 @@ export default function ServicesPage() {
                       </span>
                     ))}
                   </p>
-                )}
+                ) : <span />}
+                  <button onClick={() => inquire(s.title)} className="btn btn-sm shrink-0">
+                    Inquire <ArrowRight className="size-3.5" />
+                  </button>
+                </div>
               </article>
             );
           })}
@@ -79,13 +92,7 @@ export default function ServicesPage() {
         </ol>
       </Section>
 
-      <div className="flex flex-col items-start justify-between gap-4 rounded-md border border-line bg-subtle p-5 sm:flex-row sm:items-center">
-        <div>
-          <p className="text-base font-semibold">Have a project in mind?</p>
-          <p className="text-sm text-muted">Tell me what you need and I'll get back to you by email.</p>
-        </div>
-        <button onClick={openContact} className="btn btn-primary shrink-0">Get in touch</button>
-      </div>
+      <InquiryForm key={help.n} initialHelp={help.value} />
     </div>
   );
 }
