@@ -7,7 +7,22 @@ import { profile, services } from "../data/portfolio";
 // addressed to profile.email.
 
 const HELP = [...services.map((s) => s.title), "Something else"];
-const BUDGETS = ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+", "Not sure yet"];
+// Budget ranges in both currencies. Visitors in the Philippines see pesos first; anyone can switch.
+const BUDGETS = {
+  PHP: ["Under ₱25,000", "₱25,000 – ₱75,000", "₱75,000 – ₱250,000", "₱250,000+", "Not sure yet"],
+  USD: ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+", "Not sure yet"],
+} as const;
+type Currency = keyof typeof BUDGETS;
+
+function localCurrency(): Currency {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz === "Asia/Manila" || navigator.language.toLowerCase().endsWith("-ph")) return "PHP";
+  } catch {
+    // Fall back to dollars if the browser can't tell.
+  }
+  return "USD";
+}
 
 type Field = "name" | "email" | "company" | "help" | "budget" | "timeline" | "details";
 const empty: Record<Field, string> = { name: "", email: "", company: "", help: "", budget: "", timeline: "", details: "" };
@@ -16,6 +31,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
   const [v, setV] = useState({ ...empty, help: initialHelp });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState(false);
+  const [currency, setCurrency] = useState<Currency>(localCurrency);
 
   const set = (f: Field) => (e: { target: { value: string } }) => {
     setV((x) => ({ ...x, [f]: e.target.value }));
@@ -43,8 +59,8 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
     setSent(true);
   };
 
-  const label = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted";
-  const req = <span className="text-[#d1242f] dark:text-[#f85149]"> *</span>;
+  const label = "mb-1.5 flex h-5 items-center text-xs font-semibold uppercase tracking-wide text-muted";
+  const req = <span className="ml-1 text-[#d1242f] dark:text-[#f85149]">*</span>;
   const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
   const select = "gh-input appearance-none bg-[length:16px] bg-[right_10px_center] bg-no-repeat pr-9 invalid:text-muted";
   const chevron = {
@@ -89,10 +105,26 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
           {err("help")}
         </div>
         <div>
-          <label htmlFor="iq-budget" className={label}>Budget range</label>
+          <div className="mb-1.5 flex h-5 items-center justify-between gap-2">
+            <label htmlFor="iq-budget" className={`${label} !mb-0`}>Budget range</label>
+            <div className="inline-flex rounded-md border border-line bg-bg p-px text-[11px]" role="radiogroup" aria-label="Currency">
+              {(Object.keys(BUDGETS) as Currency[]).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  role="radio"
+                  aria-checked={currency === c}
+                  onClick={() => { setCurrency(c); setV((x) => ({ ...x, budget: "" })); }}
+                  className={`rounded-[5px] px-1.5 font-semibold leading-4 ${currency === c ? "bg-neutral-muted text-fg" : "text-muted hover:text-fg"}`}
+                >
+                  {c === "PHP" ? "₱ PHP" : "$ USD"}
+                </button>
+              ))}
+            </div>
+          </div>
           <select id="iq-budget" required className={select} style={chevron} value={v.budget} onChange={set("budget")}>
             <option value="">Select one (optional)</option>
-            {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
+            {BUDGETS[currency].map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
         </div>
         <div>
