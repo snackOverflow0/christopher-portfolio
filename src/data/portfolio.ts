@@ -9,6 +9,7 @@
 import type {
   Certifications,
   Service,
+  ResourceGroup,
   StackGroup,
   CommunityInfo,
   FeaturedItem,
@@ -759,4 +760,48 @@ export const serviceProcess = [
   { title: "Plan and estimate", text: "You get a short written scope with milestones, so there are no surprises." },
   { title: "Build in the open", text: "Regular previews on a live link and quick updates in your preferred channel." },
   { title: "Launch and support", text: "I deploy, hand over the code and docs, and stay available for fixes." },
+];
+
+// ============================================================
+// RESOURCES PAGE (/resources): my own starters plus the docs and tools I keep open.
+// Add, remove or reorder freely; "tag" shows as a small label.
+// ============================================================
+
+export const resources: ResourceGroup[] = [
+  {
+    label: "From my GitHub",
+    items: [
+      { title: "Backend Engineering Labs", href: "https://github.com/snackOverflow0/nestjs-backend-engineering-journey", note: "Step-by-step labs on NestJS, PostgreSQL, Prisma, Docker and JWT auth", tag: "Free" },
+      { title: "Node Docker CRUD", href: "https://github.com/snackOverflow0/node-docker-crud", note: "A small CRUD service already set up to run in Docker", tag: "Starter" },
+      { title: "TaskForge API", href: "https://github.com/snackOverflow0/TaskForge-api", note: "Reference for JWT access and refresh tokens in NestJS", tag: "Example" },
+    ],
+  },
+  {
+    label: "Docs I use every day",
+    items: [
+      { title: "React", href: "https://react.dev", note: "Official docs and guides for React" },
+      { title: "TypeScript Handbook", href: "https://www.typescriptlang.org/docs/handbook/intro.html", note: "The language, explained from the basics up" },
+      { title: "NestJS", href: "https://docs.nestjs.com", note: "Modules, guards, pipes and everything in between" },
+      { title: "Prisma", href: "https://www.prisma.io/docs", note: "Schema, migrations and the query API" },
+      { title: "PostgreSQL", href: "https://www.postgresql.org/docs/", note: "The reference for SQL, indexes and data types" },
+      { title: "Tailwind CSS", href: "https://tailwindcss.com/docs", note: "Every utility class, searchable" },
+      { title: "MDN Web Docs", href: "https://developer.mozilla.org", note: "HTML, CSS and JavaScript reference" },
+    ],
+  },
+  {
+    label: "Tools and platforms",
+    items: [
+      { title: "Docker Docs", href: "https://docs.docker.com", note: "Containers, Compose and images" },
+      { title: "Supabase Docs", href: "https://supabase.com/docs", note: "Auth, storage and Postgres as a service" },
+      { title: "Vercel Docs", href: "https://vercel.com/docs", note: "Deploying frontends and edge functions" },
+      { title: "Postman", href: "https://www.postman.com", note: "Testing and documenting APIs" },
+    ],
+  },
+  {
+    label: "Learning paths",
+    items: [
+      { title: "Backend Developer Roadmap", href: "https://roadmap.sh/backend", note: "A clear map of what to learn next as a backend developer" },
+      { title: "Frontend Developer Roadmap", href: "https://roadmap.sh/frontend", note: "The same map for the frontend" },
+    ],
+  },
 ];

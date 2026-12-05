@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import {
   Activity,
+  BookMarked,
   Briefcase,
   BriefcaseBusiness,
   FileText,
@@ -21,7 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { profile, projects, involvement, backendProjects, stackGroups } from "../data/portfolio";
+import { profile, projects, involvement, backendProjects, stackGroups, resources } from "../data/portfolio";
 import type { Theme, ThemeMode } from "../hooks/useTheme";
 import { openPalette } from "./CommandPalette";
 import { openContact } from "./ContactModal";
@@ -41,6 +42,7 @@ const main: NavItem[] = [
 ];
 
 const explore: NavItem[] = [
+  { label: "Resources", href: "/resources", icon: BookMarked, count: resources.reduce((n, g) => n + g.items.length, 0) },
   { label: "GitHub", href: "#github", icon: Activity },
   ...(profile.resumeUrl && profile.resumeUrl !== "#"
     ? [{ label: "Resume", href: profile.resumeUrl, icon: FileText, external: true }]
