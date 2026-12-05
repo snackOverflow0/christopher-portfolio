@@ -72,3 +72,16 @@ export interface InvolvementEntry {
   certificateImage?: string; // thumbnail + click-to-enlarge
   photos: EventPhoto[];      // shown in the Events gallery
 }
+
+/** A service on the Services page. icon picks a built-in icon. */
+export interface Service {
+  icon: "app" | "site" | "api" | "automation";
+  title: string;
+  summary: string;
+  includes: string[];
+  examples: string[];      // project slugs or site paths like "/backend"
+}
+
+/** A link on the Resources page. */
+export interface Resource { title: string; href: string; note: string; tag?: string }
+export interface ResourceGroup { label: string; items: Resource[] }
