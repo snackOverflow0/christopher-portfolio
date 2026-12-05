@@ -1,39 +1,35 @@
-import { BookMarked, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { featured } from "../data/portfolio";
 import { isInternal, linkTo } from "../router";
 
-// "Pinned" cards, like the pinned repositories on a GitHub profile.
+// Marwie's colored banners ("Out now", courses): the first two items of `featured`.
 export default function FeaturedWork() {
   if (featured.length === 0) return null;
   return (
-    <div id="highlights">
-      <h2 className="mb-2 text-base font-normal">Pinned</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {featured.slice(0, 4).map((item) => {
-          const internal = isInternal(item.href);
-          return (
-            <a
-              key={item.title}
-              href={item.href}
-              {...(internal ? { onClick: linkTo(item.href) } : { target: "_blank", rel: "noreferrer" })}
-              className="repo-card group flex flex-col rounded-md border border-line bg-bg p-4"
-            >
-              <div className="flex items-center gap-2">
-                <BookMarked className="size-4 shrink-0 text-muted" />
-                <span className="truncate text-sm font-semibold text-accent group-hover:underline">{item.title}</span>
-                <span className="gh-label ml-auto">{item.tag.split("·")[0].trim()}</span>
-              </div>
-              <p className="mt-2 flex-1 text-xs text-muted">{item.subtitle}</p>
-              {item.image && (
-                <img src={item.image} alt="" loading="lazy" className="mt-3 aspect-[2/1] w-full rounded-md border border-line object-cover object-top" />
-              )}
-              <p className="mt-3 inline-flex items-center gap-1 text-xs text-muted">
-                {internal ? "Case study" : "Live site"} <ArrowUpRight className="size-3" />
-              </p>
-            </a>
-          );
-        })}
-      </div>
+    <div id="highlights" className="space-y-4">
+      {featured.slice(0, 2).map((item) => (
+        <a
+          key={item.title}
+          href={item.href}
+          {...(isInternal(item.href) ? { onClick: linkTo(item.href) } : { target: "_blank", rel: "noreferrer" })}
+          className={`group relative flex min-h-[130px] items-center justify-between gap-4 overflow-hidden rounded-xl border border-black/10 bg-gradient-to-br p-5 text-white sm:px-6 ${item.gradient}`}
+        >
+          {item.image && (
+            <img
+              src={item.image}
+              alt=""
+              loading="lazy"
+              className="pointer-events-none absolute inset-y-0 right-0 h-full w-[58%] object-cover object-top opacity-90 transition duration-500 group-hover:scale-[1.03] [mask-image:linear-gradient(to_right,transparent,black_50%)]"
+            />
+          )}
+          <div className="relative min-w-0 max-w-[60%] drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-white/80">{item.tag.split("·")[0].trim()}</p>
+            <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
+            <p className="text-sm text-white/85">{item.subtitle}</p>
+          </div>
+          <ArrowRight className="relative size-5 shrink-0 transition group-hover:translate-x-1" />
+        </a>
+      ))}
     </div>
   );
 }

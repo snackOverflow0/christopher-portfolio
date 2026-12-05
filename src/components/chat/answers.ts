@@ -30,7 +30,7 @@ export function builtInAnswer(raw: string): string {
     return `Christopher is open to projects and junior developer roles. The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
   if (has(q, ["contact", "email", "reach", "message", "talk", "linkedin"])) {
-    return `You can email Christopher at ${email}, or use the contact form at the bottom of this page. His code is on [GitHub](https://github.com/${profile.githubUser}).`;
+    return `You can email Christopher at ${email}, or use the Contact button in the sidebar. His code is on [GitHub](https://github.com/${profile.githubUser}).`;
   }
   if (has(q, ["resume", "cv", "curriculum"])) {
     return `Here's his [resume (PDF)](${profile.resumeUrl}). It's one page and lists his experience, projects and skills.`;

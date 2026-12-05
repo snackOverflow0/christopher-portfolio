@@ -2,8 +2,9 @@ import useTheme from "./hooks/useTheme";
 import useMotion from "./hooks/useMotion";
 import CommandPalette from "./components/CommandPalette";
 import Toaster from "./components/Toaster";
-import Header from "./components/Header";
-import ProfileCard from "./components/ProfileCard";
+import Sidebar from "./components/Sidebar";
+import ContactModal from "./components/ContactModal";
+import AboutPage from "./components/AboutPage";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
 import Involvement from "./components/Involvement";
@@ -11,26 +12,23 @@ import FeaturedWork from "./components/FeaturedWork";
 import Projects from "./components/Projects";
 import Backend from "./components/Backend";
 import Technologies from "./components/Technologies";
-import Certifications from "./components/Certifications";
-import Education from "./components/Education";
-import Hobbies from "./components/Hobbies";
 import GitHubActivity from "./components/GitHubActivity";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
 import ChatWidget from "./components/chat/ChatWidget";
 import ProjectPage from "./components/ProjectPage";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { goToSection, usePath } from "./router";
 
-// Layout, like a GitHub profile: global header with tabs, profile column on the left,
-// sections on the right.
-// Reorder or remove lines below to change the page.
+// Marwie Ang's layout in GitHub's colors and fonts: floating sidebar on the left, one centered
+// 640px column, sections in his order. Reorder or remove lines below to change the page.
 export default function App() {
   const { mode, theme, setMode } = useTheme();
   useMotion();
   const path = usePath();
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+  const isAbout = /^\/about\/?$/.test(path);
+  const [collapsed, setCollapsed] = useState(false);
 
   // On a project page, section links like "#stack" (sidebar, footer) go back home first.
   useEffect(() => {
@@ -48,36 +46,37 @@ export default function App() {
 
   return (
     <>
-      <Header mode={mode} theme={theme} onMode={setMode} onProjectPage={!!slug} />
-      <main className="mx-auto max-w-[1280px] px-4 pb-10 pt-6 md:px-6 lg:px-8">
-        {slug ? (
-          <div className="mx-auto max-w-[1012px] space-y-6">
-            <ProjectPage slug={decodeURIComponent(slug)} />
-            <Footer />
-          </div>
-        ) : (
-          <div className="grid gap-6 md:grid-cols-[minmax(0,256px)_minmax(0,1fr)] lg:grid-cols-[296px_minmax(0,1fr)]">
-            <aside className="md:pt-0">
-              <ProfileCard />
-            </aside>
-            <div className="min-w-0 space-y-6">
-              <Hero />
-              <FeaturedWork />
+      <Sidebar mode={mode} theme={theme} onMode={setMode} collapsed={collapsed} onCollapse={setCollapsed} />
+      <div className={`transition-[padding] duration-300 ${collapsed ? "" : "lg:pl-[272px]"}`}>
+        <main className={`mx-auto px-5 pb-12 pt-24 lg:pt-24 ${slug ? "max-w-[880px]" : "max-w-[640px]"}`}>
+          {slug ? (
+            <div className="space-y-14">
+              <ProjectPage slug={decodeURIComponent(slug)} />
+              <Footer />
+            </div>
+          ) : isAbout ? (
+            <div className="space-y-16">
+              <AboutPage />
+              <Footer />
+            </div>
+          ) : (
+            <div className="space-y-16">
+              <div className="space-y-10">
+                <Hero />
+                <FeaturedWork />
+              </div>
+              <Involvement />
               <Experience />
               <Projects />
               <Backend />
-              <Involvement />
               <Technologies />
-              <Certifications />
-              <Education />
-              <Hobbies />
               <GitHubActivity />
-              <Contact />
               <Footer />
             </div>
-          </div>
-        )}
-      </main>
+          )}
+        </main>
+      </div>
+      <ContactModal />
       <FloatingActions />
       <ChatWidget />
       <CommandPalette onMode={setMode} />

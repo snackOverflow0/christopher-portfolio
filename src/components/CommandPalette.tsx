@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { goToSection } from "../router";
+import { openContact } from "./ContactModal";
 import {
   ArrowRight,
   Briefcase,
@@ -17,6 +18,7 @@ import {
   Server,
   Sun,
   Monitor,
+  User,
   Users,
   type LucideIcon, MessageCircle } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -44,13 +46,14 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
     const list: Action[] = [
       { id: "experience", group: "Go to", label: "Experience", icon: Briefcase, run: () => go("#experience") },
       { id: "projects", group: "Go to", label: "Projects", icon: FolderGit2, run: () => go("#projects") },
-      { id: "backend", group: "Go to", label: "Backend engineering", icon: Server, run: () => go("#backend") },
-      { id: "github-stats", group: "Go to", label: "GitHub at a glance", icon: FaGithub, run: () => go("#github") },
-      { id: "involvement", group: "Go to", label: "Community and involvement", icon: Users, run: () => go("#involvement") },
+      { id: "backend", group: "Go to", label: "Backend APIs", icon: Server, run: () => go("#backend") },
+      { id: "github-stats", group: "Go to", label: "GitHub", icon: FaGithub, run: () => go("#github") },
+      { id: "community", group: "Go to", label: "Community", icon: Users, run: () => go("#community") },
       { id: "stack", group: "Go to", label: "Stack", icon: Layers, run: () => go("#stack") },
-      { id: "education", group: "Go to", label: "Education", icon: GraduationCap, run: () => go("#education") },
-      { id: "hobbies", group: "Go to", label: "Outside the IDE", icon: Heart, run: () => go("#hobbies") },
-      { id: "contact", group: "Go to", label: "Contact", icon: Mail, run: () => go("#contact") },
+      { id: "about", group: "Go to", label: "More about me", icon: User, run: () => go("/about") },
+      { id: "education", group: "Go to", label: "Education", icon: GraduationCap, run: () => go("/about#education") },
+      { id: "hobbies", group: "Go to", label: "Outside the IDE", icon: Heart, run: () => go("/about#hobbies") },
+      { id: "contact", group: "Go to", label: "Contact", icon: Mail, run: () => openContact() },
       {
         id: "copy-email", group: "Actions", label: "Copy email address", hint: profile.email, icon: Copy,
         run: () => {

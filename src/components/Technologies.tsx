@@ -4,24 +4,16 @@ import { technologies } from "../data/portfolio";
 // One label per row of `technologies` in src/data/portfolio.ts.
 const LABELS = ["Frontend", "Backend and data", "Hosting and CMS", "Tools", "Other"];
 
-// Label-and-list rows, like Marwie's Stack section.
+// Marwie's Stack section: a label on the left, a plain comma list on the right, rows divided.
 export default function Technologies() {
   return (
     <Section id="stack" title="Stack">
-      <div className="space-y-3">
-        {technologies.map((row, i) => (
-          <div key={i} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
-            <p className="w-36 shrink-0 pt-0.5 text-sm font-semibold">{LABELS[i] ?? "More"}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {row.map(({ label, icon: Icon, color }) => (
-                <span key={label} className="inline-flex items-center gap-1.5 rounded-md border border-line bg-subtle px-2 py-0.5 text-[13px]">
-                  <Icon className={color} /> {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      {technologies.map((row, i) => (
+        <div key={i} className="grid gap-1 border-b border-line py-3.5 last:border-0 sm:grid-cols-[180px_1fr] sm:gap-4">
+          <p className="text-[15px] text-muted">{LABELS[i] ?? "More"}</p>
+          <p className="text-[15px]">{row.map((t) => t.label).join(", ")}</p>
+        </div>
+      ))}
     </Section>
   );
 }
