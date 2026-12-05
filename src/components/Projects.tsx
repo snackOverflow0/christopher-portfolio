@@ -66,13 +66,13 @@ function HoverPreview({ src }: { src: string | null }) {
 }
 
 // One Marwie section ("Client projects" or "Personal projects") with its own "+ N more".
-function ProjectGroup({ title, list, onPreview }: { title: string; list: Project[]; onPreview: (src: string | null) => void }) {
+function ProjectGroup({ title, list, onPreview, filter }: { title: string; list: Project[]; onPreview: (src: string | null) => void; filter: string }) {
   const [showAll, setShowAll] = useState(false);
   const shown = showAll ? list : list.slice(0, VISIBLE);
   const hidden = list.length - VISIBLE;
   if (list.length === 0) return null;
   return (
-    <Section title={title} count={list.length}>
+    <Section title={title} count={list.length} action={{ label: "View all", href: `/projects?filter=${filter}` }}>
       {shown.map((p, i) => <ProjectRow key={p.title} project={p} index={i} onPreview={onPreview} />)}
       {hidden > 0 && (
         <div className="mt-3 flex justify-center">
@@ -92,8 +92,8 @@ export default function Projects() {
 
   return (
     <div id="projects" className="scroll-mt-20 space-y-14">
-      <ProjectGroup title="Client projects" list={client} onPreview={setPreview} />
-      <ProjectGroup title="Personal projects" list={personal} onPreview={setPreview} />
+      <ProjectGroup title="Client projects" list={client} onPreview={setPreview} filter="client" />
+      <ProjectGroup title="Personal projects" list={personal} onPreview={setPreview} filter="personal" />
       <HoverPreview src={preview} />
     </div>
   );

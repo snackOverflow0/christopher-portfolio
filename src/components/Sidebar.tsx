@@ -34,7 +34,6 @@ interface NavItem { label: string; href: string; icon: LucideIcon; count?: numbe
 
 const main: NavItem[] = [
   { label: "Experience", href: "#experience", icon: Briefcase },
-  { label: "Projects", href: "#projects", icon: FolderGit2, count: projects.length },
   { label: "Backend", href: "/backend", icon: Server, count: backendProjects.length },
   { label: "Community", href: "/community", icon: Users, count: involvement.length },
 ];
@@ -48,6 +47,7 @@ const explore: NavItem[] = [
 
 const portfolio: NavItem[] = [
   { label: "More about me", href: "/about", icon: User },
+  { label: "Projects", href: "/projects", icon: FolderGit2, count: projects.length },
   { label: "Stack", href: "/stack", icon: Layers, count: stackGroups.reduce((n, g) => n + g.items.length, 0) },
 ];
 

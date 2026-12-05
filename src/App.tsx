@@ -13,6 +13,7 @@ import Projects from "./components/Projects";
 import BackendPage from "./components/Backend";
 import MoreWork from "./components/MoreWork";
 import StackPage from "./components/StackPage";
+import ProjectsPage from "./components/ProjectsPage";
 import Technologies from "./components/Technologies";
 import GitHubActivity from "./components/GitHubActivity";
 import Footer from "./components/Footer";
@@ -36,6 +37,7 @@ export default function App() {
     "/backend": BackendPage,
     "/community": CommunityPage,
     "/stack": StackPage,
+    "/projects": ProjectsPage,
   };
   const Inner = pages[page];
   const inner = Inner ? <Inner /> : null;
@@ -59,7 +61,7 @@ export default function App() {
     <>
       <Sidebar mode={mode} theme={theme} onMode={setMode} collapsed={collapsed} onCollapse={setCollapsed} />
       <div className={`transition-[padding] duration-300 ${collapsed ? "" : "lg:pl-[272px]"}`}>
-        <main className={`mx-auto px-5 pb-12 pt-24 lg:pt-24 ${slug || page === "/backend" ? "max-w-[880px]" : "max-w-[640px]"}`}>
+        <main className={`mx-auto px-5 pb-12 pt-24 lg:pt-24 ${slug || page === "/backend" || page === "/projects" ? "max-w-[880px]" : "max-w-[640px]"}`}>
           {slug ? (
             <div className="space-y-14">
               <ProjectPage slug={decodeURIComponent(slug)} />
