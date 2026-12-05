@@ -20,7 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { profile, projects, involvement, backendProjects } from "../data/portfolio";
+import { profile, projects, involvement, backendProjects, stackGroups } from "../data/portfolio";
 import type { Theme, ThemeMode } from "../hooks/useTheme";
 import { openPalette } from "./CommandPalette";
 import { openContact } from "./ContactModal";
@@ -40,14 +40,16 @@ const main: NavItem[] = [
 ];
 
 const explore: NavItem[] = [
-  { label: "Stack", href: "#stack", icon: Layers },
   { label: "GitHub", href: "#github", icon: Activity },
   ...(profile.resumeUrl && profile.resumeUrl !== "#"
     ? [{ label: "Resume", href: profile.resumeUrl, icon: FileText, external: true }]
     : []),
 ];
 
-const portfolio: NavItem[] = [{ label: "More about me", href: "/about", icon: User }];
+const portfolio: NavItem[] = [
+  { label: "More about me", href: "/about", icon: User },
+  { label: "Stack", href: "/stack", icon: Layers, count: stackGroups.reduce((n, g) => n + g.items.length, 0) },
+];
 
 const NEXT: Record<ThemeMode, ThemeMode> = { auto: "light", light: "dark", dark: "auto" };
 const THEME_LABEL: Record<ThemeMode, string> = { auto: "Theme: system", light: "Theme: light", dark: "Theme: dark" };

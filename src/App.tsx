@@ -12,13 +12,14 @@ import FeaturedWork from "./components/FeaturedWork";
 import Projects from "./components/Projects";
 import BackendPage from "./components/Backend";
 import MoreWork from "./components/MoreWork";
+import StackPage from "./components/StackPage";
 import Technologies from "./components/Technologies";
 import GitHubActivity from "./components/GitHubActivity";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
 import ChatWidget from "./components/chat/ChatWidget";
 import ProjectPage from "./components/ProjectPage";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { goToSection, usePath } from "./router";
 
 // Marwie Ang's layout in GitHub's colors and fonts: floating sidebar on the left, one centered
@@ -29,7 +30,15 @@ export default function App() {
   const path = usePath();
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
   const page = path.replace(/\/$/, "") || "/";
-  const inner = page === "/about" ? <AboutPage /> : page === "/backend" ? <BackendPage /> : page === "/community" ? <CommunityPage /> : null;
+  // Inner pages, like Marwie's sidebar tabs. Add a route here and in vercel.json.
+  const pages: Record<string, ComponentType> = {
+    "/about": AboutPage,
+    "/backend": BackendPage,
+    "/community": CommunityPage,
+    "/stack": StackPage,
+  };
+  const Inner = pages[page];
+  const inner = Inner ? <Inner /> : null;
   const [collapsed, setCollapsed] = useState(false);
 
   // On a project page, section links like "#stack" (sidebar, footer) go back home first.

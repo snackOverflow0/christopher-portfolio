@@ -8,6 +8,7 @@
 
 import type {
   Certifications,
+  StackGroup,
   CommunityInfo,
   FeaturedItem,
   GitHubStats,
@@ -47,6 +48,12 @@ import {
   SiTypescript,
   SiNestjs,
   SiPrisma,
+  SiExpress,
+  SiRedis,
+  SiRender,
+  SiGit,
+  SiPostman,
+  SiJsonwebtokens,
 } from "react-icons/si";
 
 // ============================================================
@@ -647,3 +654,64 @@ export const githubStats: GitHubStats = {
     { label: "Other", count: 4, color: "#94a3b8" },
   ],
 };
+
+// ============================================================
+// STACK PAGE (/stack): every tool, grouped. The home page shows the same groups as text.
+// Only list tools you have used in a real project or repository.
+// ============================================================
+
+export const stackGroups: StackGroup[] = [
+  {
+    label: "Languages",
+    items: [
+      { label: "TypeScript", icon: SiTypescript, color: "text-[#3178c6]", note: "Most new work, front to back" },
+      { label: "JavaScript", icon: FaJs, color: "text-yellow-400", note: "Node.js APIs and older projects" },
+      { label: "PHP", icon: FaPhp, color: "text-indigo-400", note: "Laravel and WordPress work" },
+      { label: "Python", icon: FaPython, color: "text-sky-500", note: "Scripts and coursework" },
+    ],
+  },
+  {
+    label: "Frontend",
+    items: [
+      { label: "React", icon: FaReact, color: "text-sky-400", note: "Main UI library" },
+      { label: "Next.js", icon: SiNextdotjs, color: "text-fg", note: "Clip Studio" },
+      { label: "Vite", icon: SiVite, color: "text-purple-400", note: "This portfolio and SPAs" },
+      { label: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-400", note: "Styling on every recent project" },
+      { label: "HTML5", icon: FaHtml5, color: "text-orange-500" },
+      { label: "CSS", icon: FaCss3Alt, color: "text-blue-500" },
+    ],
+  },
+  {
+    label: "Backend",
+    items: [
+      { label: "Node.js", icon: FaNodeJs, color: "text-green-500", note: "Runtime for all APIs" },
+      { label: "NestJS", icon: SiNestjs, color: "text-red-500", note: "Structured, multi-tenant APIs" },
+      { label: "Express", icon: SiExpress, color: "text-fg", note: "Smaller REST services" },
+      { label: "Prisma", icon: SiPrisma, color: "text-fg", note: "ORM and migrations" },
+      { label: "Laravel", icon: FaLaravel, color: "text-red-500" },
+      { label: "JWT auth", icon: SiJsonwebtokens, color: "text-fuchsia-400", note: "Access and refresh tokens" },
+    ],
+  },
+  {
+    label: "Data",
+    items: [
+      { label: "PostgreSQL", icon: SiPostgresql, color: "text-sky-600", note: "Default database" },
+      { label: "Supabase", icon: SiSupabase, color: "text-emerald-500", note: "Auth, storage and Postgres" },
+      { label: "Redis", icon: SiRedis, color: "text-red-500", note: "Caching and rate limiting" },
+    ],
+  },
+  {
+    label: "DevOps and hosting",
+    items: [
+      { label: "Docker", icon: SiDocker, color: "text-sky-500", note: "Local services and deploys" },
+      { label: "Vercel", icon: SiVercel, color: "text-fg", note: "Frontends and edge functions" },
+      { label: "Render", icon: SiRender, color: "text-fg", note: "Node services" },
+      { label: "Git and GitHub", icon: SiGit, color: "text-orange-500", note: "Every project" },
+      { label: "Postman", icon: SiPostman, color: "text-orange-500", note: "API testing" },
+    ],
+  },
+  {
+    label: "CMS",
+    items: [{ label: "WordPress", icon: FaWordpress, color: "text-sky-600", note: "Client sites" }],
+  },
+];

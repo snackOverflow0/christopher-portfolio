@@ -2,7 +2,8 @@ import type { IconType } from "react-icons";
 
 export type Theme = "dark" | "light";
 
-export interface Tech { label: string; icon: IconType; color: string }
+export interface Tech { label: string; icon: IconType; color: string; note?: string }
+export interface StackGroup { label: string; items: Tech[] }
 export interface Social { label: string; href: string; icon: IconType }
 
 export interface Profile {
