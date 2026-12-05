@@ -16,7 +16,8 @@ function findProject(q: string) {
 export function builtInAnswer(raw: string): string {
   const q = raw.toLowerCase().replace(/[^\w\s.@-]/g, " ");
 
-  if (has(q, ["hi", "hello", "hey", "good morning", "good evening", "kumusta"]) && q.trim().split(/\s+/).length <= 4) {
+  // Whole-word match, so "his" or "this" don't count as "hi".
+  if (/\b(hi|hello|hey|good morning|good evening|kumusta)\b/.test(q) && q.trim().split(/\s+/).length <= 4) {
     return `Hi! I can tell you about Christopher's projects, skills, experience or how to work with him. What would you like to know?`;
   }
 
@@ -35,8 +36,8 @@ export function builtInAnswer(raw: string): string {
   if (has(q, ["resume", "cv", "curriculum"])) {
     return `Here's his [resume (PDF)](${profile.resumeUrl}). It's one page and lists his experience, projects and skills.`;
   }
-  if (has(q, ["client", "experience", "worked", "work history", "employ", "company", "lti", "luxury travel"])) {
-    return `Christopher's client work so far is with **Luxury Travel Institute**, a US travel agency:\n\n${experience.map((j) => `- ${j.title}: ${j.org.replace("Luxury Travel Institute — ", "")}`).join("\n")}\n\nSee ${projects.filter((x) => x.kind === "client").map(projectLink).join(", ")}.`;
+  if (has(q, ["client", "experience", "worked", "work history", "employ", "company", "lti", "luxury travel", "cruise", "agency"])) {
+    return `Christopher's client work so far is with two US travel agencies, **Luxury Travel Institute** and **Planning Our Cruise**:\n\n${experience.map((j) => `- ${j.title}: ${j.org}`).join("\n")}\n\nSee ${projects.filter((x) => x.kind === "client").map(projectLink).join(", ")}.`;
   }
   if (has(q, ["backend", "api", "nestjs", "nest", "prisma", "redis", "database", "server"])) {
     return `He has built ${backendProjects.length} backend APIs with NestJS, Prisma and PostgreSQL, for example:\n\n${backendProjects.slice(0, 4).map((r) => `- [${r.title}](https://github.com/${profile.githubUser}/${r.name}): ${r.description}`).join("\n")}\n\nAll of them are on the [Backend page](/backend).`;

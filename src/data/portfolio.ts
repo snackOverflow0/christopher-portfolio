@@ -125,7 +125,7 @@ export const experience: Job[] = [
   {
     date: "Project-based",
     title: "Web Developer",
-    org: "Planning Our Cruise",
+    org: "Planning Our Cruise — US travel agency website",
     place: "Remote",
   },
   {
@@ -244,9 +244,9 @@ export const featured: FeaturedItem[] = [
     gradient: "from-rose-700 to-red-950",
   },
   {
-    tag: "Web Development",
+    tag: "Client Project · Web Development",
     title: "Planning Our Cruise",
-    subtitle: "Cruise Planning Website",
+    subtitle: "Website for a US travel agency",
     href: "https://planningourcruise.com",
     image: "/images/planningourcruise.png",
     gradient: "from-sky-600 to-blue-900",
@@ -296,10 +296,10 @@ export const projects: Project[] = [
   {
     slug: "planning-our-cruise",
     title: "Planning Our Cruise",
-    summary: "Cruise planning site that helps travelers find a voyage and talk to an expert",
-    role: "Cruise travel website",
+    summary: "Cruise planning website for a US travel agency, helping travelers find a voyage and talk to an advisor",
+    role: "US travel agency",
     kind: "client",
-    client: "Luxury Travel Institute",
+    client: "Planning Our Cruise",
     liveUrl: "https://planningourcruise.com",
     repoUrl: "",
     image: "/projects/planning-our-cruise/home.jpg",
@@ -309,7 +309,7 @@ export const projects: Project[] = [
       { src: "/projects/planning-our-cruise/destinations.jpg", caption: "Popular destinations" },
     ],
     overview: [
-      "A cruise planning website for Luxury Travel Institute. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.",
+      "The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.",
       "Inquiries from the site flow into the agency's management system so advisors can follow up quickly.",
     ],
     features: [

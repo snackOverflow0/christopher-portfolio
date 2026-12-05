@@ -47,8 +47,8 @@ story = [
 
 story += heading("Summary")
 story.append(Paragraph(
-    "Full-stack developer and BS Information Technology student who ships production web applications for a US "
-    "travel agency, including its daily-use management system. Builds REST APIs with NestJS, Node.js, PostgreSQL "
+    "Full-stack developer and BS Information Technology student who ships production web applications for two US "
+    "travel agencies, including one agency's daily-use management system. Builds REST APIs with NestJS, Node.js, PostgreSQL "
     "and Prisma, and frontends with React, Next.js, TypeScript and Tailwind CSS.",
     S["body"],
 ))
@@ -78,7 +78,7 @@ story.append(entry(
 ))
 story.append(entry(
     "Web Developer",
-    "Luxury Travel Institute | Planning Our Cruise (planningourcruise.com) | Freelance, Remote",
+    "Planning Our Cruise (US travel agency) | planningourcruise.com | Freelance, Remote",
     [
         "Built a responsive cruise planning website with a destination carousel, itinerary videos and a cruise "
         "finder that filters by type, departure and duration.",
