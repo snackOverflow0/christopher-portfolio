@@ -1,0 +1,132 @@
+import { useState, type FormEvent } from "react";
+import { ArrowRight, MessageSquareText } from "lucide-react";
+import { profile, services } from "../data/portfolio";
+
+// Project inquiry form for the Services page, like Marwie's "Tell me what you need" card.
+// There's no backend yet, so Send opens the visitor's email app with a tidy, labeled message
+// addressed to profile.email.
+
+const HELP = [...services.map((s) => s.title), "Something else"];
+const BUDGETS = ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+", "Not sure yet"];
+
+type Field = "name" | "email" | "company" | "help" | "budget" | "timeline" | "details";
+const empty: Record<Field, string> = { name: "", email: "", company: "", help: "", budget: "", timeline: "", details: "" };
+
+export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string }) {
+  const [v, setV] = useState({ ...empty, help: initialHelp });
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [sent, setSent] = useState(false);
+
+  const set = (f: Field) => (e: { target: { value: string } }) => {
+    setV((x) => ({ ...x, [f]: e.target.value }));
+    setErrors((er) => ({ ...er, [f]: undefined }));
+  };
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const next: Partial<Record<Field, string>> = {};
+    if (!v.name.trim()) next.name = "Enter your name.";
+    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) next.email = "Enter a valid email.";
+    if (!v.help) next.help = "Choose what you need help with.";
+    if (v.details.trim().length < 20) next.details = "Add a few more details (at least 20 characters).";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+
+    const lines = [`Name: ${v.name.trim()}`, `Email: ${v.email.trim()}`];
+    if (v.company.trim()) lines.push(`Company / organization: ${v.company.trim()}`);
+    lines.push(`Help with: ${v.help}`);
+    if (v.budget) lines.push(`Budget range: ${v.budget}`);
+    if (v.timeline.trim()) lines.push(`Ideal timeline: ${v.timeline.trim()}`);
+    lines.push("", v.details.trim());
+    const subject = encodeURIComponent(`Project inquiry: ${v.help} — ${v.name.trim()}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
+    setSent(true);
+  };
+
+  const label = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted";
+  const req = <span className="text-[#d1242f] dark:text-[#f85149]"> *</span>;
+  const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
+  const select = "gh-input appearance-none bg-[length:16px] bg-[right_10px_center] bg-no-repeat pr-9 invalid:text-muted";
+  const chevron = {
+    backgroundImage:
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23848d97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+  };
+
+  return (
+    <section id="inquiry" className="scroll-mt-20 rounded-xl border border-line bg-subtle p-5 sm:p-7">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Inquiry</p>
+          <h2 className="mt-1 text-xl font-semibold">Tell me what you need</h2>
+          <p className="mt-1 text-sm text-muted">
+            Give me the basics and I'll reply with next steps. More detail gets you a more useful first reply.
+          </p>
+        </div>
+        <MessageSquareText className="size-5 shrink-0 text-muted" />
+      </div>
+
+      <form onSubmit={submit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="iq-name" className={label}>Name{req}</label>
+          <input id="iq-name" className="gh-input" placeholder="Your name" autoComplete="name" value={v.name} onChange={set("name")} aria-invalid={!!errors.name} />
+          {err("name")}
+        </div>
+        <div>
+          <label htmlFor="iq-email" className={label}>Email{req}</label>
+          <input id="iq-email" type="email" className="gh-input" placeholder="you@company.com" autoComplete="email" value={v.email} onChange={set("email")} aria-invalid={!!errors.email} />
+          {err("email")}
+        </div>
+        <div>
+          <label htmlFor="iq-company" className={label}>Company / organization</label>
+          <input id="iq-company" className="gh-input" placeholder="Optional" autoComplete="organization" value={v.company} onChange={set("company")} />
+        </div>
+        <div>
+          <label htmlFor="iq-help" className={label}>What can I help with?{req}</label>
+          <select id="iq-help" required className={select} style={chevron} value={v.help} onChange={set("help")} aria-invalid={!!errors.help}>
+            <option value="" disabled>Select one</option>
+            {HELP.map((h) => <option key={h} value={h}>{h}</option>)}
+          </select>
+          {err("help")}
+        </div>
+        <div>
+          <label htmlFor="iq-budget" className={label}>Budget range</label>
+          <select id="iq-budget" required className={select} style={chevron} value={v.budget} onChange={set("budget")}>
+            <option value="">Select one (optional)</option>
+            {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="iq-timeline" className={label}>Ideal timeline</label>
+          <input id="iq-timeline" className="gh-input" placeholder="e.g. January, next quarter, flexible" value={v.timeline} onChange={set("timeline")} />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="iq-details" className={label}>Details{req}</label>
+          <textarea
+            id="iq-details"
+            className="gh-input min-h-36 resize-y"
+            placeholder="What do you need, who is it for, and what would a good result look like?"
+            value={v.details}
+            onChange={set("details")}
+            aria-invalid={!!errors.details}
+          />
+          {err("details")}
+          <p className="mt-1.5 text-xs text-muted">Please don't include passwords, API keys or other sensitive information.</p>
+        </div>
+
+        <div className="flex flex-col-reverse items-start justify-between gap-3 sm:col-span-2 sm:flex-row sm:items-center">
+          <p className="text-sm text-muted">
+            Prefer email? <a href={`mailto:${profile.email}`} className="font-semibold text-fg hover:text-accent">{profile.email}</a>
+          </p>
+          <button type="submit" className="btn btn-primary h-10 px-4">
+            Send inquiry <ArrowRight className="size-4" />
+          </button>
+        </div>
+        {sent && (
+          <p role="status" className="text-sm text-muted sm:col-span-2">
+            Your email app should open with the inquiry ready to send. If it doesn't, email {profile.email} directly.
+          </p>
+        )}
+      </form>
+    </section>
+  );
+}
