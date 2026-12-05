@@ -45,7 +45,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
   const actions = useMemo<Action[]>(() => {
     const list: Action[] = [
       { id: "experience", group: "Go to", label: "Experience", icon: Briefcase, run: () => go("#experience") },
-      { id: "projects", group: "Go to", label: "Projects", icon: FolderGit2, run: () => go("#projects") },
+      { id: "projects", group: "Go to", label: "Projects", icon: FolderGit2, run: () => go("/projects") },
       { id: "backend", group: "Go to", label: "Backend APIs", icon: Server, run: () => go("/backend") },
       { id: "github-stats", group: "Go to", label: "GitHub", icon: FaGithub, run: () => go("#github") },
       { id: "community", group: "Go to", label: "Community", icon: Users, run: () => go("/community") },
