@@ -30,8 +30,8 @@ export default function ServicesPage() {
     <div className="space-y-14">
       <PageHeader
         title="Services"
-        meta="Freelance and contract work · Remote"
-        lead={`I help small businesses and teams ship web apps, websites and APIs. I work remotely from ${profile.location}, and I'm used to working with clients in the US.`}
+        meta="Freelance and contract work · Local and remote clients"
+        lead={`I help small businesses and teams ship web apps, websites and APIs. I'm based in ${profile.location} and work with local businesses in the Philippines as well as clients abroad, including the US.`}
       >
         <div className="flex flex-wrap gap-2">
           <button onClick={() => inquire()} className="btn btn-primary">Start a project</button>
