@@ -234,6 +234,14 @@ export const involvement: InvolvementEntry[] = [
 
 export const featured: FeaturedItem[] = [
   {
+    tag: "Client Project · Web Development",
+    title: "Luxury Travel Institute",
+    subtitle: "Travel agency website with an AI chat assistant",
+    href: "/projects/lti-website",
+    image: "/images/lti-website.jpg",
+    gradient: "from-blue-950 to-slate-950",
+  },
+  {
     tag: "Startup pitch · Philippine Startup Challenge XI",
     title: "Padaan: The Road There",
     subtitle: "Commute guide for Region I by jeepney, tricycle, bus and boat",
