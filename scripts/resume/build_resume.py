@@ -77,6 +77,18 @@ story.append(entry(
     ],
 ))
 story.append(entry(
+    "Full-Stack Developer",
+    "Luxury Travel Institute | Public website (lti-website.onrender.com) | Freelance, Remote",
+    [
+        "Redesigned the agency's public website with a full-screen video hero, voyage search by region, month and "
+        "cruise type, and inquiries that arrive in the CRM as leads.",
+        "Built an AI chat assistant with the Claude API that answers only from the site's content and falls back to "
+        "built-in answers when the API is unavailable.",
+        "Added verified-client reviews with signed one-time invite links, an admin console and automated tests; "
+        "deployed on Render.",
+    ],
+))
+story.append(entry(
     "Web Developer",
     "Planning Our Cruise (US travel agency) | planningourcruise.com | Freelance, Remote",
     [
