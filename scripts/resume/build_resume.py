@@ -49,7 +49,7 @@ story += heading("Summary")
 story.append(Paragraph(
     "Full-stack developer and BS Information Technology student who ships production web applications for two US "
     "travel agencies, including one agency's daily-use management system. Builds REST APIs with NestJS, Node.js, PostgreSQL "
-    "and Prisma, and frontends with React, Next.js, TypeScript and Tailwind CSS.",
+    "and Prisma, frontends with React, Next.js, TypeScript and Tailwind CSS, and AI assistants with the Claude API.",
     S["body"],
 ))
 
@@ -59,7 +59,8 @@ for label, value in [
     ("Frontend", "React, Next.js, Vite, Tailwind CSS, responsive design"),
     ("Backend", "Node.js, NestJS, Express, Laravel, REST APIs, JWT and refresh-token authentication"),
     ("Databases", "PostgreSQL, Supabase (row-level security, auth, storage), Prisma ORM, Redis"),
-    ("Tools and Platforms", "Git, GitHub, Docker, Vercel, WordPress, Brevo (transactional email)"),
+    ("AI Integration", "Claude API (Anthropic), Gemini API, streaming responses, grounded prompts with fallbacks"),
+    ("Tools and Platforms", "Git, GitHub, Docker, Vercel, Render, WordPress, Brevo (transactional email)"),
 ]:
     story.append(Paragraph(f"<b>{label}:</b> {value}", S["bullet"], bulletText="•"))
 
