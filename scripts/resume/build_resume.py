@@ -67,44 +67,32 @@ for label, value in [
 story += heading("Experience")
 story.append(entry(
     "Full-Stack Developer",
-    "Luxury Travel Institute (US travel agency) | LTI Travel Agency Management System | Freelance, Remote",
+    "Luxury Travel Institute (US travel agency) | Management system and public website | Freelance, Remote",
     [
         "Build and maintain the agency's back-office web application covering CRM, client profiles, itineraries, "
         "bookings, commissions, advisor payouts and financial statements.",
         "Automated cruise line statement processing: uploaded statements create contacts and bookings, match "
         "itineraries and schedule client emails based on trip length.",
-        "Integrated transactional email through Brevo, routed website inquiries into the CRM, migrated the photo "
-        "library from the previous platform, and ship versioned releases with release notes.",
-    ],
-))
-story.append(entry(
-    "Full-Stack Developer",
-    "Luxury Travel Institute | Public website (lti-website.onrender.com) | Freelance, Remote",
-    [
-        "Redesigned the agency's public website with a full-screen video hero, voyage search by region, month and "
-        "cruise type, and inquiries that arrive in the CRM as leads.",
-        "Built an AI chat assistant with the Claude API that answers only from the site's content and falls back to "
-        "built-in answers when the API is unavailable.",
-        "Added verified-client reviews with signed one-time invite links, an admin console and automated tests; "
-        "deployed on Render.",
+        "Integrated Brevo transactional email and ship versioned releases with release notes.",
+        "Redesigned the public website (lti-website.onrender.com) with voyage search, inquiries that arrive in the "
+        "CRM, and reviews only verified clients can write through signed one-time links.",
+        "Built an AI chat assistant with the Claude API, grounded in the site's content, with built-in fallback answers.",
     ],
 ))
 story.append(entry(
     "Web Developer",
     "Planning Our Cruise (US travel agency) | planningourcruise.com | Freelance, Remote",
     [
-        "Built a responsive cruise planning website with a destination carousel, itinerary videos and a cruise "
-        "finder that filters by type, departure and duration.",
-        "Connected the inquiry form to the agency's CRM so advisors receive leads as contacts.",
+        "Built a responsive cruise planning website with itinerary videos and a cruise finder, and connected the "
+        "inquiry form to the agency's CRM so advisors receive leads as contacts.",
     ],
 ))
 story.append(entry(
     "Frontend Developer",
     "Luxury Travel Institute | LTI Review Platform (lti-review-platform.onrender.com) | Freelance, Remote",
     [
-        "Rebuilt a verified-review platform in React, TypeScript and Supabase with an admin moderation console, "
-        "invite-based client verification, advisor ratings and public replies.",
-        "Limited posting to verified clients with Supabase auth and row-level security.",
+        "Rebuilt a verified-review platform in React, TypeScript and Supabase with invite-based client verification, "
+        "advisor ratings, an admin moderation console and row-level security.",
     ],
 ))
 
@@ -113,9 +101,8 @@ story.append(entry(
     "Padaan: The Road There",
     "TypeScript, React, Leaflet, Tailwind CSS, Vercel | padaan.vercel.app",
     [
-        "Mobile-first commute guide for Region I showing each jeepney, tricycle, bus and boat leg with fares, "
-        "travel time and landmarks on real road maps.",
-        "Built a day-by-day trip planner with PDF export, saved places and offline region packs.",
+        "Mobile-first commute guide for Region I with each jeepney, tricycle, bus and boat leg, fares and travel "
+        "time on real road maps, plus a day-by-day trip planner with PDF export.",
     ],
 ))
 story.append(entry(
