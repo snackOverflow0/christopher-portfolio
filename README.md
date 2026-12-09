@@ -2,9 +2,6 @@
 
 React + TypeScript + Vite + Tailwind CSS v4. Layout inspired by marwieang.com: a floating sidebar and one column of frosted cards over a cloud sky that changes with the visitor's time of day.
 
-    npm install
-    npm run dev
-
 ## Where to edit things
 - **All text, links, projects, jobs:** `src/data/portfolio.ts` (typed with the interfaces in `src/types.ts`)
 - **Colors (night + day):** `src/index.css` (CSS variables at the top)
