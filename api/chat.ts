@@ -193,7 +193,6 @@ export default async function handler(req: Request): Promise<Response> {
   });
   if (!upstream.ok || !upstream.body) return bad(502, `upstream_${upstream.status}`);
 
-  // Turn Anthropic's event stream into a plain text stream for the widget.
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = "";
