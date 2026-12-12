@@ -10,14 +10,24 @@ const LEVEL_VARS = ["var(--cal-0)", "var(--cal-1)", "var(--cal-2)", "var(--cal-3
 
 export default function GitHubActivity() {
   const [data, setData] = useState<ContributionData | null>(null);
+  const [failed, setFailed] = useState(false);
   const calendar = useRef<HTMLDivElement>(null);
 
-  // Public API that returns the contribution calendar for any GitHub username.
+  // Public API that returns the contribution calendar for any GitHub username. It's a free outside
+  // service, so a slow or failed answer (8 s limit) shows a link to the GitHub profile instead of
+  // "Loading…" forever.
   useEffect(() => {
-    fetch(`https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`)
-      .then((r) => r.json())
-      .then(setData)
-      .catch(() => setData(null));
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), 8000);
+    fetch(`https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: ContributionData) => {
+        if (!Array.isArray(d?.contributions) || !d.contributions.length) throw new Error("empty");
+        setData(d);
+      })
+      .catch(() => setFailed(true))
+      .finally(() => window.clearTimeout(timer));
+    return () => { window.clearTimeout(timer); ctrl.abort(); };
   }, []);
 
   const days = data?.contributions ?? [];
@@ -48,8 +58,17 @@ export default function GitHubActivity() {
                 />
               ))}
             </div>
+          ) : failed ? (
+            <p className="text-sm text-muted">
+              The contribution calendar couldn't load right now.{" "}
+              <a href={`https://github.com/${profile.githubUser}`} target="_blank" rel="noreferrer" className="font-semibold text-accent hover:underline">
+                See my activity on GitHub
+              </a>
+            </p>
           ) : (
-            <p className="text-sm text-muted">Loading contributions…</p>
+            <div className="grid w-max grid-flow-col grid-rows-7 gap-[3px]" aria-label="Loading contributions" role="status">
+              {Array.from({ length: 53 * 7 }).map((_, i) => <span key={i} className="size-[9px] animate-pulse rounded-[2px]" style={{ background: LEVEL_VARS[0] }} />)}
+            </div>
           )}
           <div className="mt-2 flex items-center justify-end gap-1 text-xs text-muted">
             Less {LEVEL_VARS.map((c) => <span key={c} className="size-[9px] rounded-[2px]" style={{ background: c }} />)} More
