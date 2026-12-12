@@ -27,6 +27,10 @@ export default function Hero() {
           <img
             src={p.avatar}
             alt={p.name}
+            width={280}
+            height={280}
+            fetchPriority="high"
+            decoding="async"
             className="size-48 shrink-0 rounded-full border border-line object-cover grayscale transition duration-700 hover:grayscale-0 sm:size-[280px]"
           />
         ) : (
