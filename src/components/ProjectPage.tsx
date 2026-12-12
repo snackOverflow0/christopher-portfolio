@@ -172,7 +172,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
         onClick={linkTo(`/projects/${next.slug}`)}
         className="repo-card group mt-6 flex items-center gap-4 rounded-md border border-line p-3"
       >
-        <img src={next.image} alt="" className="h-14 w-24 shrink-0 rounded-md border border-line object-cover object-top" />
+        <img src={next.image} alt="" loading="lazy" decoding="async" className="h-14 w-24 shrink-0 rounded-md border border-line object-cover object-top" />
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">Next project</p>
           <p className="truncate font-semibold text-accent group-hover:underline">{next.title}</p>

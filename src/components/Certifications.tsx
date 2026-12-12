@@ -16,7 +16,7 @@ export default function Certifications() {
         <p className="text-xs text-muted">{main.date}</p>
         <div className="flex items-center gap-4">
           {main.image ? (
-            <img src={main.image} alt="" className="h-14 w-24 rounded object-cover" />
+            <img src={main.image} alt="" loading="lazy" decoding="async" className="h-14 w-24 rounded object-cover" />
           ) : (
             <div className="h-14 w-24 rounded bg-card" />
           )}

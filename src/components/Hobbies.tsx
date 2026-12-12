@@ -23,6 +23,8 @@ export default function Hobbies() {
                 key={src}
                 src={src}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{ transform: `rotate(${i * 6 - 3}deg) translateX(${i * 10}px)`, zIndex: 3 - i }}
                 className="absolute inset-0 h-full w-full rounded-md border border-line object-cover shadow-lg"
               />
