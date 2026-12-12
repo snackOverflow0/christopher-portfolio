@@ -22,6 +22,7 @@ import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
 import ChatWidget from "./components/chat/ChatWidget";
 import ProjectPage from "./components/ProjectPage";
+import NotFoundPage from "./components/NotFoundPage";
 import { useEffect, useState, type ComponentType } from "react";
 import { goToSection, usePath } from "./router";
 
@@ -44,7 +45,9 @@ export default function App() {
     "/resources": ResourcesPage,
   };
   const Inner = pages[page];
-  const inner = Inner ? <Inner /> : null;
+  // Any other address gets a friendly "not found" page instead of the home page.
+  const notFound = !slug && !Inner && page !== "/";
+  const inner = Inner ? <Inner /> : notFound ? <NotFoundPage /> : null;
   const [collapsed, setCollapsed] = useState(false);
 
   // On a project page, section links like "#stack" (sidebar, footer) go back home first.
