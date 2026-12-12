@@ -14,14 +14,16 @@ const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 const MAX_TURNS = 12;
 const MAX_CHARS = 800;
 
-// Best-effort rate limit per IP, per edge instance.
+// Best-effort rate limit per IP, per edge instance: 25 messages in 10 minutes and 80 a day.
+// Instances restart, so also set a monthly spend limit on the API key in the Anthropic console.
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 25;
+  const day = (hits.get(ip) ?? []).filter((t) => now - t < 24 * 60 * 60_000);
+  day.push(now);
+  hits.set(ip, day);
+  if (hits.size > 5000) hits.clear(); // keep memory bounded
+  return day.filter((t) => now - t < 10 * 60_000).length > 25 || day.length > 80;
 }
 
 // KNOWLEDGE:START
