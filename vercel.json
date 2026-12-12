@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/projects/(.*)", "destination": "/index.html" },
-    { "source": "/(about|backend|community|stack|projects|services|resources)", "destination": "/index.html" }
+    { "source": "/(about|backend|community|stack|projects|services|resources)", "destination": "/index.html" },
+    { "source": "/((?!api/|assets/|images/|projects/|.*\\..*).*)", "destination": "/index.html" }
   ]
 }
