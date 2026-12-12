@@ -73,7 +73,7 @@ story.append(entry(
         "bookings, commissions, advisor payouts and financial statements.",
         "Automated cruise line statement processing: uploaded statements create contacts and bookings, match "
         "itineraries and schedule client emails based on trip length.",
-        "Integrated Brevo transactional email and ship versioned releases with release notes.",
+        "Integrated Brevo email with a cron scheduler; ship releases tested by automated checks on a test copy.",
         "Redesigned the public website (lti-website.onrender.com) with voyage search, inquiries that arrive in the "
         "CRM, and reviews only verified clients can write through signed one-time links.",
         "Built an AI chat assistant with the Claude API, grounded in the site's content, with built-in fallback answers.",
