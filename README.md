@@ -1,24 +1,54 @@
 # Christopher Castelo — Portfolio
 
-React + TypeScript + Vite + Tailwind CSS v4. Layout inspired by marwieang.com: a floating sidebar and one column of frosted cards over a cloud sky that changes with the visitor's time of day.
+Live: **https://christopher-portfolio-nine.vercel.app**
+
+React 19 + TypeScript + Vite + Tailwind CSS v4. Marwie Ang's layout (floating sidebar, one centered column, his section order) in GitHub's colors and fonts (Primer tokens, Mona Sans), with light and dark themes.
+
+## Run it
+    npm install
+    npm run dev        # http://localhost:5173
+    npm run build      # type-check + production build into dist/
+    npm run typecheck  # type-check only
+
+The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with plain `npm run dev` the chat answers from its built-in replies and the forms open your email app.
 
 ## Where to edit things
-- **All text, links, projects, jobs:** `src/data/portfolio.ts` (typed with the interfaces in `src/types.ts`)
-- **Colors (night + day):** `src/index.css` (CSS variables at the top)
-- **Sky:** `src/hooks/useSky.ts` decides the look (Auto follows the visitor's clock: day 6 AM–5 PM, sunset 5–7 PM, night otherwise). Sky styles are under "The sky" in `src/index.css`. Swap the clouds by replacing `public/images/clouds.webp` with any wide cloud image (a transparent PNG/WebP of clouds works best).
+- **All text, links, projects, jobs:** `src/data/portfolio.ts` (typed by `src/types.ts`)
+- **Colors and theme tokens:** `src/index.css` (GitHub light and dark variables at the top)
+- **Light/dark switch:** `src/hooks/useTheme.ts` (Auto follows the visitor's system setting)
+- **Page order on the home page and inner pages:** `src/App.tsx`
 - **Sidebar links:** `src/components/Sidebar.tsx`
-- **Layout of a section:** `src/components/<SectionName>.tsx`
-- **Images:** drop them in `public/images/` and reference them as `/images/your-file.jpg`
+- **A section's layout:** `src/components/<SectionName>.tsx`
+- **Images:** put them in `public/images/` (or `public/projects/<slug>/` for screenshots) as **.webp** and reference them as `/images/your-file.webp`. Keep screenshots ≤ 1600 px wide.
+- **Link preview image:** `public/og-image.png` (1200×630), set in `index.html`
+- **Search engines:** `public/sitemap.xml` and `public/robots.txt`. Add a line to the sitemap when you add a page or project.
 
 ## Structure
+    api/
+      chat.ts             AI chat assistant (Claude), POST /api/chat
+      contact.ts          contact + inquiry forms (Resend), POST /api/contact
     src/
       main.tsx            entry point
-      App.tsx             page = list of sections in order
-      types.ts            TypeScript interfaces for your data
-      index.css           Tailwind import + theme colors
-      data/portfolio.ts   ALL your content
-      hooks/useTheme.ts   dark/light toggle logic
-      components/         one file per section + small shared pieces
+      App.tsx             routes and section order
+      router.ts           tiny history-based router
+      types.ts            TypeScript interfaces for the data
+      index.css           Tailwind import + GitHub theme tokens
+      data/portfolio.ts   ALL the content
+      lib/sendMessage.ts  form sending, with an email-app fallback
+      hooks/              useTheme (light/dark), useMotion (reveal on scroll)
+      components/         one file per section/page + shared pieces
+    scripts/
+      chat/build-knowledge.mjs   rebuilds the chat's knowledge base from portfolio.ts
+      resume/build_resume.py     builds public/Christopher-Castelo-Resume.pdf
+
+## Environment variables (Vercel → Settings → Environment Variables)
+| Name | Needed for | Notes |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | AI chat | Without it the chat uses built-in answers. Set a monthly spend limit in the Anthropic console. |
+| `CHAT_MODEL` | AI chat | Optional. Defaults to `claude-haiku-5-5`. |
+| `RESEND_API_KEY` | Contact forms | Free at resend.com. Without it the forms open the visitor's email app. |
+| `CONTACT_TO` | Contact forms | Optional. Defaults to castelochristopher00@gmail.com. |
+| `CONTACT_FROM` | Contact forms | Optional. A sender on a domain verified in Resend, e.g. `Portfolio <hello@yourdomain.com>`. Until a domain is verified, Resend only delivers to your Resend account's own email. |
 
 ## Deploy
-Imported on Vercel (framework: Vite). Every push to `main` redeploys automatically.
+Imported on Vercel (framework: Vite). Every push to `main` redeploys automatically. `vercel.json` sends every page address to the app (unknown ones show a "Page not found" page), caches images and built files, and adds basic security headers.
