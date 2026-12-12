@@ -56,6 +56,7 @@ import {
   SiGit,
   SiPostman,
   SiJsonwebtokens,
+  SiMysql,
 } from "react-icons/si";
 
 // ============================================================
@@ -296,6 +297,7 @@ export const projects: Project[] = [
     overview: [
       "A custom management system built for Luxury Travel Institute, a US travel agency. Advisors and owners run their whole workflow in one place: client profiles, trips and itineraries, bookings, commissions and payouts, and client email.",
       "I build and ship it release by release, matching the features the team relied on in their previous platform while keeping the agency's own design, with US time zones throughout.",
+      "Every release is tested on a separate test copy with test data only, never the live system: automated checks cover the statement reader, money math, roles and every screen at phone, tablet and desktop widths before the owners deploy it.",
     ],
     features: [
       "CRM with client profiles, contacts and trip history.",
@@ -304,8 +306,15 @@ export const projects: Project[] = [
       "Cruise line statement import that creates contacts and bookings and schedules client emails automatically.",
       "Email tab with transactional email through Brevo and website inquiries routed into contacts.",
       "Softphone button for the team's Phone.com accounts and staff accounts managed by the owners.",
+      "Client invoices and payments with discounts, partial payments and reversals, in whole cents so totals never drift.",
+      "Role-based access: commission and payout amounts are only shown to finance roles.",
+      "Duplicate-booking protection, and cancelled bookings reverse their commission automatically.",
+      "Data check page that finds duplicate bookings, trips holding another client's booking and commission that does not match, with owner-only one-click repairs and an audit trail.",
+      "Scheduled email sender run by a cron job, which holds mail until email is set up and alerts the dashboard when a send fails.",
+      "Daily task summary emails to staff at 7 AM agency time, with a switch to turn them off.",
+      "Responsive layout with a mobile menu, tested on phones, tablets and desktop.",
     ],
-    stack: [],
+    stack: [FaPhp, SiMysql, FaJs],
   },
   {
     slug: "lti-website",
