@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, MessageSquareText } from "lucide-react";
+import { ArrowRight, Check, Loader2, MessageSquareText } from "lucide-react";
 import { profile, services } from "../data/portfolio";
+import { sendMessage } from "../lib/sendMessage";
 
 // Project inquiry form for the Services page, like Marwie's "Tell me what you need" card.
-// There's no backend yet, so Send opens the visitor's email app with a tidy, labeled message
-// addressed to profile.email.
+// Send goes through /api/contact (Resend); when that isn't set up it opens the visitor's email app
+// with the same labeled message instead.
 
 const HELP = [...services.map((s) => s.title), "Something else"];
 // Budget ranges in both currencies. Visitors in the Philippines see pesos first; anyone can switch.
@@ -30,7 +31,9 @@ const empty: Record<Field, string> = { name: "", email: "", company: "", help: "
 export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string }) {
   const [v, setV] = useState({ ...empty, help: initialHelp });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<"" | "sending" | "sent" | "mailto">("");
+  const [failure, setFailure] = useState("");
+  const [trap, setTrap] = useState("");
   const [currency, setCurrency] = useState<Currency>(localCurrency);
 
   const set = (f: Field) => (e: { target: { value: string } }) => {
@@ -38,7 +41,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
     setErrors((er) => ({ ...er, [f]: undefined }));
   };
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const next: Partial<Record<Field, string>> = {};
     if (!v.name.trim()) next.name = "Enter your name.";
@@ -53,10 +56,11 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
     lines.push(`Help with: ${v.help}`);
     if (v.budget) lines.push(`Budget range: ${v.budget}`);
     if (v.timeline.trim()) lines.push(`Ideal timeline: ${v.timeline.trim()}`);
-    lines.push("", v.details.trim());
-    const subject = encodeURIComponent(`Project inquiry: ${v.help} — ${v.name.trim()}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setSent(true);
+    setSent("sending"); setFailure("");
+    const r = await sendMessage({ kind: "inquiry", name: v.name.trim(), email: v.email.trim(), subject: `Project inquiry: ${v.help} — ${v.name.trim()}`, lines, message: v.details.trim(), website: trap });
+    if (r.status === "error") { setSent(""); setFailure(r.error); return; }
+    setSent(r.status);
+    if (r.status === "sent") setV({ ...empty, help: initialHelp });
   };
 
   const label = "mb-1.5 flex h-5 items-center text-xs font-semibold uppercase tracking-wide text-muted";
@@ -149,11 +153,19 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
           <p className="text-sm text-muted">
             Prefer email? <a href={`mailto:${profile.email}`} className="font-semibold text-fg hover:text-accent">{profile.email}</a>
           </p>
-          <button type="submit" className="btn btn-primary h-10 px-4">
-            Send inquiry <ArrowRight className="size-4" />
+          <button type="submit" className="btn btn-primary h-10 px-4" disabled={sent === "sending"}>
+            {sent === "sending" ? <>Sending… <Loader2 className="size-4 animate-spin" /></> : <>Send inquiry <ArrowRight className="size-4" /></>}
           </button>
         </div>
-        {sent && (
+        {/* Honeypot: hidden from people, bots fill it in */}
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        {failure && <p role="alert" className="text-sm text-[#d1242f] sm:col-span-2 dark:text-[#f85149]">{failure}</p>}
+        {sent === "sent" && (
+          <p role="status" className="flex items-center gap-2 text-sm font-semibold text-success sm:col-span-2">
+            <Check className="size-4" /> Inquiry sent. I'll reply to your email with next steps, usually within a day.
+          </p>
+        )}
+        {sent === "mailto" && (
           <p role="status" className="text-sm text-muted sm:col-span-2">
             Your email app should open with the inquiry ready to send. If it doesn't, email {profile.email} directly.
           </p>
