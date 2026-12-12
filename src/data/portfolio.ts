@@ -65,7 +65,7 @@ import {
 export const profile: Profile = {
   name: "Christopher Castelo",
   initials: "CC",
-  avatar: "/images/avatar.jpg",
+  avatar: "/images/avatar.webp",
 
   role: "Full-Stack Developer",
   specialty: "React, TypeScript & Backend Engineering",
@@ -181,12 +181,12 @@ export const involvement: InvolvementEntry[] = [
     description:
       "Pitched our startup idea, Padaan, to the regional panel alongside teammates Den Carlo D. Aquino and Leann C. Soriano, coached by Mark Kristian C. Ledda.",
     certificateLabel: "Certificate of Participation",
-    certificateImage: "/images/psc-certificate.png",
+    certificateImage: "/images/psc-certificate.webp",
     photos: [
-      { src: "/images/psc-team-group.jpg", alt: "Team GEIST with supporters after the regional pitch" },
-      { src: "/images/psc-presenting.jpg", alt: "Presenting the Padaan thank-you slide during the pitch" },
-      { src: "/images/psc-pitch-desk.jpg", alt: "Team GEIST at the pitching desk reviewing notes" },
-      { src: "/images/psc-poster.png", alt: "Philippine Startup Challenge Region 1 event poster" },
+      { src: "/images/psc-team-group.webp", alt: "Team GEIST with supporters after the regional pitch" },
+      { src: "/images/psc-presenting.webp", alt: "Presenting the Padaan thank-you slide during the pitch" },
+      { src: "/images/psc-pitch-desk.webp", alt: "Team GEIST at the pitching desk reviewing notes" },
+      { src: "/images/psc-poster.webp", alt: "Philippine Startup Challenge Region 1 event poster" },
     ],
   },
   {
@@ -197,8 +197,8 @@ export const involvement: InvolvementEntry[] = [
     role: "Participant",
     location: "City of San Fernando, La Union",
     photos: [
-      { src: "/images/ict-summit-session.jpg", alt: "A talk on the e-commerce ecosystem during the 6th ICT Summit" },
-      { src: "/images/ict-summit-poster.jpg", alt: "6th City of San Fernando ICT Summit event poster, April 18, 2024" },
+      { src: "/images/ict-summit-session.webp", alt: "A talk on the e-commerce ecosystem during the 6th ICT Summit" },
+      { src: "/images/ict-summit-poster.webp", alt: "6th City of San Fernando ICT Summit event poster, April 18, 2024" },
     ],
   },
   {
@@ -209,7 +209,7 @@ export const involvement: InvolvementEntry[] = [
     role: "Participant",
     location: "Lorma College, San Fernando, La Union",
     photos: [
-      { src: "/images/webdesign-contest-2.jpg", alt: "Web design contest participants with the judges and organizers at Lorma College" },
+      { src: "/images/webdesign-contest-2.webp", alt: "Web design contest participants with the judges and organizers at Lorma College" },
     ],
   },
   {
@@ -220,7 +220,7 @@ export const involvement: InvolvementEntry[] = [
     role: "Participant",
     location: "Lorma College, San Fernando, La Union",
     photos: [
-      { src: "/images/webdesign-contest-1.jpg", alt: "Building a website during the Lorma College web design contest" },
+      { src: "/images/webdesign-contest-1.webp", alt: "Building a website during the Lorma College web design contest" },
     ],
   },
 ];
@@ -238,7 +238,7 @@ export const featured: FeaturedItem[] = [
     title: "Luxury Travel Institute",
     subtitle: "Travel agency website with an AI chat assistant",
     href: "/projects/lti-website",
-    image: "/images/lti-website.jpg",
+    image: "/images/lti-website.webp",
     gradient: "from-blue-950 to-slate-950",
   },
   {
@@ -246,7 +246,7 @@ export const featured: FeaturedItem[] = [
     title: "Padaan: The Road There",
     subtitle: "Commute guide for Region I by jeepney, tricycle, bus and boat",
     href: "/projects/padaan",
-    image: "/projects/padaan/explore.jpg",
+    image: "/projects/padaan/explore.webp",
     gradient: "from-emerald-600 to-teal-900",
   },
   {
@@ -254,7 +254,7 @@ export const featured: FeaturedItem[] = [
     title: "StreamFlix",
     subtitle: "Streaming Platform",
     href: "/projects/streamflix",
-    image: "/projects/streamflix/home.jpg",
+    image: "/projects/streamflix/home.webp",
     gradient: "from-rose-700 to-red-950",
   },
   {
@@ -262,7 +262,7 @@ export const featured: FeaturedItem[] = [
     title: "Planning Our Cruise",
     subtitle: "Website for a US travel agency",
     href: "/projects/planning-our-cruise",
-    image: "/images/planningourcruise.png",
+    image: "/images/planningourcruise.webp",
     gradient: "from-sky-600 to-blue-900",
   },
   {
@@ -270,7 +270,7 @@ export const featured: FeaturedItem[] = [
     title: "LTI Review Platform",
     subtitle: "Client Review Website",
     href: "/projects/lti-review-platform",
-    image: "/images/lti-review-platform.jpg",
+    image: "/images/lti-review-platform.webp",
     gradient: "from-zinc-800 to-black",
   },
 ];
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     client: "Luxury Travel Institute",
     liveUrl: "",
     repoUrl: "",
-    image: "/images/lti-travel-agency-system.jpg",
+    image: "/images/lti-travel-agency-system.webp",
     shots: [],
     note: "Internal system, so screenshots are not shown to protect client data.",
     overview: [
@@ -316,13 +316,13 @@ export const projects: Project[] = [
     client: "Luxury Travel Institute",
     liveUrl: "https://lti-website.onrender.com",
     repoUrl: "",
-    image: "/projects/lti-website/home.jpg",
+    image: "/projects/lti-website/home.webp",
     shots: [
-      { src: "/projects/lti-website/home.jpg", caption: "Home with a full-screen river video and voyage search" },
-      { src: "/projects/lti-website/chat.jpg", caption: "AI chat assistant" },
-      { src: "/projects/lti-website/voyages.jpg", caption: "Voyages with search and filters" },
-      { src: "/projects/lti-website/voyage.jpg", caption: "Voyage page" },
-      { src: "/projects/lti-website/careers.jpg", caption: "Careers and Travel MBA" },
+      { src: "/projects/lti-website/home.webp", caption: "Home with a full-screen river video and voyage search" },
+      { src: "/projects/lti-website/chat.webp", caption: "AI chat assistant" },
+      { src: "/projects/lti-website/voyages.webp", caption: "Voyages with search and filters" },
+      { src: "/projects/lti-website/voyage.webp", caption: "Voyage page" },
+      { src: "/projects/lti-website/careers.webp", caption: "Careers and Travel MBA" },
     ],
     overview: [
       "A full redesign of Luxury Travel Institute's public website, replacing their old site builder page. The agency wanted a navy look that stands out among travel agencies, so the layout takes cues from luxury cruise lines: a full-screen river video, a frosted voyage search and photo-led pages.",
@@ -347,11 +347,11 @@ export const projects: Project[] = [
     client: "Planning Our Cruise",
     liveUrl: "https://planningourcruise.com",
     repoUrl: "",
-    image: "/projects/planning-our-cruise/home.jpg",
+    image: "/projects/planning-our-cruise/home.webp",
     shots: [
-      { src: "/projects/planning-our-cruise/home.jpg", caption: "Home" },
-      { src: "/projects/planning-our-cruise/cruise-search.jpg", caption: "Cruise finder" },
-      { src: "/projects/planning-our-cruise/destinations.jpg", caption: "Popular destinations" },
+      { src: "/projects/planning-our-cruise/home.webp", caption: "Home" },
+      { src: "/projects/planning-our-cruise/cruise-search.webp", caption: "Cruise finder" },
+      { src: "/projects/planning-our-cruise/destinations.webp", caption: "Popular destinations" },
     ],
     overview: [
       "The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.",
@@ -375,15 +375,15 @@ export const projects: Project[] = [
     client: "Luxury Travel Institute",
     liveUrl: "https://lti-review-platform.onrender.com",
     repoUrl: "https://github.com/snackOverflow0/lti-review-platform",
-    image: "/projects/lti-review-platform/home.jpg",
+    image: "/projects/lti-review-platform/home.webp",
     shots: [
-      { src: "/projects/lti-review-platform/home.jpg", caption: "Home" },
-      { src: "/projects/lti-review-platform/reviews.jpg", caption: "Reviews with filters and rating breakdown" },
-      { src: "/projects/lti-review-platform/review-detail.jpg", caption: "Review with LTI reply and aspect ratings" },
-      { src: "/projects/lti-review-platform/write-review.jpg", caption: "4-step review wizard" },
-      { src: "/projects/lti-review-platform/advisors.jpg", caption: "Advisor profiles" },
-      { src: "/projects/lti-review-platform/admin-overview.jpg", caption: "Admin overview" },
-      { src: "/projects/lti-review-platform/admin-moderation.jpg", caption: "Moderation queue" },
+      { src: "/projects/lti-review-platform/home.webp", caption: "Home" },
+      { src: "/projects/lti-review-platform/reviews.webp", caption: "Reviews with filters and rating breakdown" },
+      { src: "/projects/lti-review-platform/review-detail.webp", caption: "Review with LTI reply and aspect ratings" },
+      { src: "/projects/lti-review-platform/write-review.webp", caption: "4-step review wizard" },
+      { src: "/projects/lti-review-platform/advisors.webp", caption: "Advisor profiles" },
+      { src: "/projects/lti-review-platform/admin-overview.webp", caption: "Admin overview" },
+      { src: "/projects/lti-review-platform/admin-moderation.webp", caption: "Moderation queue" },
     ],
     note: "UI data is mocked.",
     overview: [
@@ -409,12 +409,12 @@ export const projects: Project[] = [
     client: "Team GEIST · Philippine Startup Challenge XI",
     liveUrl: "https://padaan.vercel.app",
     repoUrl: "https://github.com/snackOverflow0/padaan",
-    image: "/projects/padaan/explore.jpg",
+    image: "/projects/padaan/explore.webp",
     shots: [
-      { src: "/projects/padaan/explore.jpg", caption: "Explore" },
-      { src: "/projects/padaan/destinations.jpg", caption: "All destinations" },
-      { src: "/projects/padaan/route-map.jpg", caption: "Route on the map" },
-      { src: "/projects/padaan/trip-planner.jpg", caption: "Trip planner" },
+      { src: "/projects/padaan/explore.webp", caption: "Explore" },
+      { src: "/projects/padaan/destinations.webp", caption: "All destinations" },
+      { src: "/projects/padaan/route-map.webp", caption: "Route on the map" },
+      { src: "/projects/padaan/trip-planner.webp", caption: "Trip planner" },
     ],
     note: "Route data is sample data until verified by local contributors.",
     overview: [
@@ -439,12 +439,12 @@ export const projects: Project[] = [
     client: "Team project",
     liveUrl: "https://clip-studio-nu.vercel.app",
     repoUrl: "https://github.com/snackOverflow0/clip-studio",
-    image: "/projects/clip-studio/feed.jpg",
+    image: "/projects/clip-studio/feed.webp",
     shots: [
-      { src: "/projects/clip-studio/feed.jpg", caption: "For You feed" },
-      { src: "/projects/clip-studio/creator-studio.jpg", caption: "Creator Studio analytics" },
-      { src: "/projects/clip-studio/discover.jpg", caption: "Discover" },
-      { src: "/projects/clip-studio/moderation.jpg", caption: "Moderation queue" },
+      { src: "/projects/clip-studio/feed.webp", caption: "For You feed" },
+      { src: "/projects/clip-studio/creator-studio.webp", caption: "Creator Studio analytics" },
+      { src: "/projects/clip-studio/discover.webp", caption: "Discover" },
+      { src: "/projects/clip-studio/moderation.webp", caption: "Moderation queue" },
     ],
     note: "UI data is mocked.",
     overview: [
@@ -469,8 +469,8 @@ export const projects: Project[] = [
     client: "Personal project",
     liveUrl: "",
     repoUrl: "https://github.com/snackOverflow0/StreamFlix_Streaming_Platform",
-    image: "/projects/streamflix/home.jpg",
-    shots: [{ src: "/projects/streamflix/home.jpg", caption: "Catalog" }],
+    image: "/projects/streamflix/home.webp",
+    shots: [{ src: "/projects/streamflix/home.webp", caption: "Catalog" }],
     overview: [
       "A production-style streaming platform with a viewer app and a separate administrator console.",
       "Admin access is enforced by the backend through user roles, so the frontend route alone grants nothing.",
