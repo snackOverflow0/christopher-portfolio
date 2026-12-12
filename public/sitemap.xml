@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://christopher-portfolio-nine.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/stack</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/backend</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/community</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/resources</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/lti-travel-agency-system</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/lti-website</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/planning-our-cruise</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/lti-review-platform</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/padaan</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/clip-studio</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://christopher-portfolio-nine.vercel.app/projects/streamflix</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
