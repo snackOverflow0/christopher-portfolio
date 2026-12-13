@@ -723,7 +723,7 @@ export const stackGroups: StackGroup[] = [
     items: [
       { label: "TypeScript", icon: SiTypescript, color: "text-[#3178c6]", note: "Most new work, front to back" },
       { label: "JavaScript", icon: FaJs, color: "text-yellow-400", note: "Node.js APIs and older projects" },
-      { label: "PHP", icon: FaPhp, color: "text-indigo-400", note: "Laravel and WordPress work" },
+      { label: "PHP", icon: FaPhp, color: "text-indigo-400", note: "LTI back office API, Laravel and WordPress" },
       { label: "Python", icon: FaPython, color: "text-sky-500", note: "Scripts and coursework" },
     ],
   },
