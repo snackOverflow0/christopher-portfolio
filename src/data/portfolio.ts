@@ -897,6 +897,10 @@ export const resources: ResourceGroup[] = [
       { title: "Supabase Docs", href: "https://supabase.com/docs", note: "Auth, storage and Postgres as a service" },
       { title: "Vercel Docs", href: "https://vercel.com/docs", note: "Deploying frontends and edge functions" },
       { title: "Postman", href: "https://www.postman.com", note: "Testing and documenting APIs" },
+      { title: "Google Search Console Help", href: "https://support.google.com/webmasters", note: "Indexing, sitemaps and search performance" },
+      { title: "Brevo Developers", href: "https://developers.brevo.com", note: "Transactional email and SMTP" },
+      { title: "Playwright", href: "https://playwright.dev", note: "Browser testing across screen sizes" },
+      { title: "crontab.guru", href: "https://crontab.guru", note: "Reading and writing cron schedules" },
     ],
   },
   {
