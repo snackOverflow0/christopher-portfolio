@@ -57,6 +57,7 @@ import {
   SiPostman,
   SiJsonwebtokens,
   SiMysql,
+  SiMariadb,
 } from "react-icons/si";
 
 // ============================================================
@@ -754,6 +755,8 @@ export const stackGroups: StackGroup[] = [
       { label: "PostgreSQL", icon: SiPostgresql, color: "text-sky-600", note: "Default database" },
       { label: "Supabase", icon: SiSupabase, color: "text-emerald-500", note: "Auth, storage and Postgres" },
       { label: "Redis", icon: SiRedis, color: "text-red-500", note: "Caching and rate limiting" },
+      { label: "MySQL", icon: SiMysql, color: "text-sky-600", note: "LTI travel agency back office" },
+      { label: "MariaDB", icon: SiMariadb, color: "text-amber-700", note: "Local test copies and migrations" },
     ],
   },
   {
