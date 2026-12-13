@@ -58,9 +58,9 @@ for label, value in [
     ("Languages", "TypeScript, JavaScript, Python, PHP, SQL, HTML5, CSS3"),
     ("Frontend", "React, Next.js, Vite, Tailwind CSS, responsive design"),
     ("Backend", "Node.js, NestJS, Express, Laravel, REST APIs, JWT and refresh-token authentication"),
-    ("Databases", "PostgreSQL, Supabase (row-level security, auth, storage), Prisma ORM, Redis"),
+    ("Databases", "PostgreSQL, MySQL/MariaDB, Supabase (row-level security, auth, storage), Prisma ORM, Redis"),
     ("AI Integration", "Claude API (Anthropic), Gemini API, streaming responses, grounded prompts with fallbacks"),
-    ("Tools and Platforms", "Git, GitHub, Docker, Vercel, Render, WordPress, Brevo (transactional email)"),
+    ("Tools and Platforms", "Git, Docker, Vercel, Render, Apache, Brevo, cron, Playwright, Google Search Console (SEO)"),
 ]:
     story.append(Paragraph(f"<b>{label}:</b> {value}", S["bullet"], bulletText="•"))
 
