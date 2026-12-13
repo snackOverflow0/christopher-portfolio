@@ -37,6 +37,7 @@ import {
   FaPython,
   FaWordpress,
   FaNodeJs,
+  FaClock,
 } from "react-icons/fa";
 
 import {
@@ -58,6 +59,7 @@ import {
   SiJsonwebtokens,
   SiMysql,
   SiMariadb,
+  SiBrevo,
 } from "react-icons/si";
 
 // ============================================================
@@ -767,6 +769,13 @@ export const stackGroups: StackGroup[] = [
       { label: "Render", icon: SiRender, color: "text-fg", note: "Node services" },
       { label: "Git and GitHub", icon: SiGit, color: "text-orange-500", note: "Every project" },
       { label: "Postman", icon: SiPostman, color: "text-orange-500", note: "API testing" },
+    ],
+  },
+  {
+    label: "Automation and email",
+    items: [
+      { label: "Cron jobs", icon: FaClock, color: "text-amber-500", note: "Scheduled email sender and reminders (cron-job.org)" },
+      { label: "Brevo", icon: SiBrevo, color: "text-emerald-500", note: "Transactional email over SMTP" },
     ],
   },
   {
