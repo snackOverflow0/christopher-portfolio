@@ -42,6 +42,7 @@ import {
   FaSearch,
   FaServer,
   FaRobot,
+  FaFilePdf,
 } from "react-icons/fa";
 
 import {
@@ -66,6 +67,7 @@ import {
   SiBrevo,
   SiGooglesearchconsole,
   SiApache,
+  SiAnthropic,
 } from "react-icons/si";
 
 // ============================================================
@@ -755,6 +757,8 @@ export const stackGroups: StackGroup[] = [
       { label: "Prisma", icon: SiPrisma, color: "text-fg", note: "ORM and migrations" },
       { label: "Laravel", icon: FaLaravel, color: "text-red-500" },
       { label: "JWT auth", icon: SiJsonwebtokens, color: "text-fuchsia-400", note: "Access and refresh tokens" },
+      { label: "PDF.js", icon: FaFilePdf, color: "text-red-500", note: "Reading cruise line statements in the browser" },
+      { label: "Claude API", icon: SiAnthropic, color: "text-fg", note: "AI chat assistants with fallbacks" },
     ],
   },
   {
