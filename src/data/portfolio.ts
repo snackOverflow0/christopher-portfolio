@@ -577,6 +577,11 @@ export const technologies: Tech[][] = [
       icon: FaPython,
       color: "text-blue-400",
     },
+    {
+      label: "MySQL",
+      icon: SiMysql,
+      color: "text-sky-600",
+    },
   ],
 
   [
@@ -589,6 +594,16 @@ export const technologies: Tech[][] = [
       label: "WordPress",
       icon: FaWordpress,
       color: "text-blue-400",
+    },
+    {
+      label: "Search Console",
+      icon: SiGooglesearchconsole,
+      color: "text-sky-500",
+    },
+    {
+      label: "Brevo",
+      icon: SiBrevo,
+      color: "text-emerald-500",
     },
   ],
 ];
