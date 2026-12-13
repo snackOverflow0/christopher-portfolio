@@ -115,11 +115,13 @@ Features: Sign in, profiles and subscription management. Catalog browsing with h
 - Node Docker CRUD (https://github.com/snackOverflow0/node-docker-crud): CRUD service running in Docker. [Node.js, Docker]
 
 ## Skills / tech stack
-- Languages: TypeScript (Most new work, front to back), JavaScript (Node.js APIs and older projects), PHP (Laravel and WordPress work), Python (Scripts and coursework)
+- Languages: TypeScript (Most new work, front to back), JavaScript (Node.js APIs and older projects), PHP (LTI back office API, Laravel and WordPress), Python (Scripts and coursework)
 - Frontend: React (Main UI library), Next.js (Clip Studio), Vite (This portfolio and SPAs), Tailwind CSS (Styling on every recent project), HTML5, CSS
-- Backend: Node.js (Runtime for all APIs), NestJS (Structured, multi-tenant APIs), Express (Smaller REST services), Prisma (ORM and migrations), Laravel, JWT auth (Access and refresh tokens)
-- Data: PostgreSQL (Default database), Supabase (Auth, storage and Postgres), Redis (Caching and rate limiting)
-- DevOps and hosting: Docker (Local services and deploys), Vercel (Frontends and edge functions), Render (Node services), Git and GitHub (Every project), Postman (API testing)
+- Backend: Node.js (Runtime for all APIs), NestJS (Structured, multi-tenant APIs), Express (Smaller REST services), Prisma (ORM and migrations), Laravel, JWT auth (Access and refresh tokens), PDF.js (Reading cruise line statements in the browser), Claude API (AI chat assistants with fallbacks)
+- Data: PostgreSQL (Default database), Supabase (Auth, storage and Postgres), Redis (Caching and rate limiting), MySQL (LTI travel agency back office), MariaDB (Local test copies and migrations)
+- DevOps and hosting: Docker (Local services and deploys), Vercel (Frontends and edge functions), Render (Node services), Network Solutions (Shared PHP/MySQL hosting for client sites), Apache (.htaccess) (Redirects, caching and compression), Git and GitHub (Every project), Postman (API testing), Playwright (Browser checks on desktop and phone widths)
+- Automation and email: Cron jobs (Scheduled email sender and reminders (cron-job.org)), Brevo (Transactional email over SMTP)
+- SEO and analytics: Google Search Console (Site verification, sitemaps, indexing), Technical SEO (Titles, schema.org, prerendered HTML, sitemaps, redirects), Visitor analytics (Cookie-free page-view tracking I built for LTI)
 - CMS: WordPress (Client sites)
 
 ## Services (freelance) — page: /services
