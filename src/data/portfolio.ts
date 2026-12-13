@@ -41,6 +41,7 @@ import {
   FaChartLine,
   FaSearch,
   FaServer,
+  FaRobot,
 } from "react-icons/fa";
 
 import {
@@ -776,6 +777,7 @@ export const stackGroups: StackGroup[] = [
       { label: "Apache (.htaccess)", icon: SiApache, color: "text-red-600", note: "Redirects, caching and compression" },
       { label: "Git and GitHub", icon: SiGit, color: "text-orange-500", note: "Every project" },
       { label: "Postman", icon: SiPostman, color: "text-orange-500", note: "API testing" },
+      { label: "Playwright", icon: FaRobot, color: "text-green-600", note: "Browser checks on desktop and phone widths" },
     ],
   },
   {
