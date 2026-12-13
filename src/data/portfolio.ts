@@ -38,6 +38,8 @@ import {
   FaWordpress,
   FaNodeJs,
   FaClock,
+  FaChartLine,
+  FaSearch,
 } from "react-icons/fa";
 
 import {
@@ -60,6 +62,7 @@ import {
   SiMysql,
   SiMariadb,
   SiBrevo,
+  SiGooglesearchconsole,
 } from "react-icons/si";
 
 // ============================================================
@@ -776,6 +779,14 @@ export const stackGroups: StackGroup[] = [
     items: [
       { label: "Cron jobs", icon: FaClock, color: "text-amber-500", note: "Scheduled email sender and reminders (cron-job.org)" },
       { label: "Brevo", icon: SiBrevo, color: "text-emerald-500", note: "Transactional email over SMTP" },
+    ],
+  },
+  {
+    label: "SEO and analytics",
+    items: [
+      { label: "Google Search Console", icon: SiGooglesearchconsole, color: "text-sky-500", note: "Site verification, sitemaps, indexing" },
+      { label: "Technical SEO", icon: FaSearch, color: "text-fg", note: "Titles, schema.org, prerendered HTML, sitemaps, redirects" },
+      { label: "Visitor analytics", icon: FaChartLine, color: "text-violet-500", note: "Cookie-free page-view tracking I built for LTI" },
     ],
   },
   {
