@@ -40,6 +40,7 @@ import {
   FaClock,
   FaChartLine,
   FaSearch,
+  FaServer,
 } from "react-icons/fa";
 
 import {
@@ -63,6 +64,7 @@ import {
   SiMariadb,
   SiBrevo,
   SiGooglesearchconsole,
+  SiApache,
 } from "react-icons/si";
 
 // ============================================================
@@ -770,6 +772,8 @@ export const stackGroups: StackGroup[] = [
       { label: "Docker", icon: SiDocker, color: "text-sky-500", note: "Local services and deploys" },
       { label: "Vercel", icon: SiVercel, color: "text-fg", note: "Frontends and edge functions" },
       { label: "Render", icon: SiRender, color: "text-fg", note: "Node services" },
+      { label: "Network Solutions", icon: FaServer, color: "text-fg", note: "Shared PHP/MySQL hosting for client sites" },
+      { label: "Apache (.htaccess)", icon: SiApache, color: "text-red-600", note: "Redirects, caching and compression" },
       { label: "Git and GitHub", icon: SiGit, color: "text-orange-500", note: "Every project" },
       { label: "Postman", icon: SiPostman, color: "text-orange-500", note: "API testing" },
     ],
