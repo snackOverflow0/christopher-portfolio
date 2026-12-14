@@ -376,6 +376,7 @@ export const projects: Project[] = [
     overview: [
       "The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.",
       "Inquiries from the site flow into the agency's management system so advisors can follow up quickly.",
+      "Later I ran a technical SEO pass on the live build and connected it to Google Search Console and to the agency's back office, so the team can see who visits without any cookies.",
     ],
     features: [
       "Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search.",
