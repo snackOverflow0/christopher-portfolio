@@ -58,10 +58,12 @@ Features: Voyage search by region, month and type that works without JavaScript,
 
 ### Planning Our Cruise [client project] — /projects/planning-our-cruise
 Cruise planning website for a US travel agency, helping travelers find a voyage and talk to an advisor. For: Planning Our Cruise (US travel agency).
-Live: https://planningourcruise.com
+Live: https://www.planningourcruise.com
+Code: https://github.com/snackOverflow0/planningourcruise
 The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.
 Inquiries from the site flow into the agency's management system so advisors can follow up quickly.
-Features: Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search. Destination carousel with featured river, ocean and expedition itineraries. Cruise types, itinerary videos and an Our Team page. Contact and consultation flow connected to the agency's CRM. Responsive layout tuned for phones and tablets.
+Later I ran a technical SEO pass on the live build and connected it to Google Search Console and to the agency's back office, so the team can see who visits without any cookies.
+Features: Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search. Destination carousel with featured river, ocean and expedition itineraries. Cruise types, itinerary videos and an Our Team page. Contact and consultation flow connected to the agency's CRM. Responsive layout tuned for phones and tablets. Technical SEO: a prerendered homepage for crawlers, TravelAgency and WebSite structured data, Open Graph tags and a single www address with 301 redirects. Images recompressed under the same names, cutting the page weight from 11.2 MB to 5.3 MB, plus browser caching and compression. Verified in Google Search Console with a submitted sitemap; the homepage is indexed. Cookie-free visitor analytics that respects Do Not Track, reported inside the agency's back office (traveladvisor.pro).
 
 ### LTI Review Platform [client project] — /projects/lti-review-platform
 Verified client reviews with moderation, advisor ratings and an admin console. For: Luxury Travel Institute (US travel agency).
