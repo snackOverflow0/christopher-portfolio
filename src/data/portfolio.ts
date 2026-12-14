@@ -365,8 +365,8 @@ export const projects: Project[] = [
     role: "US travel agency",
     kind: "client",
     client: "Planning Our Cruise",
-    liveUrl: "https://planningourcruise.com",
-    repoUrl: "",
+    liveUrl: "https://www.planningourcruise.com",
+    repoUrl: "https://github.com/snackOverflow0/planningourcruise",
     image: "/projects/planning-our-cruise/home.webp",
     shots: [
       { src: "/projects/planning-our-cruise/home.webp", caption: "Home" },
