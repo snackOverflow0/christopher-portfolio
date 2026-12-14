@@ -384,8 +384,12 @@ export const projects: Project[] = [
       "Cruise types, itinerary videos and an Our Team page.",
       "Contact and consultation flow connected to the agency's CRM.",
       "Responsive layout tuned for phones and tablets.",
+      "Technical SEO: a prerendered homepage for crawlers, TravelAgency and WebSite structured data, Open Graph tags and a single www address with 301 redirects.",
+      "Images recompressed under the same names, cutting the page weight from 11.2 MB to 5.3 MB, plus browser caching and compression.",
+      "Verified in Google Search Console with a submitted sitemap; the homepage is indexed.",
+      "Cookie-free visitor analytics that respects Do Not Track, reported inside the agency's back office (traveladvisor.pro).",
     ],
-    stack: [FaReact, FaJs, SiTailwindcss, SiVite],
+    stack: [FaReact, FaJs, SiTailwindcss, SiVite, SiGooglesearchconsole, SiApache],
   },
   {
     slug: "lti-review-platform",
