@@ -83,12 +83,12 @@ Our team pitched it at the Philippine Startup Challenge XI regional round. The i
 Features: Explore destinations with category, route status and budget filters. Route details with each leg's fare, time, landmark to look for and last-confirmed date. Real road maps from wherever you start, drawn with Leaflet. Trip planner that builds a day-by-day itinerary you can print or save as PDF. Saved places, offline region packs and a 3-step contribute flow.
 
 ### Clip Studio [personal project] — /projects/clip-studio
-Short-video app with AR effects, moderation and creator analytics. For: Team project (Team Project).
+Short-video app with AR effects, live streaming and camera laser tag. For: Team project (Team Project).
 Live: https://clip-studio-nu.vercel.app
 Code: https://github.com/snackOverflow0/clip-studio
 A short-video app for clips up to 30 seconds that works on web and mobile from one backend. Creators record with live effects, viewers watch and react, and moderators review reports.
 Built with Next.js and a Supabase schema with row-level security and an audit trail, running in Docker for local development.
-Features: Camera with face-tracked AR effects (MediaPipe) and a 2D fallback, with effects baked into the recording. Editor with trimming, filters, location tags and AI caption and hashtag suggestions. For You feed, Discover, hashtags, comments, shares and notifications. Creator Studio with views, watch-through, engagement and audience charts. Moderation queue, appeals and a traceable decision log.
+Features: Camera with face-tracked AR effects (MediaPipe) and a 2D fallback, with effects baked into the recording. Editor with trimming, filters, location tags and AI caption and hashtag suggestions. For You feed, Explore, hashtags, comments, shares and notifications. Laser Tag duels: body tracking checks each camera shot, with rooms joined by a 6-letter code. LIVE pages to go live, watch and chat. Creator Studio with views, watch-through, engagement and audience charts. Staff-only moderation queue, appeals and a traceable decision log (not open to the public).
 
 ### StreamFlix [personal project] — /projects/streamflix
 Streaming platform with separate viewer and admin experiences. For: Personal project (Full-Stack Development).
