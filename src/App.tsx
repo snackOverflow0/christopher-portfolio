@@ -6,6 +6,7 @@ import Sidebar from "./components/Sidebar";
 import ContactModal from "./components/ContactModal";
 import AboutPage from "./components/AboutPage";
 import Hero from "./components/Hero";
+import HomeServices from "./components/HomeServices";
 import Experience from "./components/Experience";
 import CommunityPage from "./components/Involvement";
 import FeaturedWork from "./components/FeaturedWork";
@@ -85,6 +86,7 @@ export default function App() {
                 <Hero />
                 <FeaturedWork />
               </div>
+              <HomeServices />
               <Experience />
               <Projects />
               <MoreWork />

@@ -23,7 +23,7 @@ const d = await import(out);
 
 const L = [];
 const p = d.profile;
-L.push(`# ${p.name}`, `${p.role} · ${p.specialty}`, `Location: ${p.location}`, `Email: ${p.email}`,
+L.push(`# ${p.name}`, `${p.role} · ${p.specialty}`, `Business name: ${p.business.name} (${p.business.tagline})`, `Location: ${p.location}`, `Email: ${p.email}`,
   `GitHub: https://github.com/${p.githubUser}`, `Resume (PDF): ${p.resumeUrl}`,
   `About: ${p.intro} React, TypeScript and Node.js. ${p.outro}`, "");
 

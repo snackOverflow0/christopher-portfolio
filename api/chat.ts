@@ -29,11 +29,12 @@ function limited(ip: string) {
 // KNOWLEDGE:START
 const KNOWLEDGE = `# Christopher Castelo
 Full-Stack Developer · React, TypeScript & Backend Engineering
+Business name: Tidewright (Websites and systems, built to last.)
 Location: La Union, PH
 Email: castelochristopher00@gmail.com
 GitHub: https://github.com/snackOverflow0
 Resume (PDF): /Christopher-Castelo-Resume.pdf
-About: I build modern web applications and reliable backend systems using React, TypeScript and Node.js. Currently building real-world projects, strengthening my backend engineering skills, and preparing to contribute to a professional development team.
+About: I build websites and online systems for small businesses, using React, TypeScript and Node.js. I work under the name Tidewright. My client work so far is for two US travel agencies: their websites, a review platform and the system one of them runs on.
 
 ## Experience
 - Full Stack Developer — Luxury Travel Institute — LTI Travel Agency Management System (Remote; Project-based)
@@ -127,8 +128,8 @@ Features: Sign in, profiles and subscription management. Catalog browsing with h
 - CMS: WordPress (Client sites)
 
 ## Services (freelance) — page: /services
+- Websites and landing pages: Fast, responsive business websites that explain what you offer and turn visitors into inquiries. Includes: Responsive design for phones and desktops; Contact and inquiry forms; Basic SEO and analytics setup; WordPress or React, whichever fits.
 - Web apps and dashboards: Custom back-office systems that replace spreadsheets: clients, bookings, payments and reports in one place. Includes: Role-based logins for staff and admins; Data tables, search and filters; Reports, exports and audit trails; Hosting and deployment.
-- Websites and landing pages: Fast, responsive business websites that explain what you offer and turn visitors into enquiries. Includes: Responsive design for phones and desktops; Contact and enquiry forms; Basic SEO and analytics setup; WordPress or React, whichever fits.
 - Backend APIs: Secure REST APIs and databases for your web or mobile app, built to grow with your users. Includes: JWT login with refresh tokens; PostgreSQL schema and migrations; Caching and rate limiting; API documentation for your frontend team.
 - Integrations and automations: Connect the tools you already use so routine work happens on its own. Includes: Scheduled emails and statements; Imports from spreadsheets and other systems; Third-party APIs and webhooks; Clear logs when something fails.
 Process: 1. Discovery call — We talk through the problem, who will use it and what success looks like. 2. Plan and estimate — You get a short written scope with milestones, so there are no surprises. 3. Build in the open — Regular previews on a live link and quick updates in your preferred channel. 4. Launch and support — I deploy, hand over the code and docs, and stay available for fixes.

@@ -81,9 +81,10 @@ export const profile: Profile = {
 
   role: "Full-Stack Developer",
   specialty: "React, TypeScript & Backend Engineering",
+  business: { name: "Tidewright", tagline: "Websites and systems, built to last." },
 
   intro:
-    "I build modern web applications and reliable backend systems using",
+    "I build websites and online systems for small businesses, using",
 
   introChips: [
     { label: "React", icon: FaReact, color: "text-sky-400" },
@@ -92,7 +93,7 @@ export const profile: Profile = {
   ],
 
   outro:
-    "Currently building real-world projects, strengthening my backend engineering skills, and preparing to contribute to a professional development team.",
+    "I work under the name Tidewright. My client work so far is for two US travel agencies: their websites, a review platform and the system one of them runs on.",
 
   resumeUrl: "/Christopher-Castelo-Resume.pdf", // built by scripts/resume/build_resume.py
   location: "La Union, PH",
@@ -832,18 +833,18 @@ export const stackGroups: StackGroup[] = [
 
 export const services: Service[] = [
   {
+    icon: "site",
+    title: "Websites and landing pages",
+    summary: "Fast, responsive business websites that explain what you offer and turn visitors into inquiries.",
+    includes: ["Responsive design for phones and desktops", "Contact and inquiry forms", "Basic SEO and analytics setup", "WordPress or React, whichever fits"],
+    examples: ["planning-our-cruise", "lti-website"],
+  },
+  {
     icon: "app",
     title: "Web apps and dashboards",
     summary: "Custom back-office systems that replace spreadsheets: clients, bookings, payments and reports in one place.",
     includes: ["Role-based logins for staff and admins", "Data tables, search and filters", "Reports, exports and audit trails", "Hosting and deployment"],
     examples: ["lti-travel-agency-system", "lti-review-platform"],
-  },
-  {
-    icon: "site",
-    title: "Websites and landing pages",
-    summary: "Fast, responsive business websites that explain what you offer and turn visitors into enquiries.",
-    includes: ["Responsive design for phones and desktops", "Contact and enquiry forms", "Basic SEO and analytics setup", "WordPress or React, whichever fits"],
-    examples: ["planning-our-cruise"],
   },
   {
     icon: "api",

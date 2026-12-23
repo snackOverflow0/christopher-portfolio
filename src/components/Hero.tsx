@@ -4,8 +4,8 @@ import { linkTo } from "../router";
 import CountUp from "./CountUp";
 import { openContact } from "./ContactModal";
 
-// Marwie's hero: round photo on the left; name, role and a resume button on the right; the intro
-// fading out into "More about me"; then three numbers with small arrows.
+// Marwie's hero: round photo on the left; name, role and a resume button on the right; the intro,
+// then "More about me"; then three numbers with small arrows.
 
 const startYear = parseInt(education[0]?.date ?? "", 10);
 const years = Number.isFinite(startYear) ? Math.max(1, new Date().getFullYear() - startYear) : 0;
@@ -39,14 +39,13 @@ export default function Hero() {
 
         <div className="min-w-0 flex-1">
           <h1 className="text-[22px] font-semibold leading-tight">{p.name}</h1>
-          <p className="text-base text-muted">{p.role}</p>
+          <p className="text-base text-muted">{p.role} · {p.business.name}</p>
 
           <div className="mt-4 flex items-center gap-2 text-sm">
             <span className="pulse-dot" /> <span className="text-muted">Open for projects · {p.location}</span>
           </div>
 
-          {/* Intro fades out after a few lines, like Marwie's */}
-          <p className="mt-3 line-clamp-4 text-base/7 text-muted [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
+          <p className="mt-3 text-base/7 text-muted">
             {p.intro}{" "}
             {p.introChips.map(({ label, icon: Icon, color }) => (
               <span key={label} className="mx-0.5 inline-flex items-center gap-1 rounded-md bg-neutral-muted px-1.5 py-px align-middle font-mono text-[13px] text-fg">

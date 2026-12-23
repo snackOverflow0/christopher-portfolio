@@ -1,6 +1,6 @@
 // Built-in replies for the support chat, used when the AI endpoint isn't configured
 // (or can't be reached). They read straight from the portfolio data, so they stay current.
-import { backendProjects, education, experience, involvement, profile, projects, stackGroups } from "../../data/portfolio";
+import { backendProjects, education, experience, involvement, profile, projects, services, stackGroups } from "../../data/portfolio";
 
 const has = (q: string, words: string[]) => words.some((w) => q.includes(w));
 const projectLink = (p: (typeof projects)[number]) => `[${p.title}](/projects/${p.slug})`;
@@ -27,8 +27,11 @@ export function builtInAnswer(raw: string): string {
     return `**${p.title}**: ${p.summary} (${p.kind === "client" ? `client: ${p.client}` : p.client.toLowerCase()}).\n\n${p.features.slice(0, 3).map((f) => `- ${f}`).join("\n")}\n\nMore on the ${projectLink(p)} page${links ? ` (${links})` : ""}.`;
   }
 
+  if (has(q, ["my business", "service", "tidewright"])) {
+    return `Under the name **${profile.business.name}**, Christopher builds:\n\n${services.map((s) => `- **${s.title}:** ${s.summary}`).join("\n")}\n\nSee the [Services page](/services), or email him at ${email}.`;
+  }
   if (has(q, ["hire", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
-    return `Christopher is open to freelance projects and junior developer roles. See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
+    return `Christopher takes on website and system projects under the name ${profile.business.name}, and is also open to developer roles. See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
   if (has(q, ["contact", "email", "reach", "message", "talk", "linkedin"])) {
     return `You can email Christopher at ${email}, or use the Contact button in the sidebar. His code is on [GitHub](https://github.com/${profile.githubUser}).`;
@@ -68,5 +71,5 @@ export const QUICK_PROMPTS = [
   "What has he built?",
   "What's his tech stack?",
   "Is he available for work?",
-  "Tell me about Clip Studio",
+  "What can he build for my business?",
 ];

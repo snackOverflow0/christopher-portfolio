@@ -9,6 +9,7 @@ export interface Social { label: string; href: string; icon: IconType }
 export interface Profile {
   name: string; initials: string; avatar: string;
   role: string; specialty: string;
+  business: { name: string; tagline: string };
   intro: string; introChips: Tech[]; outro: string;
   resumeUrl: string; location: string; email: string; calendarUrl: string; quote: string;
   socials: Social[]; githubUser: string;

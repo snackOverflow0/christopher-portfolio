@@ -29,9 +29,9 @@ export default function ServicesPage() {
   return (
     <div className="space-y-14">
       <PageHeader
-        title="Services"
-        meta="Freelance and contract work · Local and remote clients"
-        lead={`I help small businesses and teams ship web apps, websites and APIs. I'm based in ${profile.location} and work with local businesses in the Philippines as well as clients abroad, including the US.`}
+        title={`${profile.business.name} services`}
+        meta={`${profile.business.tagline} · Local and remote clients`}
+        lead={`${profile.business.name} is the name I work under. I build websites, booking and office systems, and APIs for small businesses. I'm based in ${profile.location}, and you deal directly with me from the first call to launch.`}
       >
         <div className="flex flex-wrap gap-2">
           <button onClick={() => inquire()} className="btn btn-primary">Start a project</button>
