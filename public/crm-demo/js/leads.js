@@ -1,0 +1,39 @@
+import { state } from './state.js';
+import { today, plus, day } from './format.js';
+
+const rank = { High: 0, Medium: 1, Low: 2 };
+const late = (x) => x.next || '9';
+
+export const isBuilt = (x) => x.status === 'Won' || x.status === 'Past client';
+export const isOpen = (x) => !isBuilt(x) && x.status !== 'Not interested';
+// "Do not send" in the next step always wins.
+export const canEmail = (x) => x.status === 'To contact' && x.email && !/do not send/i.test(x.step);
+
+export const byDue = (a, b) => late(a).localeCompare(late(b)) || rank[a.priority] - rank[b.priority] || a.name.localeCompare(b.name);
+
+// Leads whose first email is written and only needs a check.
+export const ready = () =>
+  state.leads
+    .filter((x) => canEmail(x) && /waiting for approval|review and send/i.test(x.step))
+    .sort((a, b) => rank[a.priority] - rank[b.priority] || a.name.localeCompare(b.name));
+
+export const nextUp = () =>
+  ready()[0] ||
+  state.leads.filter((x) => x.next && x.status !== 'Not interested').sort(byDue)[0] ||
+  state.leads.filter(isOpen).sort(byDue)[0];
+
+export const due = (x) => (x.next ? (x.next < today() ? 'Late since ' : 'Next ') + day(x.next) : x.town || 'No date yet');
+
+export function matches(x) {
+  const q = state.query.trim().toLowerCase();
+  const digits = q.replace(/\D/g, '');
+  if (q) {
+    const text = `${x.name} ${x.town} ${x.prov} ${x.type} ${x.email}`.toLowerCase();
+    const phone = digits.length > 3 && x.phone.replace(/\D/g, '').includes(digits.replace(/^0/, ''));
+    if (!text.includes(q) && !phone) return false;
+  }
+  if (state.type && x.type !== state.type) return false;
+  if (state.filter === 'due') return Boolean(x.next) && x.next <= plus(7);
+  if (state.filter === 'phone') return !x.email && isOpen(x);
+  return state.filter === 'all' || x.prov === state.filter;
+}
