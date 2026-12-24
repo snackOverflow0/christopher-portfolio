@@ -84,6 +84,14 @@ A review platform where Luxury Travel Institute's clients share their trips. Any
 I rebuilt it from the ground up in a deep navy and gold design: public pages for reviews, destinations and advisors, a client flow from invite code to published review, and an admin console. Every rule is enforced in Postgres with row-level security, not just in the interface.
 Features: Clients verify once with an invite code from their advisor; the database blocks anyone else from posting. 4-step review wizard with planning, service and value ratings, draft saving and a live preview. Reviews page with search, filters in the URL, a clickable rating breakdown, helpful votes and pagination. Destination and advisor pages, each with their own ratings and reviews. Admin console: moderation queue, send back with a reason, featuring, public replies, client verification, invite codes and an activity log. Supabase schema with triggers, admin functions and public views, tested end to end on Postgres.
 
+### Tidewright CRM [personal project] — /projects/tidewright-crm
+Lead tracker for my web design work, where every business is drawn as the website it could have. For: Personal project (Tidewright).
+Live: https://christopher-portfolio-nine.vercel.app/crm-demo/
+Code: https://github.com/snackOverflow0/christopher-portfolio/tree/main/public/crm-demo
+I needed one place to follow the local businesses I offer websites to. Each lead is a small website on a wall: a blueprint at first, in colour once I have contacted them, and a real screenshot when the site is built.
+The version I use reads and saves in Notion and sends through Gmail. The demo runs the same screens with made-up leads, and swaps one file so that nothing is saved or sent.
+Features: The next lead to work on is picked by priority and date, with its message ready to check. Drawings made in code for each kind of business, from clinics to resorts, as blueprints or in colour. Search by business, town or phone number, with filters for province, kind and due date. Calendar of follow-ups with late ones first, and a new date set after each call, text or email. Safer sending: a second press to confirm, a check for earlier emails, an hour between sends and a check for blocked mail. CSV export that is safe to open in a spreadsheet. Light and dark mode, keyboard use and phone layouts, in plain JavaScript with no framework.
+
 ### Padaan: The Road There [personal project] — /projects/padaan
 Step-by-step commute guide and trip planner for Region I. For: Team GEIST · Philippine Startup Challenge XI (Startup · Team GEIST).
 Live: https://padaan.vercel.app
