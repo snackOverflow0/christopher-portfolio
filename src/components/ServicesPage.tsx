@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AppWindow, ArrowRight, Check, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Section from "./Section";
-import { services, serviceProcess, projects, profile } from "../data/portfolio";
+import { services, localUses, serviceProcess, projects, profile } from "../data/portfolio";
 import type { Service } from "../types";
 import { linkTo } from "../router";
 import InquiryForm from "./InquiryForm";
@@ -76,6 +76,17 @@ export default function ServicesPage() {
             );
           })}
         </div>
+      </Section>
+
+      <Section title="For local businesses">
+        <dl className="grid sm:grid-cols-2 sm:gap-x-8">
+          {localUses.map((u) => (
+            <div key={u.title} className="border-b border-line py-3.5">
+              <dt className="text-[15px] font-semibold">{u.title}</dt>
+              <dd className="text-sm text-muted">{u.text}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       <Section title="How I work">

@@ -45,6 +45,7 @@ L.push("", "## Skills / tech stack");
 for (const g of d.stackGroups) L.push(`- ${g.label}: ${g.items.map((t) => t.label + (t.note ? ` (${t.note})` : "")).join(", ")}`);
 L.push("", "## Services (freelance) — page: /services");
 for (const sv of d.services) L.push(`- ${sv.title}: ${sv.summary} Includes: ${sv.includes.join("; ")}.`);
+L.push("For local businesses: " + d.localUses.map((u) => `${u.title}: ${u.text}`).join(" "));
 L.push("Process: " + d.serviceProcess.map((st, i) => `${i + 1}. ${st.title} — ${st.text}`).join(" "));
 L.push("", "## Site pages", "- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /resources learning resources, /about more about him");
 L.push("", "## Education");

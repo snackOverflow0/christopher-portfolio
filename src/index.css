@@ -140,6 +140,8 @@ textarea:focus-visible, input:focus-visible { outline: none; }
   box-shadow: inset 0 1px 0 0 #d1d9e033;
 }
 .gh-input:focus { border-color: var(--accent-emphasis); box-shadow: inset 0 0 0 1px var(--accent-emphasis); }
+/* iPhones zoom the page when a focused field is smaller than 16px. */
+@media (pointer: coarse) { .gh-input { font-size: 16px; } }
 .gh-input::placeholder { color: var(--muted); }
 .link { color: var(--accent); }
 .link:hover { text-decoration: underline; }

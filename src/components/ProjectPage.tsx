@@ -1,8 +1,9 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { projects } from "../data/portfolio";
+import { projects, stackGroups } from "../data/portfolio";
+import { openContact } from "./ContactModal";
 import { linkTo } from "../router";
 import type { Project, Shot } from "../types";
 
@@ -71,6 +72,9 @@ function Gallery({ project }: { project: Project }) {
   );
 }
 
+// Projects list their tools as icons; the names come from the Stack page's list.
+const tools = stackGroups.flatMap((g) => g.items);
+
 function NotFound() {
   return (
     <section className="glass rounded-md p-8 text-center">
@@ -85,12 +89,6 @@ function NotFound() {
 export default function ProjectPage({ slug }: { slug: string }) {
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
-
-  useEffect(() => {
-    const prev = document.title;
-    if (project) document.title = `${project.title} · Christopher Castelo`;
-    return () => { document.title = prev; };
-  }, [project]);
 
   if (!project) return <NotFound />;
   const next = projects[(index + 1) % projects.length];
@@ -158,13 +156,25 @@ export default function ProjectPage({ slug }: { slug: string }) {
       {project.stack.length > 0 && (
         <section className="mt-8">
           <h2 className="border-b border-line pb-2 text-xl font-semibold">Stack</h2>
-          <div className="mt-3 flex flex-wrap gap-3 text-xl text-muted">
-            {project.stack.map((Icon, i) => <Icon key={i} />)}
-          </div>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.stack.map((Icon, i) => (
+              <li key={i} className="inline-flex items-center gap-2 rounded-md border border-line bg-subtle px-2.5 py-1 text-sm">
+                <Icon className="size-4 text-muted" aria-hidden="true" /> {tools.find((t) => t.icon === Icon)?.label}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
         </div>
+      </div>
+
+      <div className="mt-6 flex flex-col items-start gap-3 rounded-md border border-line bg-subtle p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div>
+          <p className="text-[15px] font-semibold">Need something like this?</p>
+          <p className="text-sm text-muted">Tell me about your business and what you want it to do.</p>
+        </div>
+        <button onClick={openContact} className="btn btn-primary shrink-0"><Mail className="size-4" /> Message me</button>
       </div>
 
       <a

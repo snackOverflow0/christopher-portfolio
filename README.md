@@ -21,7 +21,7 @@ The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with 
 - **A section's layout:** `src/components/<SectionName>.tsx`
 - **Images:** put them in `public/images/` (or `public/projects/<slug>/` for screenshots) as **.webp** and reference them as `/images/your-file.webp`. Keep screenshots ≤ 1600 px wide.
 - **Link preview image:** `public/og-image.png` (1200×630), set in `index.html`
-- **Search engines:** `public/sitemap.xml` and `public/robots.txt`. Add a line to the sitemap when you add a page or project.
+- **Search engines:** `src/lib/seo.ts` holds each page's title and description (projects are added automatically). The build writes them into one HTML file per page, so shared links show the right preview. Also add a line to `public/sitemap.xml` when you add a page or project; the build warns if one is missing.
 
 ## Structure
     api/

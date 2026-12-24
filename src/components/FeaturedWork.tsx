@@ -19,10 +19,10 @@ export default function FeaturedWork() {
               src={item.image}
               alt=""
               loading="lazy"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-[58%] object-cover object-top opacity-90 transition duration-500 group-hover:scale-[1.03] [mask-image:linear-gradient(to_right,transparent,black_50%)]"
+              className="pointer-events-none absolute inset-y-0 right-0 h-full w-1/2 object-cover object-top opacity-90 transition duration-500 group-hover:scale-[1.03] [mask-image:linear-gradient(to_right,transparent,black_60%)]"
             />
           )}
-          <div className="relative min-w-0 max-w-[60%] drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
+          <div className="relative min-w-0 max-w-[52%] drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
             <p className="text-xs font-semibold uppercase tracking-wide text-white/80">{item.tag.split("·")[0].trim()}</p>
             <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
             <p className="text-sm text-white/85">{item.subtitle}</p>

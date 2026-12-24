@@ -88,7 +88,7 @@ export const profile: Profile = {
 
   introChips: [
     { label: "React", icon: FaReact, color: "text-sky-400" },
-    { label: "TypeScript", icon: FaJs, color: "text-blue-400" },
+    { label: "TypeScript", icon: SiTypescript, color: "text-[#3178c6]" },
     { label: "Node.js", icon: FaNodeJs, color: "text-green-500" },
   ],
 
@@ -863,6 +863,16 @@ export const services: Service[] = [
     includes: ["Scheduled emails and statements", "Imports from spreadsheets and other systems", "Third-party APIs and webhooks", "Clear logs when something fails"],
     examples: ["lti-travel-agency-system"],
   },
+];
+
+// "For local businesses" on the Services page: what a small website can do for each kind of business.
+export const localUses = [
+  { title: "Resorts and guest houses", text: "Rooms, rates and photos in one place, with a form for booking requests." },
+  { title: "Clinics", text: "Services, clinic hours and appointment requests for dental and vet clinics." },
+  { title: "Events and catering", text: "Packages, menus and past events, with a form for the date and number of guests." },
+  { title: "Restaurants", text: "Menu, opening hours, map and table requests." },
+  { title: "Car and van rentals", text: "Available units, rates and requirements, with pickup dates in the inquiry." },
+  { title: "Travel agencies", text: "Tour packages, visa checklists and an inquiry form for travel dates and group size." },
 ];
 
 // Steps shown under "How I work" on the Services page.

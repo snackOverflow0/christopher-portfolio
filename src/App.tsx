@@ -1,5 +1,6 @@
 import useTheme from "./hooks/useTheme";
 import useMotion from "./hooks/useMotion";
+import useSeo from "./hooks/useSeo";
 import CommandPalette from "./components/CommandPalette";
 import Toaster from "./components/Toaster";
 import Sidebar from "./components/Sidebar";
@@ -28,11 +29,12 @@ import { useEffect, useState, type ComponentType } from "react";
 import { goToSection, usePath } from "./router";
 
 // Marwie Ang's layout in GitHub's colors and fonts: floating sidebar on the left, one centered
-// 640px column, sections in his order. Reorder or remove lines below to change the page.
+// 640px column, work before experience so clients see it first. Reorder or remove lines below to change the page.
 export default function App() {
   const { mode, theme, setMode } = useTheme();
   useMotion();
   const path = usePath();
+  useSeo(path);
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
   const page = path.replace(/\/$/, "") || "/";
   // Inner pages, like Marwie's sidebar tabs. Add a route here and in vercel.json.
@@ -87,8 +89,8 @@ export default function App() {
                 <FeaturedWork />
               </div>
               <HomeServices />
-              <Experience />
               <Projects />
+              <Experience />
               <MoreWork />
               <Technologies />
               <GitHubActivity />

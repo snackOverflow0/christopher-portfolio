@@ -1,18 +1,12 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
-import { profile } from "../data/portfolio";
 import { linkTo } from "../router";
 
 // Shared top of every inner page (Backend, Community, More about me): back link, title,
-// a short lead, and the browser tab title.
+// and a short lead. Tab titles and descriptions live in src/lib/seo.ts.
 interface Props { title: string; lead?: ReactNode; meta?: ReactNode; children?: ReactNode }
 
 export default function PageHeader({ title, lead, meta, children }: Props) {
-  useEffect(() => {
-    document.title = `${title} · ${profile.name}`;
-    return () => { document.title = `${profile.name} — ${profile.role}`; };
-  }, [title]);
-
   return (
     <header>
       <a href="/" onClick={linkTo("/")} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">

@@ -222,7 +222,7 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
       </header>
 
       {/* Desktop: floating sidebar, collapsible like Marwie's */}
-      <aside className={`fixed bottom-4 left-4 top-4 z-30 hidden w-[256px] transition-transform duration-300 lg:block ${collapsed ? "-translate-x-[calc(100%+24px)]" : ""}`}>
+      <aside inert={collapsed} className={`fixed bottom-4 left-4 top-4 z-30 hidden w-[256px] transition-transform duration-300 lg:block ${collapsed ? "-translate-x-[calc(100%+24px)]" : ""}`}>
         {panel}
       </aside>
       {collapsed && (
@@ -237,7 +237,7 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
       )}
 
       {/* Mobile: slide-in drawer */}
-      <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`}>
+      <div inert={!open} className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`}>
         <div onClick={close} className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} />
         <aside className={`absolute bottom-3 left-3 top-3 w-[min(300px,calc(100vw-24px))] transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-[110%]"}`}>
           {panel}
