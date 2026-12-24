@@ -23,7 +23,7 @@ function Rich({ text }: { text: string }) {
         const internal = isInternal(href) && !href.endsWith(".pdf");
         return (
           <a key={`${key}-${i}`} href={href} onClick={internal ? linkTo(href) : undefined}
-            {...(!internal && !href.startsWith("mailto:") ? { target: "_blank", rel: "noreferrer" } : {})}
+            {...(!internal && !/^(mailto|tel):/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})}
             className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
             {label}
           </a>
@@ -215,7 +215,7 @@ export default function ChatWidget() {
                 maxLength={800}
                 placeholder="Ask a question…"
                 aria-label="Chat message"
-                className="max-h-28 min-h-[24px] flex-1 resize-none bg-transparent py-0.5 text-sm outline-none placeholder:text-soft"
+                className="max-h-28 min-h-[24px] flex-1 resize-none bg-transparent py-0.5 text-sm outline-none pointer-coarse:text-base placeholder:text-soft"
               />
               <button type="submit" disabled={!input.trim() || busy} aria-label="Send"
                 className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-emphasis text-white transition disabled:opacity-30">
@@ -223,7 +223,7 @@ export default function ChatWidget() {
               </button>
             </div>
             <p className="mt-2 text-center text-[10.5px] text-soft">
-              AI answers can be wrong. For anything important, email <a href={`mailto:${profile.email}`} className="underline">{profile.email}</a>.
+              AI answers can be wrong, and messages go to an outside AI service, so please keep private details out. For anything important, email <a href={`mailto:${profile.email}`} className="underline">{profile.email}</a>.
             </p>
           </form>
         </section>

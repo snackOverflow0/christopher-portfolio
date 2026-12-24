@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, Loader2, MessageSquareText } from "lucide-react";
 import { profile, services } from "../data/portfolio";
 import { sendMessage } from "../lib/sendMessage";
+import DirectContact from "./DirectContact";
 
 // Project inquiry form for the Services page, like Marwie's "Tell me what you need" card.
 // Send goes through /api/contact (Resend); when that isn't set up it opens the visitor's email app
@@ -156,6 +157,10 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
           <button type="submit" className="btn btn-primary h-10 px-4" disabled={sent === "sending"}>
             {sent === "sending" ? <>Sending… <Loader2 className="size-4 animate-spin" /></> : <>Send inquiry <ArrowRight className="size-4" /></>}
           </button>
+        </div>
+        <div className="border-t border-line pt-4 sm:col-span-2">
+          <p className="mb-2 text-sm text-muted">Rather talk directly? Message or call me.</p>
+          <DirectContact />
         </div>
         {/* Honeypot: hidden from people, bots fill it in */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={trap} onChange={(e) => setTrap(e.target.value)} />

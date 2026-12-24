@@ -25,7 +25,7 @@ The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with 
 
 ## Structure
     api/
-      chat.ts             AI chat assistant (Claude), POST /api/chat
+      chat.ts             AI chat assistant (Gemini or Claude), POST /api/chat
       contact.ts          contact + inquiry forms (Resend), POST /api/contact
     src/
       main.tsx            entry point
@@ -44,8 +44,10 @@ The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with 
 ## Environment variables (Vercel → Settings → Environment Variables)
 | Name | Needed for | Notes |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | AI chat | Without it the chat uses built-in answers. Set a monthly spend limit in the Anthropic console. |
-| `CHAT_MODEL` | AI chat | Optional. Defaults to `claude-haiku-5-5`. |
+| `GEMINI_API_KEY` | AI chat (free) | From aistudio.google.com, no card needed. Keep billing off so it stays free. Google may use free-tier messages to improve its products. |
+| `GEMINI_MODEL` | AI chat (free) | Optional. Defaults to `gemini-3.5-flash-lite`. |
+| `ANTHROPIC_API_KEY` | AI chat (paid) | Optional, used only when there is no Gemini key. Without either key the chat uses built-in answers. |
+| `CHAT_MODEL` | AI chat (paid) | Optional. Defaults to `claude-haiku-5-5`. |
 | `RESEND_API_KEY` | Contact forms | Free at resend.com. Without it the forms open the visitor's email app. |
 | `CONTACT_TO` | Contact forms | Optional. Defaults to castelochristopher00@gmail.com. |
 | `CONTACT_FROM` | Contact forms | Optional. A sender on a domain verified in Resend, e.g. `Portfolio <hello@yourdomain.com>`. Until a domain is verified, Resend only delivers to your Resend account's own email. |

@@ -71,7 +71,7 @@ export default function App() {
     <>
       <Sidebar mode={mode} theme={theme} onMode={setMode} collapsed={collapsed} onCollapse={setCollapsed} />
       <div className={`transition-[padding] duration-300 ${collapsed ? "" : "lg:pl-[272px]"}`}>
-        <main className={`mx-auto px-5 pb-12 pt-24 lg:pt-24 ${slug || page === "/backend" || page === "/projects" ? "max-w-[880px]" : "max-w-[640px]"}`}>
+        <main className={`mx-auto px-5 pb-28 pt-24 lg:pb-12 lg:pt-24 ${slug || page === "/backend" || page === "/projects" ? "max-w-[880px]" : "max-w-[640px]"}`}>
           {slug ? (
             <div className="space-y-14">
               <ProjectPage slug={decodeURIComponent(slug)} />

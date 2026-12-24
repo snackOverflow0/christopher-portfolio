@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import Contact from "./Contact";
+import DirectContact from "./DirectContact";
 
 // Marwie's Contact button opens a pop-up form instead of scrolling to a section.
 // Open it from anywhere with openContact(), or with a link to #contact.
@@ -67,6 +68,8 @@ export default function ContactModal() {
           </div>
           <button onClick={close} aria-label="Close" className="btn btn-invisible size-8 !p-0"><X className="size-4" /></button>
         </div>
+        <DirectContact />
+        <p className="mb-3 mt-4 text-xs text-muted">Or send a message here:</p>
         <Contact />
       </div>
     </div>,

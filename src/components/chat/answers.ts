@@ -5,6 +5,8 @@ import { backendProjects, education, experience, involvement, profile, projects,
 const has = (q: string, words: string[]) => words.some((w) => q.includes(w));
 const projectLink = (p: (typeof projects)[number]) => `[${p.title}](/projects/${p.slug})`;
 const email = `[${profile.email}](mailto:${profile.email})`;
+const direct = `[Messenger](${profile.messenger}) or [${profile.phone.label}](${profile.phone.href})`;
+const linkedIn = profile.socials.find((s) => s.label === "LinkedIn")?.href;
 
 function findProject(q: string) {
   return projects.find((p) => {
@@ -33,8 +35,8 @@ export function builtInAnswer(raw: string): string {
   if (has(q, ["hire", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
     return `Christopher takes on website and system projects under the name ${profile.business.name}, and is also open to developer roles. See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
-  if (has(q, ["contact", "email", "reach", "message", "talk", "linkedin"])) {
-    return `You can email Christopher at ${email}, or use the Contact button in the sidebar. His code is on [GitHub](https://github.com/${profile.githubUser}).`;
+  if (has(q, ["contact", "email", "reach", "message", "messenger", "facebook", "phone", "number", "call", "talk", "linkedin"])) {
+    return `You can email Christopher at ${email}, or reach him on ${direct}. He is also on [LinkedIn](${linkedIn}) and [GitHub](https://github.com/${profile.githubUser}).`;
   }
   if (has(q, ["resume", "cv", "curriculum"])) {
     return `Here's his [resume (PDF)](${profile.resumeUrl}). It's one page and lists his experience, projects and skills.`;

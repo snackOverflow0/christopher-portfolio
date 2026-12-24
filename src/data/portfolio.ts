@@ -27,6 +27,7 @@ import type {
 import {
   FaGithub,
   FaLinkedin,
+  FaFacebookMessenger,
   FaEnvelope,
   FaHtml5,
   FaCss3Alt,
@@ -98,6 +99,8 @@ export const profile: Profile = {
   resumeUrl: "/Christopher-Castelo-Resume.pdf", // built by scripts/resume/build_resume.py
   location: "La Union, PH",
   email: "castelochristopher00@gmail.com",
+  phone: { label: "0910 987 2017", href: "tel:+639109872017" },
+  messenger: "https://m.me/christopher.galvezcastelo",
   calendarUrl: "#", // Add a booking link if you have one
 
   quote: "Build with purpose. Learn continuously.",
@@ -110,8 +113,13 @@ export const profile: Profile = {
     },
     {
       label: "LinkedIn",
-      href: "#", // Replace with your actual LinkedIn profile
+      href: "https://www.linkedin.com/in/christopher-castelo-5a0910402/",
       icon: FaLinkedin,
+    },
+    {
+      label: "Messenger",
+      href: "https://m.me/christopher.galvezcastelo",
+      icon: FaFacebookMessenger,
     },
     {
       label: "Email",
