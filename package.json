@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/seo/build-pages.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:crm": "node --test scripts/crm/crm.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
