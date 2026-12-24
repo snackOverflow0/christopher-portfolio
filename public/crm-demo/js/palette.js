@@ -1,0 +1,5 @@
+// Flat colours for each kind of drawing: sky, middle, dark, accent and white.
+export const PAL={river:{s:'#ffd9a0',m:'#2f8f83',d:'#17443f',a:'#e4572e',w:'#fff6e6'},beach:{s:'#bfe9f2',m:'#1f9bb3',d:'#0d4a57',a:'#ff8a3d',w:'#fff3d6'},ship:{s:'#cfdcf2',m:'#3b5f9e',d:'#14264d',a:'#e23d3d',w:'#ffffff'},plane:{s:'#ffd2c2',m:'#e07a5a',d:'#59261b',a:'#ffffff',w:'#fff1ea'},tooth:{s:'#d6f1e6',m:'#ffffff',d:'#13604a',a:'#ffb703',w:'#ffffff'},paw:{s:'#ffe08a',m:'#8a4b1f',d:'#4a250c',a:'#f4c430',w:'#fff7dd'},arch:{s:'#5b2a4f',m:'#f3b6c6',d:'#2d1027',a:'#ffd166',w:'#fdeef2'},plate:{s:'#e4572e',m:'#ffffff',d:'#5e1a08',a:'#ffd166',w:'#fff0e8'},car:{s:'#dfe3da',m:'#d62828',d:'#23262b',a:'#ffffff',w:'#f4f5f2'}};
+
+// A second set, so two leads of the same kind do not look the same.
+export const ALT={plane:{s:'#bfe3f5',m:'#4b9ac7',d:'#123c57',a:'#ffd166',w:'#eef8fd'},ship:{s:'#ffd7b5',m:'#c96f4a',d:'#1f5563',a:'#ffffff',w:'#fff4ea'},beach:{s:'#ffe0b8',m:'#3aa6a0',d:'#1c4a48',a:'#e4572e',w:'#fff6e4'},tooth:{s:'#dbe4ff',m:'#ffffff',d:'#27408b',a:'#ff8fa3',w:'#ffffff'}};
