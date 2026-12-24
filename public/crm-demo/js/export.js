@@ -1,4 +1,5 @@
 import { toast } from './toast.js';
+import { saveFile } from './save-file.js';
 
 const COLUMNS = [['Business', 'name'], ['Kind', 'type'], ['Town', 'town'], ['Province', 'prov'], ['Stage', 'status'], ['Priority', 'priority'], ['Phone', 'phone'], ['Email', 'email'], ['Next step', 'step'], ['Next date', 'next'], ['Notes', 'notes']];
 
@@ -11,12 +12,12 @@ const cell = (v) => {
 
 export const toCsv = (leads) => [COLUMNS.map(([title]) => cell(title)), ...leads.map((x) => COLUMNS.map(([, key]) => cell(x[key])))].map((r) => r.join(',')).join('\r\n');
 
-export function exportCsv(leads) {
+export async function exportCsv(leads) {
   if (!leads.length) return toast('Nothing to export. Clear the search first.');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + toCsv(leads)], { type: 'text/csv' }));
-  a.download = 'leads.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast(`Exported ${leads.length} ${leads.length === 1 ? 'lead' : 'leads'}`);
+  try {
+    await saveFile('leads.csv', '\ufeff' + toCsv(leads), 'text/csv');
+    toast(`Exported ${leads.length} ${leads.length === 1 ? 'lead' : 'leads'}`);
+  } catch {
+    toast('The file was not saved. Try again.');
+  }
 }
