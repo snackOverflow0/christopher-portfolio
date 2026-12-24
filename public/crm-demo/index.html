@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewright CRM demo</title>
+<meta name="description" content="Demo of the CRM Christopher Castelo built for his web design work. All leads in it are made up.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..600&family=Funnel+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="/crm-demo/css/tokens.css">
+<link rel="stylesheet" href="/crm-demo/css/layout.css">
+<link rel="stylesheet" href="/crm-demo/css/wall.css">
+<link rel="stylesheet" href="/crm-demo/css/list.css">
+<link rel="stylesheet" href="/crm-demo/css/panel.css">
+</head>
+<body>
+<p class="demo">Demo with made-up leads. Nothing is saved or sent. <a href="/projects/tidewright-crm">About this project</a></p>
+<header class="bar"><a class="brand" href="#wall">Tidewright</a><nav aria-label="Main"><a href="#wall">Wall</a><a href="#calendar">Calendar</a><a href="#mail">Mail</a></nav><button class="link" id="add" type="button">Add a lead</button></header>
+<div id="hero"></div>
+<main id="main"><p id="status" role="status">Opening your leads.</p><div id="view"></div></main>
+<dialog id="panel" aria-labelledby="ptitle"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/crm-demo/js/main.js"></script>
+</body>
+</html>
