@@ -35,7 +35,8 @@ const PICTURE = /* glsl */ `
     vec3 color = texture2D(uVideo, vec2(at.x, 1.0 - at.y)).rgb;
     if (uMode > 0.5) {
       float person = smoothstep(0.3, 0.75, texture2D(uMask, at).r);
-      vec3 behind = uMode > 1.5 ? texture2D(uBlurred, vec2(vUv.x, 1.0 - vUv.y)).rgb
+      vec4 soft = texture2D(uBlurred, vec2(vUv.x, 1.0 - vUv.y));
+      vec3 behind = uMode > 1.5 ? soft.rgb / max(soft.a, 0.0001)
                                 : texture2D(uScene, vec2(vUv.x, 1.0 - vUv.y)).rgb;
       color = mix(behind, color, person);
     }
@@ -48,10 +49,13 @@ const BLUR = /* glsl */ `
   uniform sampler2D uImage;
   uniform vec2 uStep;
   uniform vec4 uCrop;
+  uniform sampler2D uMask;
   uniform float uBright;    // above 0 keeps only what is brighter than this
+  uniform float uNoPerson;  // 1 leaves people out, so their colors do not spread into the background
   vec4 pick(vec2 uv) {
     vec2 at = uCrop.xy + uv * uCrop.zw;
     vec4 c = texture2D(uImage, vec2(at.x, 1.0 - at.y));
+    if (uNoPerson > 0.5) c = vec4(c.rgb, 1.0) * max(0.002, 1.0 - smoothstep(0.02, 0.3, texture2D(uMask, at).r));
     if (uBright > 0.0) c.rgb *= smoothstep(uBright, uBright + 0.5, max(c.r, max(c.g, c.b)));
     return c;
   }
@@ -99,9 +103,13 @@ const FINISH = /* glsl */ `
     vec4 items = texture2D(uItems, vec2(uv.x, 1.0 - uv.y));
     // Items are stored as light already multiplied by how solid they are.
     float solid = clamp(items.a, 0.0, 1.0);
-    vec3 light = solid > 0.001 ? toScreen(items.rgb / max(solid, 0.001)) * solid : toScreen(items.rgb);
-    color = color * (1.0 - solid) + light;
-    if (uGlow > 0.0) color += toScreen(texture2D(uGlowImage, vec2(uv.x, 1.0 - uv.y)).rgb * uGlow) * (1.0 - color * 0.5);
+    vec3 surface = toScreen(items.rgb / max(solid, 0.001)) * solid;
+    // Pure light, such as sparks, has no solidity and is added as it is.
+    vec3 light = 1.0 - exp(-items.rgb * 1.15);
+    vec3 added = mix(light, surface, smoothstep(0.0, 0.08, solid));
+    if (uGlow > 0.0) added += 1.0 - exp(-texture2D(uGlowImage, vec2(uv.x, 1.0 - uv.y)).rgb * uGlow);
+    color = color * (1.0 - solid);
+    color = color + added - color * added * 0.6; // brightens without washing out what is behind
     return color;
   }
   void main() {
@@ -189,6 +197,8 @@ export class Compositor {
   private sceneImage: CanvasTexture | null = null;
   private paintImage: CanvasTexture | null = null;
   private background: Background | null = null;
+  /** Used when there is nothing to show, so the last effect's items never stay on screen. */
+  private readonly nothing = new DataTexture(new Uint8Array(4), 1, 1, RGBAFormat);
 
   private readonly picture = new WebGLRenderTarget(4, 4, { type: UnsignedByteType, format: RGBAFormat, depthBuffer: false });
   private itemsImage: WebGLRenderTarget;
@@ -204,7 +214,8 @@ export class Compositor {
   });
   private readonly blurMaterial = new ShaderMaterial({
     vertexShader: FULLSCREEN, fragmentShader: BLUR, depthTest: false, depthWrite: false,
-    uniforms: { uImage: { value: null }, uStep: { value: new Vector2() }, uCrop: { value: new Vector4(0, 0, 1, 1) }, uBright: { value: 0 } },
+    uniforms: { uImage: { value: null }, uStep: { value: new Vector2() }, uCrop: { value: new Vector4(0, 0, 1, 1) }, uBright: { value: 0 },
+      uMask: { value: this.mask }, uNoPerson: { value: 0 } },
   });
   private readonly finishMaterial = new ShaderMaterial({
     vertexShader: FULLSCREEN, fragmentShader: FINISH, depthTest: false, depthWrite: false,
@@ -229,6 +240,7 @@ export class Compositor {
       texture.generateMipmaps = false;
     }
     this.mask.unpackAlignment = 1;
+    this.nothing.needsUpdate = true;
     this.quad.frustumCulled = false;
     this.quadScene.add(this.quad);
     this.itemsImage = this.makeItemsImage(4);
@@ -383,19 +395,20 @@ export class Compositor {
     this.renderer.render(this.quadScene, this.flat);
   }
 
-  private blur(image: Texture, crop: Crop, bright: number, rounds: number) {
+  private blur(image: Texture, crop: Crop, { bright = 0, noPerson = false, rounds = 3 }) {
     const u = this.blurMaterial.uniforms;
     const { width, height } = this.smallA;
     u.uImage.value = image;
     u.uCrop.value.set(crop.x, crop.y, crop.width, crop.height);
     u.uBright.value = bright;
+    u.uNoPerson.value = noPerson ? 1 : 0;
     for (let i = 0; i < rounds; i++) {
-      const spread = 1 + i * 1.6;
+      const spread = 1 + i * 0.75;
       u.uStep.value.set(spread / width, 0);
       this.pass(this.blurMaterial, this.smallA);
       u.uImage.value = this.smallA.texture;
       u.uCrop.value.set(0, 0, 1, 1);
-      u.uBright.value = 0;
+      u.uBright.value = u.uNoPerson.value = 0;
       u.uStep.value.set(0, spread / height);
       this.pass(this.blurMaterial, this.smallB);
       u.uImage.value = this.smallB.texture;
@@ -410,7 +423,7 @@ export class Compositor {
     p.uMode.value = 0;
     if (this.background && options.hasMask) {
       if (this.background.kind === "blur") {
-        p.uBlurred.value = this.blur(this.video, this.crop, 0, 4);
+        p.uBlurred.value = this.blur(this.video, this.crop, { noPerson: true, rounds: 4 });
         p.uMode.value = 2;
       } else {
         p.uScene.value = this.sceneImage;
@@ -420,18 +433,20 @@ export class Compositor {
     this.pass(this.pictureMaterial, this.picture);
     if (this.layers.some((layer) => layer.makeup.visible)) renderer.render(this.makeupScene, this.camera);
 
-    renderer.setRenderTarget(this.itemsImage);
-    renderer.setClearColor(new Color(0), 0);
-    renderer.clear();
-    if (options.hasItems) renderer.render(this.items, this.camera);
+    if (options.hasItems) {
+      renderer.setRenderTarget(this.itemsImage);
+      renderer.setClearColor(new Color(0), 0);
+      renderer.clear();
+      renderer.render(this.items, this.camera);
+    }
 
     const f = this.finishMaterial.uniforms;
     const glow = options.hasItems ? options.glow : 0;
     f.uGlow.value = glow;
-    if (glow > 0) f.uGlowImage.value = this.blur(this.itemsImage.texture, { x: 0, y: 0, width: 1, height: 1 }, 0.55, 3);
+    if (glow > 0) f.uGlowImage.value = this.blur(this.itemsImage.texture, { x: 0, y: 0, width: 1, height: 1 }, { bright: 1.1, rounds: 4 });
 
     f.uPicture.value = this.picture.texture;
-    f.uItems.value = this.itemsImage.texture;
+    f.uItems.value = options.hasItems ? this.itemsImage.texture : this.nothing;
     f.uShape.value = this.size.width / this.size.height;
     f.uMirror.value = this.mirror ? 1 : 0;
     f.uTime.value = options.time % 1000;
@@ -461,7 +476,7 @@ export class Compositor {
 
   dispose() {
     for (const item of [this.picture, this.itemsImage, this.smallA, this.smallB, this.pictureMaterial, this.blurMaterial,
-      this.finishMaterial, this.video, this.mask, this.quad.geometry, this.sceneImage, this.paintImage]) item?.dispose();
+      this.finishMaterial, this.video, this.mask, this.nothing, this.quad.geometry, this.sceneImage, this.paintImage]) item?.dispose();
     this.renderer.dispose();
   }
 }
