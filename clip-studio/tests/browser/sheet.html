@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Effect sheet</title>
+<body style="margin:0;background:#111;color:#fff;font:12px sans-serif"><div id="g" style="display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:4px"></div>
+<script type="module">
+// Every effect on the drawn head, side by side. Open with ?pose=side or ?pose=open.
+import { ArEngine } from "/src/ar/engine.ts";
+import { EFFECTS } from "/src/ar/effects/index.ts";
+import { KnownFaces, KnownPerson } from "/src/demo/knownPose.ts";
+import { MannequinCamera } from "/src/demo/mannequin.ts";
+const q = new URLSearchParams(location.search); if (q.get("n")) g.style.setProperty("--n", q.get("n"));
+const poses = {
+  front: { yaw: 0.06, pitch: 0, roll: 0, x: 0, y: -1, z: -44, mouth: 0, blink: 0 },
+  side: { yaw: 0.62, pitch: 0.05, roll: 0.1, x: 0, y: -1, z: -44, mouth: 0, blink: 0 },
+  open: { yaw: -0.3, pitch: -0.05, roll: -0.08, x: 0, y: -1, z: -44, mouth: 0.9, blink: 0 },
+  tilt: { yaw: -0.2, pitch: 0.38, roll: 0.3, x: 1, y: -1, z: -46, mouth: 0, blink: 0 },
+};
+const pose = poses[q.get("pose") ?? "front"];
+const cam = new MannequinCamera(480, 640, "#93a4ad");
+const cut = new MannequinCamera(480, 640, null);
+cam.render(pose); cut.render(pose);
+const canvas = document.createElement("canvas");
+const engine = new ArEngine({ canvas, size: { width: 360, height: 480 }, adaptive: false, loadFaces: async () => new KnownFaces(() => pose), loadPeople: async () => ({ find: () => people.find(cut.canvas), close() {} }) });
+const people = new KnownPerson();
+engine.setSource(cam.canvas, false);
+const list = q.get("only") ? EFFECTS.filter((e) => q.get("only").split(",").includes(e.slug)) : EFFECTS;
+for (const effect of list) {
+  await engine.setEffect(effect);
+  let t = performance.now();
+  for (let i = 0; i < 40; i++) engine.step((t += 33));
+  const img = new Image(); img.src = canvas.toDataURL("image/jpeg", 0.9); await img.decode(); img.style.width = "100%";
+  const box = document.createElement("div"); box.append(img, effect.name); g.append(box);
+}
+window.done = true;
+</script>
