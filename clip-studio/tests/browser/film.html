@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Test film</title>
+<script type="module">
+// Films the drawn head, frame by frame, for the pretend camera.
+import { demoPose, MannequinCamera } from "/src/demo/mannequin.ts";
+const cam = new MannequinCamera(640, 480, "#8397a1");
+window.film = (i) => { cam.render({ ...demoPose(i / 15), z: -46 }); return cam.canvas.toDataURL("image/jpeg", 0.92); };
+</script>
