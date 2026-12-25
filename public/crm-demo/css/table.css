@@ -1,0 +1,5 @@
+.tw{overflow-x:auto;margin:8px -16px -8px;padding:0 16px}table{width:100%;border-collapse:collapse}th{padding:8px 12px 8px 0;text-align:left;font-weight:400;font-size:13px;color:var(--mute);white-space:nowrap}td{padding:10px 12px 10px 0;vertical-align:middle}td:last-child,th:last-child{padding-right:0;text-align:right}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}tbody tr td:first-child{border-radius:10px 0 0 10px}tbody tr td:last-child{border-radius:0 10px 10px 0}
+.who{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left}.who b,.two b{display:block;font-weight:500;max-width:220px}.who span span,.two span{display:block;color:var(--mute);font-size:13px;line-height:18px;max-width:240px}.nt{color:var(--mute)}.nw{white-space:nowrap}
+.tb .ico{display:inline-grid;width:36px;height:36px;border:0}
+@media(max-width:760px){.tw{margin-inline:-8px;padding:0 8px}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-top:1px solid var(--line)}td{padding:6px 4px}td.h{display:none}}
