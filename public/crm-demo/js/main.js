@@ -11,7 +11,7 @@ import { addForm } from './add.js';
 import { toast, copy } from './toast.js';
 import { watchPanel, closePanel } from './dialog.js';
 import { onChange } from './update.js';
-import { matches, isLate, ready } from './leads.js';
+import { matches, isLate, ready, provinces } from './leads.js';
 import { days } from './chart.js';
 import { shortcuts } from './shortcuts.js';
 import { exportCsv } from './export.js';
@@ -32,13 +32,13 @@ function draw() {
   const late = state.leads.filter(isLate).length;
   $('#late').innerHTML = `${icon('bell', 17)}${late ? `<em>${late}</em>` : ''}`;
   $('#late').setAttribute('aria-label', late ? `${late} late follow-ups` : 'No late follow-ups');
-  provinces();
+  places();
   views[view]();
 }
 
 const TINT = ['#2f9be0', '#12a875', '#d9763f', '#cf4aa8'];
-function provinces() {
-  const list = [...new Set(state.leads.map((x) => x.prov).filter(Boolean))].sort();
+function places() {
+  const list = provinces();
   const letters = (p) => (p.includes(' ') ? p.split(' ').map((w) => w[0]).join('') : p.slice(0, 2));
   $('#places').innerHTML = `${list.slice(0, 4).map((p, i) => `<button type="button" data-place="${esc(p)}" style="background:${TINT[i]}" title="${esc(p)}" aria-label="Leads in ${esc(p)}">${esc(letters(p))}</button>`).join('')}<button class="all" type="button" data-do="add" aria-label="Add a lead" title="Add a lead">${icon('plus')}</button>`;
 }

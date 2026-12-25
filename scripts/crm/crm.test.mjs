@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const js = '../../public/crm-demo/js/';
 const { state } = await import(js + 'state.js');
 const { demoLeads } = await import(js + 'data.js');
-const { matches, ready, nextUp, canEmail, byDue } = await import(js + 'leads.js');
+const { matches, ready, nextUp, canEmail, byDue, provinces } = await import(js + 'leads.js');
 const { toCsv } = await import(js + 'export.js');
 const { avatar, chip } = await import(js + 'parts.js');
 const { IDEAS } = await import(js + 'ideas.js');
@@ -71,4 +71,11 @@ test('every lead gets a picture and a stage label', () => {
 test('ready-made follow-ups name the business', () => {
   const x = demoLeads()[0];
   assert.ok(IDEAS[0][3](x).includes(x.short));
+});
+
+test('provinces with the most leads come first', () => {
+  search();
+  const list = provinces(), size = (p) => state.leads.filter((x) => x.prov === p).length;
+  assert.equal(list.length, 3);
+  for (let i = 1; i < list.length; i++) assert.ok(size(list[i - 1]) >= size(list[i]));
 });

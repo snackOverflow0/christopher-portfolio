@@ -1,13 +1,16 @@
 import { state, TYPES, $ } from './state.js';
 import { esc } from './format.js';
-import { matches, byDue, due } from './leads.js';
+import { matches, byDue, due, provinces } from './leads.js';
 import { avatar, pills } from './parts.js';
 import { reach, sources, helper } from './widgets.js';
 import { icon } from './icons.js';
 
 export function people() {
-  const provinces = [...new Set(state.leads.map((x) => x.prov).filter(Boolean))].sort();
-  const tabs = [['all', 'All leads'], ...provinces.map((p) => [p, p]), ['due', 'Due in 7 days'], ['phone', 'Phone only']];
+  const all = provinces();
+  // Keep the row short as more provinces are searched. The search box finds the rest.
+  const shown = all.slice(0, 5);
+  if (all.includes(state.filter) && !shown.includes(state.filter)) shown.push(state.filter);
+  const tabs = [['all', 'All leads'], ...shown.map((p) => [p, p]), ['due', 'Due in 7 days'], ['phone', 'Phone only']];
   $('#view').innerHTML = `<div class="cols"><section><div class="head"><h1>Manage leads</h1><div class="right tools" style="flex:1"><div class="find">${icon('search')}<input id="find" type="search" aria-label="Find a lead" placeholder="Business, town or number" value="${esc(state.query)}"></div>
     <select class="pick" id="kind" aria-label="Kind of business"><option value="">All kinds</option>${TYPES.map((t) => `<option${t === state.type ? ' selected' : ''}>${t}</option>`).join('')}</select><button class="btn go" type="button" data-do="add">Add new lead</button></div></div>
     <div style="margin-top:12px">${pills('filter', tabs, state.filter)}</div><div id="cards"></div></section><div class="col side">${reach()}${sources()}${helper()}</div></div>`;

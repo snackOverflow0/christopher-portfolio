@@ -24,6 +24,13 @@ export const nextUp = () =>
 
 export const isTalking = (x) => ['Replied', 'Sample sent', 'Proposal sent'].includes(x.status);
 export const isLate = (x) => Boolean(x.next) && x.next < today() && x.status !== 'Not interested';
+// Provinces that have leads, the ones with the most leads first.
+export function provinces() {
+  const count = {};
+  for (const x of state.leads) if (x.prov) count[x.prov] = (count[x.prov] || 0) + 1;
+  return Object.keys(count).sort((a, b) => count[b] - count[a] || a.localeCompare(b));
+}
+
 export const due = (x) => (x.next ? day(x.next) : 'No date');
 
 export function matches(x) {
