@@ -7,8 +7,9 @@ const { state } = await import(js + 'state.js');
 const { demoLeads } = await import(js + 'data.js');
 const { matches, ready, nextUp, canEmail, byDue } = await import(js + 'leads.js');
 const { toCsv } = await import(js + 'export.js');
+const { avatar, chip } = await import(js + 'parts.js');
+const { IDEAS } = await import(js + 'ideas.js');
 const { esc, localNo, plus } = await import(js + 'format.js');
-const { site } = await import(js + 'site.js');
 
 const search = (changes) => {
   Object.assign(state, { leads: demoLeads(), query: '', filter: 'all', type: '' }, changes);
@@ -60,6 +61,14 @@ test('demo leads never use a real address', () => {
   for (const x of demoLeads()) assert.ok(!x.email || x.email.endsWith('@example.com'), x.name);
 });
 
-test('every lead gets the same drawing each time', () => {
-  for (const x of demoLeads()) assert.equal(site(x, true), site(x, true));
+test('every lead gets a picture and a stage label', () => {
+  for (const x of demoLeads()) {
+    assert.match(avatar(x), /<svg class="p"/);
+    assert.ok(chip(x).includes(x.status));
+  }
+});
+
+test('ready-made follow-ups name the business', () => {
+  const x = demoLeads()[0];
+  assert.ok(IDEAS[0][3](x).includes(x.short));
 });
