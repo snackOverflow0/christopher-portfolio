@@ -48,11 +48,18 @@ export class CanvasRecorder {
 
   start(): Promise<void> {
     return new Promise((resolve, reject) => {
-      this.recorder.addEventListener("start", () => {
-        this.startedAt = performance.now();
+      const begin = () => {
+        clearTimeout(late);
+        this.startedAt ||= performance.now();
         resolve();
+      };
+      // Some browsers are slow to report the start, but are already recording.
+      const late = setTimeout(begin, 1500);
+      this.recorder.addEventListener("start", begin, { once: true });
+      this.recorder.addEventListener("error", () => {
+        clearTimeout(late);
+        reject(new Error("The recording stopped by itself. Your phone may be low on space."));
       }, { once: true });
-      this.recorder.addEventListener("error", () => reject(new Error("The recording stopped by itself. Your phone may be low on space.")), { once: true });
       this.recorder.start(1000);
     });
   }

@@ -44,7 +44,9 @@ export async function renderClip(clip: Clip, onProgress: (done: number) => void 
     await player.show(0);
     const output = clip.edits.volume > 0 ? player.soundOutput() : null;
     const recorder = new CanvasRecorder(player.canvas, output?.stream.getAudioTracks()[0] ?? null);
-    await recorder.start();
+    // The recorder only starts when it sees the picture change, so keep drawing until it does.
+    const redraw = setInterval(() => player.draw(), 30);
+    await recorder.start().finally(() => clearInterval(redraw));
     const finished = await player.play(0, output ?? "speakers");
     const { blob, seconds } = await recorder.stop();
     if (signal?.aborted) throw new DOMException("Stopped", "AbortError");
