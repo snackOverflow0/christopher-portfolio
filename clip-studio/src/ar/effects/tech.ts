@@ -88,7 +88,7 @@ export const visor: Effect = {
 
 export const headphones: Effect = {
   slug: "headphones",
-  name: "DJ Headphones",
+  name: "Headphones",
   hint: "Nod to the beat",
   group: "faces",
   colors: ["#23232b", "#ff4d6d"],
