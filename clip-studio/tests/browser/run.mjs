@@ -136,6 +136,7 @@ await test("tracking: the real model finds the head where it is", async () => {
   await page.goto(`${HOME}/tests/browser/accuracy.html`);
   await page.waitForFunction(() => window.accuracy, null, { timeout: 120_000 });
   const all = await page.evaluate(() => window.accuracy);
+  const people = await page.evaluate(() => window.people);
   await browser.close();
   for (const [name, r] of Object.entries(all)) {
     console.log(`        ${name.padEnd(7)} turn ${r.turn.toFixed(1)}°  sideways ${r.sideways.toFixed(2)} cm  depth ${(r.depth * 100).toFixed(1)}%  points ${r.pixels.toFixed(1)} px  mouth ${r.mouth.toFixed(2)}  blink ${r.blink.toFixed(2)}`);
@@ -144,6 +145,7 @@ await test("tracking: the real model finds the head where it is", async () => {
     assert.ok(r.sideways < 1, `${name}: ${r.sideways} cm off`);
     assert.ok(r.depth < 0.08, `${name}: distance ${r.depth} off`);
   }
+  assert.ok(people.length === 2 && people[0] < 0.4 && people[1] > 0.6, `follows two people (${people})`);
   assert.ok(all.open.mouth > 0.6 && all.front.mouth < 0.2, "reads an open mouth");
   assert.ok(all.shut.blink > 0.6 && all.front.blink < 0.3, "reads a blink");
   assert.ok(all.front.person > 160 && all.front.corner < 60, `tells the person from the room (${all.front.person}, ${all.front.corner})`);

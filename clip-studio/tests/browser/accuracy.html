@@ -38,5 +38,15 @@ for (const [name, pose] of Object.entries(poses)) {
     person: at(0.5, 0.5), corner: at(0.04, 0.04),
   };
 }
+
+// Two people in one picture, each half drawn on its own.
+const both = document.createElement("canvas");
+[both.width, both.height] = [960, 640];
+const ctx = both.getContext("2d");
+[[-0.2, 0], [0.25, 480]].forEach(([yaw, x]) => { cam.render({ ...base, yaw, z: -50 }); ctx.drawImage(cam.canvas, x, 0); });
+await tracker.setMaxFaces(2);
+let found = [];
+for (let i = 0; i < 12; i++) found = tracker.detect(both, (time += 33));
+window.people = found.map((face) => face.landmarks[4 * 3]).sort();
 window.accuracy = out;
 </script>
