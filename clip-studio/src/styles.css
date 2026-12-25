@@ -106,8 +106,8 @@ a { color: inherit; }
 .editor { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; background: #000; max-width: 620px; margin: 0 auto; }
 .editor > header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: max(0.5rem, env(safe-area-inset-top)) 0.75rem 0.5rem; }
 .editor h1 { font-size: 1.0625rem; font-weight: 700; }
-.preview { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 0.75rem; }
-.preview canvas { height: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: var(--round); background: #0b0b0d; touch-action: none; object-fit: contain; }
+.preview { position: relative; min-height: 0; margin: 0 0.75rem; }
+.preview canvas { position: absolute; inset: 0; margin: auto; height: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: var(--round); background: #0b0b0d; touch-action: none; object-fit: contain; }
 .playbar { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.875rem 0; }
 .playbar span { font-size: 0.8125rem; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .panel { min-height: 132px; padding: 0.75rem 1rem; display: grid; align-items: center; }
@@ -131,7 +131,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; bo
 .playbar input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--red-soft) var(--at), #55555f var(--at)); }
 .slider { display: grid; gap: 0.1rem; font-weight: 600; font-size: 0.9375rem; }
 .slider > span { display: flex; justify-content: space-between; gap: 1rem; }
-.slider output { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.slider i { font-style: normal; color: var(--quiet); font-variant-numeric: tabular-nums; }
 .texts { display: grid; gap: 0.6rem; justify-items: start; }
 .texts .slider { width: 100%; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; }
 .line { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; width: 100%; justify-content: space-between; }

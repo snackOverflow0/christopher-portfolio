@@ -171,13 +171,13 @@ export function EditScreen({ clip, onChange, paused, onBack, onNext }: Props) {
         )}
         {tab === "sound" && (
           <label className="slider">
-            <span>Original sound <output>{edits.volume === 0 ? "Off" : `${Math.round(edits.volume * 100)}%`}</output></span>
+            <span>Original sound <i>{edits.volume === 0 ? "Off" : `${Math.round(edits.volume * 100)}%`}</i></span>
             <input type="range" min={0} max={1} step={0.05} value={edits.volume} onChange={(e) => change({ volume: +e.target.value })} />
           </label>
         )}
         {tab === "cover" && (
           <label className="slider">
-            <span>Pick the picture people see first <output>{time(edits.coverAt)}</output></span>
+            <span>Pick the picture people see first <i>{time(edits.coverAt)}</i></span>
             <input
               type="range" min={0} max={length} step={0.05} value={edits.coverAt}
               onChange={(e) => { halt(); change({ coverAt: +e.target.value }); void player.current?.show(+e.target.value); }}
