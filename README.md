@@ -49,6 +49,9 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 - `js/main.js` starts the page. `overview.js`, `people.js`, `pipeline.js`, `inbox.js` and `calendar.js` are its five views.
 - `npm run test:crm` checks the search, filters, CSV export and demo data.
 
+## Clip Studio AR Camera (`clip-studio/`)
+Its own app with its own `package.json`, served at `/clip-studio/`. The main build also builds it. It is the only part of the site that may use the camera (see `vercel.json`). Details are in `clip-studio/README.md`.
+
 ## Environment variables (Vercel → Settings → Environment Variables)
 | Name | Needed for | Notes |
 |---|---|---|
