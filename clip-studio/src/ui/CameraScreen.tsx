@@ -1,6 +1,7 @@
 import { Check, FolderOpen, Mic, MicOff, RefreshCcw, Timer, Undo2, User, Users, Zap, ZapOff, ZoomIn } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EFFECTS, findEffect } from "../ar/effects";
+import { asset } from "../asset";
 import type { Account } from "../data/account";
 import { CAMERA_HELP, type CameraProblem } from "../media/camera";
 import { MAX_SECONDS, MIN_SECONDS, type Part, totalSeconds } from "../media/clip";
@@ -160,7 +161,7 @@ export function CameraScreen({ parts, onParts, effect, onEffect, account, say, o
         {live && (
           <>
             <div className="top">
-              <span className="brand"><img src="./icon.svg" alt="" width="26" height="26" /> Clip Studio</span>
+              <span className="brand"><img src={asset("icon.svg")} alt="" width="26" height="26" /> Clip Studio</span>
               {phase === "recording" ? <span className="clock" role="timer">{(used + seconds).toFixed(1)} s</span> : (
                 <button type="button" className="chip" onClick={onAccount} disabled={busy}>{account ? `@${account.username}` : "Log in"}</button>
               )}
@@ -213,7 +214,7 @@ function Welcome({ state, onStart, onDemo, onDrafts, hasParts }: { state: string
   useEffect(() => { if (hasParts) onStart(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="welcome">
-      <img src="./icon.svg" alt="" width="72" height="72" />
+      <img src={asset("icon.svg")} alt="" width="72" height="72" />
       <h1>{problem ? problem.title : "Clip Studio Camera"}</h1>
       <p role={problem ? "alert" : undefined}>{problem ? problem.fix : "Record up to 30 seconds with live AR effects. The effects run on your device, and nothing is sent until you publish."}</p>
       <button type="button" className="primary" onClick={onStart} disabled={state === "starting"}>{state === "starting" ? "Starting…" : problem ? "Try again" : "Turn on camera"}</button>

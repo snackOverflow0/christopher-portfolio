@@ -1,12 +1,11 @@
 // Loads MediaPipe. Everything runs on the person's own device: no picture leaves the phone.
 import type { FaceLandmarker as Landmarker, FilesetResolver as Resolver, ImageSegmenter as Segmenter } from "@mediapipe/tasks-vision";
+import { asset } from "../asset";
 import { FACE_POINTS, type FaceTracker, type TrackedFace, type VideoSource } from "./tracking";
 
 type Vision = typeof import("@mediapipe/tasks-vision");
 type Fileset = Awaited<ReturnType<typeof Resolver.forVisionTasks>>;
 export type Delegate = "GPU" | "CPU";
-
-const asset = (path: string) => new URL(path, document.baseURI).href;
 
 let shared: Promise<{ vision: Vision; fileset: Fileset }> | null = null;
 function loadVision() {

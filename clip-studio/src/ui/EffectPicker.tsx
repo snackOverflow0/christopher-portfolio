@@ -1,5 +1,6 @@
 import { Ban } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { asset } from "../asset";
 import { EFFECTS, type EffectGroup, findEffect, GROUPS } from "../ar/effects";
 
 type Props = { effect: string | null; onEffect: (slug: string | null) => void; onlyColors: boolean; loading: boolean };
@@ -29,7 +30,7 @@ export function EffectPicker({ effect, onEffect, onlyColors, loading }: Props) {
         {list.map((e) => (
           <button key={e.slug} type="button" className="effect" aria-pressed={effect === e.slug} onClick={() => onEffect(effect === e.slug ? null : e.slug)}>
             <span className="thumb" data-loading={(loading && effect === e.slug) || undefined} style={{ background: `linear-gradient(145deg, ${e.colors[0]}, ${e.colors[1]})` }}>
-              <img src={`./effects/${e.slug}.webp`} alt="" width="120" height="120" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />
+              <img src={asset(`effects/${e.slug}.webp`)} alt="" width="120" height="120" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />
             </span>
             <span>{e.name}</span>
           </button>
