@@ -1,0 +1,6 @@
+node_modules
+dist
+public/mediapipe
+tests/browser/out
+tests/browser/*.y4m
+*.log
