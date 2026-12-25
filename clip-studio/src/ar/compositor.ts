@@ -10,6 +10,7 @@ import {
   OrthographicCamera, PerspectiveCamera, PlaneGeometry, RedFormat, RGBAFormat, Scene, ShaderMaterial, Texture, UnsignedByteType,
   Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget,
 } from "three";
+import { aimCamera } from "./aim";
 import { faceIndex, faceUv, FACE_VERTEX_COUNT } from "./canonicalFace";
 import type { Background, Effect } from "./effects/types";
 import type { FaceState } from "./faceState";
@@ -34,7 +35,7 @@ const PICTURE = /* glsl */ `
     vec2 at = uCrop.xy + vUv * uCrop.zw;
     vec3 color = texture2D(uVideo, vec2(at.x, 1.0 - at.y)).rgb;
     if (uMode > 0.5) {
-      float person = smoothstep(0.3, 0.75, texture2D(uMask, at).r);
+      float person = smoothstep(0.45, 0.9, texture2D(uMask, at).r);
       vec4 soft = texture2D(uBlurred, vec2(vUv.x, 1.0 - vUv.y));
       vec3 behind = uMode > 1.5 ? soft.rgb / max(soft.a, 0.0001)
                                 : texture2D(uScene, vec2(vUv.x, 1.0 - vUv.y)).rgb;
@@ -369,14 +370,17 @@ export class Compositor {
     if (!size.width || !size.height) return false;
     if (this.video.image !== source || this.video.userData.width !== size.width || this.video.userData.height !== size.height) {
       this.video.dispose();
+      // Three.js takes the size of a video from these attributes, and a camera leaves them at 0.
+      if ("videoWidth" in source) {
+        source.width = size.width;
+        source.height = size.height;
+      }
       this.video.image = source;
       this.video.userData = { ...size };
     }
     this.video.needsUpdate = true;
     this.crop = coverCrop(size, this.size, this.zoom);
-    this.camera.aspect = size.width / size.height;
-    // The 3D camera sees the whole camera picture. The clip shows only the cropped part of it.
-    this.camera.setViewOffset(1000, 1000, this.crop.x * 1000, this.crop.y * 1000, this.crop.width * 1000, this.crop.height * 1000);
+    aimCamera(this.camera, size, this.crop);
     return true;
   }
 
