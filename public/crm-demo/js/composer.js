@@ -95,6 +95,10 @@ async function send(x, m, button) {
   }
   busy = false;
   if (result.status === 'sent') return done(x, 'Emailed');
+  if (result.status === 'limit') {
+    toast('Gmail reached its sending limit, so this was not sent. Try again tomorrow.');
+    return patch(x, { step: `Not sent ${day(today())}, Gmail sending limit. Send again later` }).catch(() => {});
+  }
   if (result.status === 'blocked') {
     toast(`Gmail blocked the email to ${x.short}. Stop sending for today and call or text them instead.`);
     return patch(x, { step: `Email blocked by Gmail on ${day(today())}. Call or text instead` }).catch(() => {});

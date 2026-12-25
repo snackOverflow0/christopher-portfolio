@@ -14,7 +14,7 @@ export const byDue = (a, b) => late(a).localeCompare(late(b)) || rank[a.priority
 // Leads whose first email is written and only needs a check.
 export const ready = () =>
   state.leads
-    .filter((x) => canEmail(x) && /waiting for approval|review and send/i.test(x.step))
+    .filter((x) => canEmail(x) && /waiting for approval|review and send|send again/i.test(x.step))
     .sort((a, b) => rank[a.priority] - rank[b.priority] || a.name.localeCompare(b.name));
 
 export const nextUp = () =>
