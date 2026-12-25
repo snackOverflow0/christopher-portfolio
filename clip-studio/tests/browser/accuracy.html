@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>Tracking accuracy</title><base href="/">
+<script type="module">
+// Google's real model looks at the drawn head. We know where the head is, so we can measure the error.
+import { Quaternion, Vector3, Matrix4 } from "three";
+import { createFaceTracker, createPersonFinder } from "/src/ar/mediapipe.ts";
+import { FaceState } from "/src/ar/faceState.ts";
+import { poseMatrix, faceFromPose } from "/src/demo/knownPose.ts";
+import { MannequinCamera } from "/src/demo/mannequin.ts";
+const base = { yaw: 0, pitch: 0, roll: 0, x: 0, y: 0, z: -48, mouth: 0, blink: 0 };
+const poses = {
+  front: base, left: { ...base, yaw: 0.45 }, right: { ...base, yaw: -0.45 }, down: { ...base, pitch: 0.25 }, tilt: { ...base, roll: 0.35 },
+  near: { ...base, z: -36 }, far: { ...base, z: -75 }, corner: { ...base, x: 6, y: 5, yaw: -0.2 }, open: { ...base, mouth: 0.9 }, shut: { ...base, blink: 1 },
+};
+const cam = new MannequinCamera(480, 640);
+const tracker = await createFaceTracker("CPU");
+const people = await createPersonFinder("CPU");
+const out = {};
+let time = 1000;
+for (const [name, pose] of Object.entries(poses)) {
+  cam.render(pose);
+  const face = new FaceState();
+  let count = 0;
+  for (let i = 0; i < 12; i++) {
+    const found = tracker.detect(cam.canvas, (time += 33));
+    count = found.length;
+    face.update(found[0] ?? null, { width: 480, height: 640 }, 1 / 30);
+  }
+  const [p, q] = [new Vector3(), new Quaternion()];
+  poseMatrix(pose).decompose(p, q, new Vector3());
+  const truth = faceFromPose(pose, 480 / 640);
+  let px = 0;
+  for (const i of [33, 263, 1, 61, 291, 10]) px += Math.hypot((truth.landmarks[i * 3] - face.landmarks[i * 3]) * 480, (truth.landmarks[i * 3 + 1] - face.landmarks[i * 3 + 1]) * 640) / 6;
+  const mask = people.find(cam.canvas, (time += 33));
+  const at = (x, y) => mask.data[Math.floor(y * mask.height) * mask.width + Math.floor(x * mask.width)];
+  out[name] = {
+    faces: count, turn: (q.angleTo(face.quaternion) * 180) / Math.PI, sideways: Math.hypot(p.x - face.position.x, p.y - face.position.y),
+    depth: Math.abs(p.z - face.position.z) / Math.abs(p.z), pixels: px, mouth: face.signals.mouthOpen, blink: face.signals.blinkLeft,
+    person: at(0.5, 0.5), corner: at(0.04, 0.04),
+  };
+}
+window.accuracy = out;
+</script>
