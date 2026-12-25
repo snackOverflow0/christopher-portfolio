@@ -52,7 +52,7 @@ a { color: inherit; }
 }
 .top > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; text-shadow: 0 1px 4px rgb(0 0 0 / 0.6); }
-.chip { min-height: 40px; padding: 0 1rem; border-radius: 999px; background: rgb(0 0 0 / 0.5); font-weight: 600; font-size: 0.875rem; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+.chip { min-height: 40px; padding: 0 1rem; border-radius: 999px; background: rgb(0 0 0 / 0.5); font-weight: 600; font-size: 0.875rem; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .clock { padding: 0.35rem 0.85rem; border-radius: 999px; background: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; }
 .tools { position: absolute; top: calc(max(0.75rem, env(safe-area-inset-top)) + 3.5rem); right: 0.5rem; display: grid; gap: 0.35rem; }
 .tools button { display: grid; justify-items: center; gap: 0.15rem; width: 58px; padding: 0.4rem 0; font-size: 0.6875rem; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / 0.9); border-radius: 12px; }
@@ -74,9 +74,9 @@ a { color: inherit; }
 .tabs { display: flex; gap: 0.25rem; justify-content: safe center; overflow-x: auto; padding: 0 0.75rem; scrollbar-width: none; }
 .tabs button { min-height: 40px; padding: 0 0.8rem; font-weight: 600; font-size: 0.9375rem; color: #d6d6dc; border-radius: 999px; white-space: nowrap; }
 .tabs [aria-pressed="true"] { color: #fff; background: rgb(255 255 255 / 0.18); }
-.effects { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.6rem 0.875rem; scroll-snap-type: x proximity; scrollbar-width: none; }
+.effects { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0.6rem 0.875rem; scroll-snap-type: x proximity; scrollbar-width: none; }
 .effects::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
-.effect { display: grid; justify-items: center; gap: 0.35rem; width: 68px; flex: none; scroll-snap-align: center; font-size: 0.75rem; font-weight: 600; line-height: 1.2; text-align: center; color: #e4e4e9; }
+.effect { display: grid; justify-items: center; gap: 0.35rem; width: 74px; flex: none; scroll-snap-align: center; font-size: 0.75rem; font-weight: 600; line-height: 1.2; text-align: center; color: #e4e4e9; }
 .effect > span:last-child { width: 100%; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .thumb { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 3px solid transparent; background-clip: padding-box !important; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -211,13 +211,21 @@ progress::-webkit-progress-value { background: var(--red-soft); transition: widt
   .shutter { border-top: 1px solid #26262c; padding-top: 1rem; }
   .sheet { margin: auto; border-radius: 22px; }
 }
+/* Small phones: the tools lose their words so they stay clear of the effects. */
+@media (max-height: 700px) {
+  .tools { gap: 0; top: calc(max(0.75rem, env(safe-area-inset-top)) + 3rem); }
+  .tools button { min-height: 44px; align-content: center; }
+  .tools button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hint { top: 16%; }
+}
+@media (max-width: 340px) { .side { font-size: 0.875rem; } .side.next { padding: 0 0.9rem; } .record { width: 76px; height: 76px; } }
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
   .stage { aspect-ratio: 9 / 16; margin: 0 auto; }
   .camera:has(.controls) { grid-template-columns: auto minmax(0, 1fr); }
   .controls { position: static; background: none; align-self: end; padding-top: 0.5rem; }
-  .tools { top: 0.5rem; }
-  .tools button span { display: none; }
+  .brand { font-size: 0; }
+  .hint { top: auto; bottom: 1rem; font-size: 0.8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
