@@ -7,18 +7,26 @@
 <meta name="description" content="Demo of the CRM Christopher Castelo built for his web design work. All leads in it are made up.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..600&family=Funnel+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
 <link rel="stylesheet" href="/crm-demo/css/tokens.css">
-<link rel="stylesheet" href="/crm-demo/css/layout.css">
-<link rel="stylesheet" href="/crm-demo/css/wall.css">
-<link rel="stylesheet" href="/crm-demo/css/list.css">
+<link rel="stylesheet" href="/crm-demo/css/shell.css">
+<link rel="stylesheet" href="/crm-demo/css/controls.css">
+<link rel="stylesheet" href="/crm-demo/css/overview.css">
+<link rel="stylesheet" href="/crm-demo/css/table.css">
+<link rel="stylesheet" href="/crm-demo/css/leads.css">
+<link rel="stylesheet" href="/crm-demo/css/inbox.css">
+<link rel="stylesheet" href="/crm-demo/css/calendar.css">
+<link rel="stylesheet" href="/crm-demo/css/widgets.css">
 <link rel="stylesheet" href="/crm-demo/css/panel.css">
 </head>
 <body>
 <p class="demo">Demo with made-up leads. Nothing is saved or sent. <a href="/projects/tidewright-crm">About this project</a></p>
-<header class="bar"><a class="brand" href="#wall">Tidewright</a><nav aria-label="Main"><a href="#wall">Wall</a><a href="#calendar">Calendar</a><a href="#mail">Mail</a></nav><button class="link" id="add" type="button">Add a lead</button></header>
-<div id="hero"></div>
-<main id="main"><p id="status" role="status">Opening your leads.</p><div id="view"></div></main>
+<div class="window"><div class="app">
+<header class="top"><div class="left"><a class="brand" href="#overview"><span class="logo" id="logo"></span>Tidewright</a><div class="stack" id="places"></div></div>
+<nav class="tabs" aria-label="Main"><a href="#overview">Overview</a><a href="#leads">Leads</a><a href="#pipeline">Pipeline</a><a href="#inbox">Inbox</a><a href="#calendar">Calendar</a></nav>
+<div class="right"><a class="ico" id="late" href="#calendar"></a><span class="me" aria-hidden="true">CC</span></div></header>
+<main><p id="status" role="status">Opening your leads.</p><div id="view"></div></main>
+</div></div>
 <dialog id="panel" aria-labelledby="ptitle"></dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="/crm-demo/js/main.js"></script>
