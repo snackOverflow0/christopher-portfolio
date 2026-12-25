@@ -1,5 +1,6 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, test } from "vitest";
+import { EFFECTS } from "../../src/ar/effects";
 import { addClip, addUser, as, createDatabase, hasBase } from "./database";
 
 describe.skipIf(!hasBase)("database rules", () => {
@@ -204,6 +205,12 @@ describe.skipIf(!hasBase)("database rules", () => {
       await expect(as(db, {}, "select public.delete_my_account('ana')")).rejects.toThrow(/permission denied/);
       await expect(as(db, mod, "select public.delete_my_account('mod')")).rejects.toThrow(/Staff accounts/);
     });
+  });
+
+  test("the effect list in the database matches the effects in the camera", async () => {
+    const { rows } = await as<{ slug: string; name: string }>(db, {}, "select slug, name from public.ar_effects where slug <> 'none' order by sort_order");
+    expect(rows).toEqual(EFFECTS.map(({ slug, name }) => ({ slug, name })));
+    await expect(as(db, ben, "insert into public.ar_effects (slug, name, kind) values ('mine', 'Mine', 'overlay')")).rejects.toThrow(/row-level security/);
   });
 
   test("every table has row-level security and every foreign key has an index", async () => {
