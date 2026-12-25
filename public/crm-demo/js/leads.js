@@ -22,7 +22,9 @@ export const nextUp = () =>
   state.leads.filter((x) => x.next && x.status !== 'Not interested').sort(byDue)[0] ||
   state.leads.filter(isOpen).sort(byDue)[0];
 
-export const due = (x) => (x.next ? (x.next < today() ? 'Late since ' : 'Next ') + day(x.next) : x.town || 'No date yet');
+export const isTalking = (x) => ['Replied', 'Sample sent', 'Proposal sent'].includes(x.status);
+export const isLate = (x) => Boolean(x.next) && x.next < today() && x.status !== 'Not interested';
+export const due = (x) => (x.next ? day(x.next) : 'No date');
 
 export function matches(x) {
   const q = state.query.trim().toLowerCase();
