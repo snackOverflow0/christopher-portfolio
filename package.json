@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/seo/build-pages.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/seo/build-pages.mjs && npm run build:clip-studio",
+    "build:clip-studio": "npm --prefix clip-studio ci --no-audit --no-fund && npm --prefix clip-studio run build -- --outDir ../dist/clip-studio --emptyOutDir",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:crm": "node --test scripts/crm/crm.test.mjs"
