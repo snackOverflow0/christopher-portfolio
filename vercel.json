@@ -54,7 +54,7 @@
       ]
     },
     {
-      "source": "/clip-studio/(.*)",
+      "source": "/clip-studio/:path*",
       "headers": [
         {
           "key": "X-Content-Type-Options",

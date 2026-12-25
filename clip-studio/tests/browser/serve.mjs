@@ -7,7 +7,7 @@ import { extname, join, normalize } from "node:path";
 const root = join(import.meta.dirname, "../../..");
 const dist = join(root, "dist");
 const { headers } = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
-const rules = headers.map((rule) => ({ test: new RegExp(`^${rule.source}$`), headers: rule.headers }));
+const rules = headers.map((rule) => ({ test: new RegExp(`^${rule.source.replace("/:path*", "(?:/.*)?")}$`), headers: rule.headers }));
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 
 createServer((request, response) => {
