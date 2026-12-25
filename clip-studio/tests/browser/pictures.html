@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Effect pictures</title><body style="background:#111">
+<script type="module">
+import { ArEngine } from "/src/ar/engine.ts";
+import { EFFECTS } from "/src/ar/effects/index.ts";
+import { KnownFaces, KnownPerson } from "/src/demo/knownPose.ts";
+import { MannequinCamera } from "/src/demo/mannequin.ts";
+const base = { yaw: 0.2, pitch: 0.02, roll: -0.05, x: 0, y: -1, z: -44, mouth: 0, blink: 0 };
+const open = new Set(["confetti", "dragon-breath", "big-mouth"]);
+// How much of the picture to show: middle x, middle y and size.
+const view = { salakot: [0.5, 0.42, 0.5], bunny: [0.5, 0.33, 0.6], birthday: [0.5, 0.36, 0.54], alien: [0.5, 0.36, 0.56], halo: [0.5, 0.38, 0.54], crown: [0.5, 0.4, 0.5], cat: [0.5, 0.42, 0.48], "dragon-breath": [0.56, 0.52, 0.55], confetti: [0.52, 0.48, 0.62], sparkles: [0.5, 0.45, 0.6] };
+let pose = base;
+const cam = new MannequinCamera(720, 960, "#7d95a3"), cut = new MannequinCamera(720, 960, null);
+const people = new KnownPerson();
+const canvas = document.createElement("canvas");
+const engine = new ArEngine({ canvas, size: { width: 720, height: 960 }, adaptive: false, loadFaces: async () => new KnownFaces(() => pose), loadPeople: async () => ({ find: () => people.find(cut.canvas), close() {} }) });
+engine.setSource(cam.canvas, false);
+const small = document.createElement("canvas"); small.width = small.height = 160;
+const ctx = small.getContext("2d"); ctx.imageSmoothingQuality = "high";
+const pictures = {};
+for (const effect of EFFECTS) {
+  pose = open.has(effect.slug) ? { ...base, yaw: 0.35, mouth: 0.9 } : base;
+  cam.render({ ...pose, mouth: 0 }); cut.render({ ...pose, mouth: 0 });
+  await engine.setEffect(effect);
+  let t = performance.now();
+  if (open.has(effect.slug)) cam.render(pose);
+  for (let i = 0; i < (effect.slug === "confetti" ? 14 : 45); i++) engine.step((t += 33));
+  const [x, y, s] = view[effect.slug] ?? [0.5, 0.48, 0.46];
+  const side = s * 960;
+  const image = await createImageBitmap(await new Promise((r) => canvas.toBlob(r, "image/png")));
+  ctx.drawImage(image, x * 720 - side / 2, y * 960 - side / 2, side, side, 0, 0, 160, 160);
+  pictures[effect.slug] = small.toDataURL("image/webp", 0.82);
+  const img = new Image(); img.src = pictures[effect.slug]; document.body.append(img);
+}
+window.pictures = pictures;
+</script>
