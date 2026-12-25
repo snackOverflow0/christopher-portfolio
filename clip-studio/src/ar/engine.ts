@@ -282,10 +282,10 @@ export class ArEngine {
     this.room.update(source);
     compositor.roomLight = this.room.level;
     const strength = 0.35 + this.room.level * 1.1;
-    this.sky.intensity = strength * 0.9;
-    this.sun.intensity = strength * 2;
+    this.sky.intensity = strength * 0.65;
+    this.sun.intensity = strength * 1.55;
     this.sun.color.copy(this.room.color);
-    compositor.items.environmentIntensity = strength * 0.75;
+    compositor.items.environmentIntensity = strength * 0.6;
 
     const quality = this.options.adaptive === false ? LEVELS[0] : this.governor.quality;
     if (effect?.needs?.person && this.people && (!this.hasMask || this.frameCount % quality.personEvery === 0)) {
