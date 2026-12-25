@@ -4,9 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/copy-mediapipe.mjs && vite",
+    "build": "node scripts/copy-mediapipe.mjs && tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
     "test": "vitest run",
     "test:db": "vitest run --dir supabase",
     "test:browser": "node tests/browser/run.mjs"
