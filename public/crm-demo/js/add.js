@@ -5,14 +5,13 @@ import { toast } from './toast.js';
 import { icon } from './icons.js';
 import { openPanel, closePanel, setDirty } from './dialog.js';
 
-const PROVINCES = ['La Union', 'Pangasinan', 'Benguet'];
 const options = (list) => list.map((s) => `<option>${s}</option>`).join('');
 
 export function addForm(done) {
   openPanel(`<form class="sheet" id="new"><div class="closer"><h2 id="ptitle">Add a lead</h2><button class="ico" type="button" data-close aria-label="Close">${icon('close')}</button></div>
     <div class="form"><label>Business name<input id="n-name" autocomplete="off" required></label>
     <div class="pair"><label>Type<select id="n-type">${options(TYPES)}</select></label><label>Priority<select id="n-priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
-    <label>Town<input id="n-town" autocomplete="off"></label><label>Province<select id="n-prov"><option value="">Not listed</option>${options(PROVINCES)}</select></label>
+    <label>Town<input id="n-town" autocomplete="off"></label><label>Province<select id="n-prov"><option value="">Not listed</option>${options(store.provinces())}</select></label>
     <label>Phone<input id="n-phone" type="tel" autocomplete="off"></label><label>Email<input id="n-email" type="email" autocomplete="off"></label></div>
     <label>Facebook or website link<input id="n-link" type="url" placeholder="https://" autocomplete="off"></label><label>Notes<textarea id="n-notes" rows="4"></textarea></label></div>
     <div class="row"><button class="btn go" id="n-go">Add lead</button></div><p class="err" id="n-err" role="alert"></p></form>`);

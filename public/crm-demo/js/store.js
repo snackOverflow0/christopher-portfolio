@@ -9,6 +9,7 @@ const threads = new Map();
 
 export const store = {
   demo: true,
+  provinces: () => ['Benguet', 'La Union', 'Pangasinan'],
   async load() {
     return demoLeads();
   },
