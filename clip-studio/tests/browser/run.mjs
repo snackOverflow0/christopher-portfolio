@@ -13,14 +13,16 @@ const out = join(here, "out");
 mkdirSync(out, { recursive: true });
 const only = process.argv[2];
 
-const server = await createServer({ root: join(here, "../.."), server: { port: 5188, strictPort: true }, logLevel: "error" });
-await server.listen();
-const HOME = "http://localhost:5188";
+// SITE tests a finished website instead of the code in this folder.
+const server = process.env.SITE ? null : await createServer({ root: join(here, "../.."), server: { port: 5188, strictPort: true }, logLevel: "error" });
+await server?.listen();
+const HOME = process.env.SITE ?? "http://localhost:5188";
 const GRAPHICS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 
 const results = [];
 async function test(name, work) {
   if (only && !name.includes(only)) return;
+  if (!server && name.startsWith("tracking:")) return; // needs pages that are not part of the website
   const start = Date.now();
   try {
     await work();
@@ -360,6 +362,6 @@ await test("keyboard: space records and the arrows change the effect", async () 
   await browser.close();
 });
 
-await server.close();
+await server?.close();
 console.log(`\n${results.filter(Boolean).length} of ${results.length} browser tests passed`);
 process.exit(results.every(Boolean) ? 0 : 1);
