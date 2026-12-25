@@ -14,7 +14,7 @@ export default function StackPage() {
       />
       {stackGroups.map((g) => (
         <Section key={g.label} title={g.label} count={g.items.length}>
-          <div className="grid gap-3 pt-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
             {g.items.map(({ label, icon: Icon, color, note }) => (
               <div key={label} className="flex items-center gap-3 rounded-md border border-line p-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-subtle">
@@ -22,7 +22,7 @@ export default function StackPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[15px] font-semibold">{label}</p>
-                  {note && <p className="truncate text-sm text-muted">{note}</p>}
+                  {note && <p className="text-sm text-muted sm:truncate">{note}</p>}
                 </div>
               </div>
             ))}
