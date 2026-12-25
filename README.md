@@ -46,7 +46,7 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 
 - `js/data.js` holds the demo leads. Use `@example.com` addresses only; a test checks this.
 - `js/store.js` is the only file that loads, saves and sends. The private version swaps this file for one that uses Notion and Gmail, so never put real leads or keys here.
-- `js/main.js` starts the page. `wall.js`, `calendar.js` and `mail.js` are its three views.
+- `js/main.js` starts the page. `overview.js`, `people.js`, `pipeline.js`, `inbox.js` and `calendar.js` are its five views.
 - `npm run test:crm` checks the search, filters, CSV export and demo data.
 
 ## Environment variables (Vercel → Settings → Environment Variables)
