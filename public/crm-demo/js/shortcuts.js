@@ -1,11 +1,11 @@
 import { $ } from './state.js';
 
-// "/" jumps to the search box, like on GitHub.
+// "/" opens the leads page with the search ready, like on GitHub.
 export function shortcuts() {
   document.addEventListener('keydown', (e) => {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || $('#panel').open) return;
-    if (e.target.closest('input, textarea, select') || !$('#find')) return;
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || $('#panel').open || e.target.closest('input, textarea, select')) return;
     e.preventDefault();
-    $('#find').focus();
+    if (!$('#find')) location.hash = 'leads';
+    setTimeout(() => $('#find')?.focus(), 60);
   });
 }
