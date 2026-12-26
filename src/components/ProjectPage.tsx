@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -12,11 +12,27 @@ import type { Project, Shot } from "../types";
 // then Overview, Features and Stack.
 
 function Lightbox({ shots, index, onClose, onMove }: { shots: Shot[]; index: number; onClose: () => void; onMove: (i: number) => void }) {
+  const dialog = useRef<HTMLDivElement>(null);
+
+  // Start on the Close button, and go back to the clicked screenshot afterwards.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    dialog.current?.querySelector("button")?.focus();
+    return () => opener?.focus();
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onMove((index + 1) % shots.length);
       if (e.key === "ArrowLeft") onMove((index - 1 + shots.length) % shots.length);
+      if (e.key !== "Tab" || !dialog.current) return;
+      // Keep Tab inside the viewer instead of moving to the page behind it.
+      const buttons = [...dialog.current.querySelectorAll("button")];
+      const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const next = e.shiftKey ? (at <= 0 ? buttons.length - 1 : at - 1) : (at + 1) % buttons.length;
+      e.preventDefault();
+      buttons[next]?.focus();
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -28,7 +44,7 @@ function Lightbox({ shots, index, onClose, onMove }: { shots: Shot[]; index: num
 
   const shot = shots[index];
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={shot.caption} className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div ref={dialog} role="dialog" aria-modal="true" aria-label={shot.caption} className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onClick={onClose}>
       <figure className="relative max-w-6xl" onClick={(e) => e.stopPropagation()}>
         <img src={shot.src} alt={shot.caption} className="max-h-[82vh] w-auto rounded-md border border-white/15 shadow-2xl" />
         <figcaption className="mt-3 text-center text-sm text-white/75">
