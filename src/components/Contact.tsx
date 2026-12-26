@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { Check, Loader2, Send } from "lucide-react";
 import { profile } from "../data/portfolio";
+import { focusField } from "../lib/focusField";
 import { sendMessage } from "../lib/sendMessage";
 
 type Field = "first" | "last" | "email" | "message";
@@ -26,8 +28,10 @@ export default function Contact() {
     if (!values.first.trim()) next.first = "Enter your first name.";
     if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Enter a valid email.";
     if (!values.message.trim()) next.message = "Write a short message.";
-    setErrors(next);
-    if (Object.keys(next).length) return;
+    // Show the messages first, so a screen reader reads the message along with the field.
+    flushSync(() => setErrors(next));
+    const firstWrong = Object.keys(next)[0]; // the checks above run in the order the fields appear
+    if (firstWrong) return focusField(`ct-${firstWrong}`);
 
     const name = `${values.first.trim()} ${values.last.trim()}`.trim();
     setState("sending"); setFailure("");
@@ -49,13 +53,14 @@ export default function Contact() {
   }
 
   const input = "gh-input";
-  const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
+  const err = (f: Field) => errors[f] && <p id={`ct-${f}-error`} className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
+  const invalid = (f: Field) => ({ "aria-invalid": !!errors[f], "aria-describedby": errors[f] ? `ct-${f}-error` : undefined });
 
   return (
       <form onSubmit={submit} noValidate className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <input className={input} placeholder="First name" value={values.first} onChange={set("first")} aria-label="First name" autoFocus />
+            <input className={input} placeholder="First name" value={values.first} onChange={set("first")} aria-label="First name" id="ct-first" {...invalid("first")} autoFocus />
             {err("first")}
           </div>
           <div>
@@ -63,11 +68,11 @@ export default function Contact() {
           </div>
         </div>
         <div>
-          <input className={input} type="email" placeholder="you@email.com" value={values.email} onChange={set("email")} aria-label="Email" />
+          <input className={input} type="email" placeholder="you@email.com" value={values.email} onChange={set("email")} aria-label="Email" id="ct-email" {...invalid("email")} />
           {err("email")}
         </div>
         <div>
-          <textarea className={`${input} min-h-28 resize-y`} placeholder="Tell me about your project" value={values.message} onChange={set("message")} aria-label="Message" />
+          <textarea className={`${input} min-h-28 resize-y`} placeholder="Tell me about your project" value={values.message} onChange={set("message")} aria-label="Message" id="ct-message" {...invalid("message")} />
           {err("message")}
         </div>
         {/* Honeypot: hidden from people, bots fill it in */}

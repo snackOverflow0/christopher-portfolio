@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { ArrowRight, Check, Loader2, MessageSquareText } from "lucide-react";
 import { profile, services } from "../data/portfolio";
+import { focusField } from "../lib/focusField";
 import { sendMessage } from "../lib/sendMessage";
 import DirectContact from "./DirectContact";
 
@@ -49,8 +51,10 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
     if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) next.email = "Enter a valid email.";
     if (!v.help) next.help = "Choose what you need help with.";
     if (v.details.trim().length < 20) next.details = "Add a few more details (at least 20 characters).";
-    setErrors(next);
-    if (Object.keys(next).length) return;
+    // Show the messages first, so a screen reader reads the message along with the field.
+    flushSync(() => setErrors(next));
+    const firstWrong = Object.keys(next)[0]; // the checks above run in the order the fields appear
+    if (firstWrong) return focusField(`iq-${firstWrong}`);
 
     const lines = [`Name: ${v.name.trim()}`, `Email: ${v.email.trim()}`];
     if (v.company.trim()) lines.push(`Company / organization: ${v.company.trim()}`);
@@ -66,7 +70,8 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
 
   const label = "mb-1.5 flex h-5 items-center text-xs font-semibold uppercase tracking-wide text-muted";
   const req = <span className="ml-1 text-[#d1242f] dark:text-[#f85149]">*</span>;
-  const err = (f: Field) => errors[f] && <p className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
+  const err = (f: Field) => errors[f] && <p id={`iq-${f}-error`} className="mt-1 text-xs text-[#d1242f] dark:text-[#f85149]">{errors[f]}</p>;
+  const invalid = (f: Field) => ({ "aria-invalid": !!errors[f], "aria-describedby": errors[f] ? `iq-${f}-error` : undefined });
   const select = "gh-input appearance-none bg-[length:16px] bg-[right_10px_center] bg-no-repeat pr-9 invalid:text-muted";
   const chevron = {
     backgroundImage:
@@ -89,12 +94,12 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
       <form onSubmit={submit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="iq-name" className={label}>Name{req}</label>
-          <input id="iq-name" className="gh-input" placeholder="Your name" autoComplete="name" value={v.name} onChange={set("name")} aria-invalid={!!errors.name} />
+          <input id="iq-name" className="gh-input" placeholder="Your name" autoComplete="name" value={v.name} onChange={set("name")} {...invalid("name")} />
           {err("name")}
         </div>
         <div>
           <label htmlFor="iq-email" className={label}>Email{req}</label>
-          <input id="iq-email" type="email" className="gh-input" placeholder="you@company.com" autoComplete="email" value={v.email} onChange={set("email")} aria-invalid={!!errors.email} />
+          <input id="iq-email" type="email" className="gh-input" placeholder="you@company.com" autoComplete="email" value={v.email} onChange={set("email")} {...invalid("email")} />
           {err("email")}
         </div>
         <div>
@@ -103,7 +108,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
         </div>
         <div>
           <label htmlFor="iq-help" className={label}>What can I help with?{req}</label>
-          <select id="iq-help" required className={select} style={chevron} value={v.help} onChange={set("help")} aria-invalid={!!errors.help}>
+          <select id="iq-help" required className={select} style={chevron} value={v.help} onChange={set("help")} {...invalid("help")}>
             <option value="" disabled>Select one</option>
             {HELP.map((h) => <option key={h} value={h}>{h}</option>)}
           </select>
@@ -144,7 +149,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
             placeholder="What do you need, who is it for, and what would a good result look like?"
             value={v.details}
             onChange={set("details")}
-            aria-invalid={!!errors.details}
+            {...invalid("details")}
           />
           {err("details")}
           <p className="mt-1.5 text-xs text-muted">Please don't include passwords, API keys or other sensitive information.</p>
