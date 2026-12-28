@@ -52,6 +52,9 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 - `js/main.js` starts the page. `overview.js`, `people.js`, `pipeline.js`, `inbox.js` and `calendar.js` are its five views.
 - `npm run test:crm` checks the search, filters, CSV export and demo data.
 
+## Chat answers
+`npm run test:chat` checks the built-in replies in `src/components/chat/answers.ts`, which the chat uses when the AI is unavailable.
+
 ## Environment variables (Vercel → Settings → Environment Variables)
 | Name | Needed for | Notes |
 |---|---|---|
