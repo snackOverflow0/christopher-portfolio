@@ -60,15 +60,15 @@ export default function Contact() {
       <form onSubmit={submit} noValidate className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <input className={input} placeholder="First name" value={values.first} onChange={set("first")} aria-label="First name" id="ct-first" {...invalid("first")} autoFocus />
+            <input className={input} placeholder="First name" value={values.first} onChange={set("first")} aria-label="First name" autoComplete="given-name" id="ct-first" {...invalid("first")} autoFocus />
             {err("first")}
           </div>
           <div>
-            <input className={input} placeholder="Last name" value={values.last} onChange={set("last")} aria-label="Last name" />
+            <input className={input} placeholder="Last name" value={values.last} onChange={set("last")} aria-label="Last name" autoComplete="family-name" />
           </div>
         </div>
         <div>
-          <input className={input} type="email" placeholder="you@email.com" value={values.email} onChange={set("email")} aria-label="Email" id="ct-email" {...invalid("email")} />
+          <input className={input} type="email" placeholder="you@email.com" value={values.email} onChange={set("email")} aria-label="Email" autoComplete="email" id="ct-email" {...invalid("email")} />
           {err("email")}
         </div>
         <div>
