@@ -17,6 +17,8 @@ The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with 
 - **Colors and theme tokens:** `src/index.css` (GitHub light and dark variables at the top)
 - **Light/dark switch:** `src/hooks/useTheme.ts` (Auto follows the visitor's system setting)
 - **Page order on the home page and inner pages:** `src/App.tsx`
+- **Two audiences:** the home page is for business owners (`profile.pitch`); `/hire` is for employers (`profile.employerIntro`, `src/components/HirePage.tsx`).
+- **Case studies:** `caseStudy` on a client project in `portfolio.ts` (problem, built, result).
 - **Sidebar links:** `src/components/Sidebar.tsx`
 - **A section's layout:** `src/components/<SectionName>.tsx`
 - **Images:** put them in `public/images/` (or `public/projects/<slug>/` for screenshots) as **.webp** and reference them as `/images/your-file.webp`. Keep screenshots ≤ 1600 px wide.

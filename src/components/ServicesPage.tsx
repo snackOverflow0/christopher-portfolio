@@ -2,7 +2,8 @@ import { useState } from "react";
 import { AppWindow, ArrowRight, Check, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Section from "./Section";
-import { services, localUses, serviceProcess, projects, profile } from "../data/portfolio";
+import Process from "./Process";
+import { services, localUses, projects, profile } from "../data/portfolio";
 import type { Service } from "../types";
 import { linkTo } from "../router";
 import InquiryForm from "./InquiryForm";
@@ -89,19 +90,7 @@ export default function ServicesPage() {
         </dl>
       </Section>
 
-      <Section title="How I work">
-        <ol className="pt-1">
-          {serviceProcess.map((step, i) => (
-            <li key={step.title} className="flex gap-4 border-b border-line py-3.5 last:border-0">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full border border-line font-mono text-xs text-muted">{i + 1}</span>
-              <div>
-                <p className="text-[15px] font-semibold">{step.title}</p>
-                <p className="text-sm text-muted">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <Process />
 
       <InquiryForm key={help.n} initialHelp={help.value} />
     </div>
