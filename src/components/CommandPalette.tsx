@@ -75,7 +75,8 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
       { id: "theme-dark", group: "Theme", label: "Dark", icon: Moon, run: () => onMode("dark") },
     ];
     if (profile.resumeUrl && profile.resumeUrl !== "#") {
-      list.splice(9, 0, { id: "resume", group: "Actions", label: "Open resume", icon: FileText, run: () => window.open(profile.resumeUrl, "_blank", "noreferrer") });
+      // First under "Actions", so the "Go to" and "Actions" groups each stay in one piece.
+      list.splice(list.findIndex((a) => a.group === "Actions"), 0, { id: "resume", group: "Actions", label: "Open resume", icon: FileText, run: () => window.open(profile.resumeUrl, "_blank", "noreferrer") });
     }
     return list;
   }, [onMode]);
