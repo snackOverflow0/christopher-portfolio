@@ -29,3 +29,9 @@ test("technology and plural words are understood", () => {
   assert.match(builtInAnswer("Which technologies does he use?"), /main stack/);
   assert.match(builtInAnswer("Any APIs?"), /backend APIs/);
 });
+
+test("clients' common questions get their own answer", () => {
+  assert.match(builtInAnswer("How much will it cost?"), /written scope with an estimate/);
+  assert.match(builtInAnswer("What happens after launch?"), /available for fixes/);
+  assert.match(builtInAnswer("Will the website be mine?"), /hands over the code/);
+});

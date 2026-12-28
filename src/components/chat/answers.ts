@@ -34,7 +34,17 @@ export function builtInAnswer(raw: string): string {
   if (has(q, ["my business", "service", "tidewright"])) {
     return `Under the name **${profile.business.name}**, Christopher builds:\n\n${services.map((s) => `- **${s.title}:** ${s.summary}`).join("\n")}\n\nSee the [Services page](/services), or email him at ${email}.`;
   }
-  if (has(q, ["hire", "hired", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
+  // The same promises as "Common questions" on the Services page.
+  if (has(q, ["rate", "price", "pricing", "cost", "quote", "budget", "how much"])) {
+    return `It depends on what you need, so Christopher doesn't quote before talking with you. After the first call you get a short written scope with an estimate and milestones. You can pick a budget range in the form on the [Services page](/services), or email him at ${email}.`;
+  }
+  if (has(q, ["after launch", "after the launch", "maintain", "maintenance"])) {
+    return `He stays available for fixes after launch, and you keep dealing directly with him. The [Services page](/services) has more common questions.`;
+  }
+  if (has(q, ["be mine", "own the", "source code", "hand over"])) {
+    return `Yes, the website is yours. Christopher deploys it, then hands over the code and the documentation. The [Services page](/services) has more common questions.`;
+  }
+  if (has(q, ["hire", "hired", "hiring", "freelance", "available", "availability", "work with", "job", "opportunit"])) {
     return `Christopher takes on website and system projects under the name ${profile.business.name}, and is also open to developer roles ([page for employers](/hire)). See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
   if (has(q, ["contact", "email", "reach", "message", "messenger", "facebook", "phone", "number", "call", "talk", "linkedin"])) {
