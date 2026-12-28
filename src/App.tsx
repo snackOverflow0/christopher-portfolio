@@ -37,7 +37,7 @@ export default function App() {
   useSeo(path);
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
   const page = path.replace(/\/$/, "") || "/";
-  // Inner pages, like Marwie's sidebar tabs. Add a route here and in vercel.json.
+  // Inner pages, like Marwie's sidebar tabs. Add a route here and in src/lib/seo.ts.
   const pages: Record<string, ComponentType> = {
     "/about": AboutPage,
     "/backend": BackendPage,

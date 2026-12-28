@@ -23,6 +23,7 @@ import type {
   Project,
   Tech,
 } from "../types";
+import { SITE } from "../lib/site";
 
 import {
   FaGithub,
@@ -441,7 +442,7 @@ export const projects: Project[] = [
     role: "Tidewright",
     kind: "personal",
     client: "Personal project",
-    liveUrl: "https://christopher-portfolio-nine.vercel.app/crm-demo/",
+    liveUrl: `${SITE}/crm-demo/`,
     repoUrl: "https://github.com/snackOverflow0/christopher-portfolio/tree/main/public/crm-demo",
     image: "/projects/tidewright-crm/overview.webp",
     shots: [

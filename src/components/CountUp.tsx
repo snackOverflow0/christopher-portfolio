@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 // Counts up to the number inside `value` (e.g. "4+ yrs") the first time it scrolls into view.
+// The HTML written at build time holds the final number, so search engines never read "0".
 export default function CountUp({ value, duration = 1400 }: { value: string; duration?: number }) {
   const match = value.match(/^(\d+)(.*)$/);
   const target = match ? parseInt(match[1], 10) : 0;
   const suffix = match ? match[2] : "";
-  const [n, setN] = useState(match ? 0 : target);
+  const [n, setN] = useState(match && "IntersectionObserver" in window ? 0 : target);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
