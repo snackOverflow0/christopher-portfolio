@@ -85,6 +85,16 @@ export const profile: Profile = {
   specialty: "React, TypeScript & Backend Engineering",
   business: { name: "Tidewright", tagline: "Websites and systems, built to last." },
 
+  // Top of the home page, for business owners.
+  pitch: {
+    title: "Websites and online systems for small businesses",
+    text: "Get a website that turns visitors into inquiries, or one system that replaces your spreadsheets. You deal directly with me from the first call to launch.",
+  },
+
+  // Top of the /hire page, for employers.
+  employerIntro:
+    "I'm a full-stack developer and BS Information Technology student. I build with React, TypeScript, Node.js and PostgreSQL, and my client work includes the management system a US travel agency runs on.",
+
   intro:
     "I build websites and online systems for small businesses, using",
 
@@ -264,6 +274,14 @@ export const featured: FeaturedItem[] = [
     gradient: "from-blue-950 to-slate-950",
   },
   {
+    tag: "Client Project · Web Development",
+    title: "Planning Our Cruise",
+    subtitle: "Website for a US travel agency",
+    href: "/projects/planning-our-cruise",
+    image: "/images/planningourcruise.webp",
+    gradient: "from-sky-600 to-blue-900",
+  },
+  {
     tag: "Startup pitch · Philippine Startup Challenge XI",
     title: "Padaan: The Road There",
     subtitle: "Commute guide for Region I by jeepney, tricycle, bus and boat",
@@ -278,14 +296,6 @@ export const featured: FeaturedItem[] = [
     href: "/projects/streamflix",
     image: "/projects/streamflix/home.webp",
     gradient: "from-rose-700 to-red-950",
-  },
-  {
-    tag: "Client Project · Web Development",
-    title: "Planning Our Cruise",
-    subtitle: "Website for a US travel agency",
-    href: "/projects/planning-our-cruise",
-    image: "/images/planningourcruise.webp",
-    gradient: "from-sky-600 to-blue-900",
   },
   {
     tag: "Frontend Development",
@@ -315,10 +325,14 @@ export const projects: Project[] = [
     image: "/images/lti-travel-agency-system.webp",
     shots: [],
     note: "Internal system, so screenshots are not shown to protect client data.",
+    caseStudy: {
+      problem: "Luxury Travel Institute needed its client profiles, trips, bookings, commissions and client email in one place, without losing the features the team relied on in its previous platform.",
+      built: "A custom management system where advisors and owners run their whole workflow. It reads cruise line statements, creates the contacts and bookings from them, and schedules the client emails.",
+      result: "The agency runs on it. I keep improving it release by release, and each release is checked on a separate test copy before the owners deploy it.",
+    },
     overview: [
-      "A custom management system built for Luxury Travel Institute, a US travel agency. Advisors and owners run their whole workflow in one place: client profiles, trips and itineraries, bookings, commissions and payouts, and client email.",
-      "I build and ship it release by release, matching the features the team relied on in their previous platform while keeping the agency's own design, with US time zones throughout.",
-      "Every release is tested on a separate test copy with test data only, never the live system: automated checks cover the statement reader, money math, roles and every screen at phone, tablet and desktop widths before the owners deploy it.",
+      "The system keeps the agency's own design and uses US time zones throughout.",
+      "Automated checks cover the statement reader, money math, roles and every screen at phone, tablet and desktop widths. They use test data only, never the live system.",
     ],
     features: [
       "CRM with client profiles, contacts and trip history.",
@@ -354,9 +368,13 @@ export const projects: Project[] = [
       { src: "/projects/lti-website/voyage.webp", caption: "Voyage page" },
       { src: "/projects/lti-website/careers.webp", caption: "Careers and Travel MBA" },
     ],
+    caseStudy: {
+      problem: "Luxury Travel Institute had an old site builder page and wanted a look that stands out among travel agencies.",
+      built: "A full redesign with a full-screen river video, a voyage search by river, month and kind of cruise, and an AI assistant that answers questions on every page.",
+      result: "Inquiries land in the agency's management system as leads, and only verified clients can leave reviews.",
+    },
     overview: [
-      "A full redesign of Luxury Travel Institute's public website, replacing their old site builder page. The agency wanted a navy look that stands out among travel agencies, so the layout takes cues from luxury cruise lines: a full-screen river video, a frosted voyage search and photo-led pages.",
-      "Travelers search voyages by river, month and kind of cruise, then send an inquiry that lands in the agency's management system as a lead. Only verified clients can review, through one-time signed links from their advisor, and an AI assistant answers questions on every page.",
+      "The navy layout takes cues from luxury cruise lines, with a frosted voyage search and photo-led pages. Clients review through one-time signed links from their advisor.",
     ],
     features: [
       "Voyage search by region, month and type that works without JavaScript, with the month carried into the inquiry.",
@@ -383,10 +401,13 @@ export const projects: Project[] = [
       { src: "/projects/planning-our-cruise/cruise-search.webp", caption: "Cruise finder" },
       { src: "/projects/planning-our-cruise/destinations.webp", caption: "Popular destinations" },
     ],
+    caseStudy: {
+      problem: "Planning Our Cruise needed a website where travelers can find a voyage and reach an advisor quickly.",
+      built: "A site with a cruise finder, popular itineraries and itinerary videos, connected to the agency's management system. Later I compressed its images and ran a technical SEO pass on the live site.",
+      result: "Page weight dropped from 11.2 MB to 5.3 MB, the homepage is indexed by Google, and inquiries reach the agency's system so advisors can follow up quickly.",
+    },
     overview: [
-      "The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.",
-      "Inquiries from the site flow into the agency's management system so advisors can follow up quickly.",
-      "Later I ran a technical SEO pass on the live build and connected it to Google Search Console and to the agency's back office, so the team can see who visits without any cookies.",
+      "The site is connected to Google Search Console and to the agency's back office, so the team can see how many people visit without using cookies.",
     ],
     features: [
       "Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search.",
@@ -421,9 +442,13 @@ export const projects: Project[] = [
       { src: "/projects/lti-review-platform/admin-moderation.webp", caption: "Moderation queue" },
     ],
     note: "UI data is mocked.",
+    caseStudy: {
+      problem: "Luxury Travel Institute wanted clients to share their trips, without letting just anyone post a review.",
+      built: "A review site rebuilt from the ground up, with public pages for reviews, destinations and advisors, a client flow from invite code to published review, and an admin console.",
+      result: "Anyone can read reviews, but only verified clients can write them, and the team approves each one first. The public version shows sample data.",
+    },
     overview: [
-      "A review platform where Luxury Travel Institute's clients share their trips. Anyone can read reviews, but only verified clients can write them, and the LTI team approves each one before it goes live.",
-      "I rebuilt it from the ground up in a deep navy and gold design: public pages for reviews, destinations and advisors, a client flow from invite code to published review, and an admin console. Every rule is enforced in Postgres with row-level security, not just in the interface.",
+      "The design is deep navy and gold. Every rule is enforced in Postgres with row-level security, not just in the interface.",
     ],
     features: [
       "Clients verify once with an invite code from their advisor; the database blocks anyone else from posting.",

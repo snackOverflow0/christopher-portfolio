@@ -55,33 +55,40 @@ About: I build websites and online systems for small businesses, using React, Ty
 ## Projects (each has a page on this site at /projects/<slug>)
 ### LTI Travel Agency Management System [client project] — /projects/lti-travel-agency-system
 Back-office platform that runs a US travel agency's clients, bookings and money. For: Luxury Travel Institute (US travel agency).
-A custom management system built for Luxury Travel Institute, a US travel agency. Advisors and owners run their whole workflow in one place: client profiles, trips and itineraries, bookings, commissions and payouts, and client email.
-I build and ship it release by release, matching the features the team relied on in their previous platform while keeping the agency's own design, with US time zones throughout.
-Every release is tested on a separate test copy with test data only, never the live system: automated checks cover the statement reader, money math, roles and every screen at phone, tablet and desktop widths before the owners deploy it.
+Problem: Luxury Travel Institute needed its client profiles, trips, bookings, commissions and client email in one place, without losing the features the team relied on in its previous platform.
+What he built: A custom management system where advisors and owners run their whole workflow. It reads cruise line statements, creates the contacts and bookings from them, and schedules the client emails.
+Result: The agency runs on it. I keep improving it release by release, and each release is checked on a separate test copy before the owners deploy it.
+The system keeps the agency's own design and uses US time zones throughout.
+Automated checks cover the statement reader, money math, roles and every screen at phone, tablet and desktop widths. They use test data only, never the live system.
 Features: CRM with client profiles, contacts and trip history. Itinerary builder and a photo library migrated from the old platform. Bookings with per-booking commissions, advisor payouts and financial statements. Cruise line statement import that creates contacts and bookings and schedules client emails automatically. Email tab with transactional email through Brevo and website inquiries routed into contacts. Softphone button for the team's Phone.com accounts and staff accounts managed by the owners. Client invoices and payments with discounts, partial payments and reversals, in whole cents so totals never drift. Role-based access: commission and payout amounts are only shown to finance roles. Duplicate-booking protection, and cancelled bookings reverse their commission automatically. Data check page that finds duplicate bookings, trips holding another client's booking and commission that does not match, with owner-only one-click repairs and an audit trail. Scheduled email sender run by a cron job, which holds mail until email is set up and alerts the dashboard when a send fails. Daily task summary emails to staff at 7 AM agency time, with a switch to turn them off. Responsive layout with a mobile menu, tested on phones, tablets and desktop.
 
 ### Luxury Travel Institute Website [client project] — /projects/lti-website
 Public website for a US travel agency, with voyage search, verified-client reviews and an AI chat assistant. For: Luxury Travel Institute (US travel agency).
 Live: https://lti-website.onrender.com
-A full redesign of Luxury Travel Institute's public website, replacing their old site builder page. The agency wanted a navy look that stands out among travel agencies, so the layout takes cues from luxury cruise lines: a full-screen river video, a frosted voyage search and photo-led pages.
-Travelers search voyages by river, month and kind of cruise, then send an inquiry that lands in the agency's management system as a lead. Only verified clients can review, through one-time signed links from their advisor, and an AI assistant answers questions on every page.
+Problem: Luxury Travel Institute had an old site builder page and wanted a look that stands out among travel agencies.
+What he built: A full redesign with a full-screen river video, a voyage search by river, month and kind of cruise, and an AI assistant that answers questions on every page.
+Result: Inquiries land in the agency's management system as leads, and only verified clients can leave reviews.
+The navy layout takes cues from luxury cruise lines, with a frosted voyage search and photo-led pages. Clients review through one-time signed links from their advisor.
 Features: Voyage search by region, month and type that works without JavaScript, with the month carried into the inquiry. Inquiry form routed to the advisor inbox, which the agency's back office turns into lead contacts. Verified-client reviews: HMAC-signed one-time invite links, owner moderation and an admin page. AI chat assistant (Claude) grounded in the site's own content, with built-in fallback answers when AI is unavailable. Modern browser features: cross-page view transitions, prerendering, scroll-state sticky header and popover menu. Server-rendered Node.js with small React islands, deployed on Render.
 
 ### Planning Our Cruise [client project] — /projects/planning-our-cruise
 Cruise planning website for a US travel agency, helping travelers find a voyage and talk to an advisor. For: Planning Our Cruise (US travel agency).
 Live: https://www.planningourcruise.com
 Code: https://github.com/snackOverflow0/planningourcruise
-The website of Planning Our Cruise, a US travel agency. Travelers browse cruise types, popular itineraries and itinerary videos, then reach an advisor in one tap.
-Inquiries from the site flow into the agency's management system so advisors can follow up quickly.
-Later I ran a technical SEO pass on the live build and connected it to Google Search Console and to the agency's back office, so the team can see who visits without any cookies.
+Problem: Planning Our Cruise needed a website where travelers can find a voyage and reach an advisor quickly.
+What he built: A site with a cruise finder, popular itineraries and itinerary videos, connected to the agency's management system. Later I compressed its images and ran a technical SEO pass on the live site.
+Result: Page weight dropped from 11.2 MB to 5.3 MB, the homepage is indexed by Google, and inquiries reach the agency's system so advisors can follow up quickly.
+The site is connected to Google Search Console and to the agency's back office, so the team can see how many people visit without using cookies.
 Features: Hero slider and a cruise finder by type, departure and duration that opens the matching cruise line search. Destination carousel with featured river, ocean and expedition itineraries. Cruise types, itinerary videos and an Our Team page. Contact and consultation flow connected to the agency's CRM. Responsive layout tuned for phones and tablets. Technical SEO: a prerendered homepage for crawlers, TravelAgency and WebSite structured data, Open Graph tags and a single www address with 301 redirects. Images recompressed under the same names, cutting the page weight from 11.2 MB to 5.3 MB, plus browser caching and compression. Verified in Google Search Console with a submitted sitemap; the homepage is indexed. Cookie-free visitor analytics that respects Do Not Track, reported inside the agency's back office (traveladvisor.pro).
 
 ### LTI Review Platform [client project] — /projects/lti-review-platform
 Verified client reviews with moderation, advisor ratings and an admin console. For: Luxury Travel Institute (US travel agency).
 Live: https://lti-review-platform.onrender.com
 Code: https://github.com/snackOverflow0/lti-review-platform
-A review platform where Luxury Travel Institute's clients share their trips. Anyone can read reviews, but only verified clients can write them, and the LTI team approves each one before it goes live.
-I rebuilt it from the ground up in a deep navy and gold design: public pages for reviews, destinations and advisors, a client flow from invite code to published review, and an admin console. Every rule is enforced in Postgres with row-level security, not just in the interface.
+Problem: Luxury Travel Institute wanted clients to share their trips, without letting just anyone post a review.
+What he built: A review site rebuilt from the ground up, with public pages for reviews, destinations and advisors, a client flow from invite code to published review, and an admin console.
+Result: Anyone can read reviews, but only verified clients can write them, and the team approves each one first. The public version shows sample data.
+The design is deep navy and gold. Every rule is enforced in Postgres with row-level security, not just in the interface.
 Features: Clients verify once with an invite code from their advisor; the database blocks anyone else from posting. 4-step review wizard with planning, service and value ratings, draft saving and a live preview. Reviews page with search, filters in the URL, a clickable rating breakdown, helpful votes and pagination. Destination and advisor pages, each with their own ratings and reviews. Admin console: moderation queue, send back with a reason, featuring, public replies, client verification, invite codes and an activity log. Supabase schema with triggers, admin functions and public views, tested end to end on Postgres.
 
 ### Tidewright CRM [personal project] — /projects/tidewright-crm
@@ -154,7 +161,7 @@ For local businesses: Resorts and guest houses: Rooms, rates and photos in one p
 Process: 1. Discovery call — We talk through the problem, who will use it and what success looks like. 2. Plan and estimate — You get a short written scope with milestones, so there are no surprises. 3. Build in the open — Regular previews on a live link and quick updates in your preferred channel. 4. Launch and support — I deploy, hand over the code and docs, and stay available for fixes.
 
 ## Site pages
-- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /resources learning resources, /about more about him
+- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /hire for employers (experience, resume, code), /resources learning resources, /about more about him
 
 ## Education
 - Bachelor of Science in Information Technology — Don Mariano Marcos Memorial State University, Mid La Union Campus (2022 - 2027)

@@ -27,6 +27,11 @@ export const pages: PageMeta[] = [
     description: "Client websites and systems for US travel agencies, plus personal and team projects, with screenshots, features and the tools behind each one.",
   },
   {
+    path: "/hire",
+    title: `Hire a full-stack developer in La Union | ${profile.name}`,
+    description: "Experience, projects, tech stack and resume of Christopher Castelo, a full-stack developer in La Union, Philippines, open to developer roles.",
+  },
+  {
     path: "/about",
     title: `More about me | ${by}`,
     description: "About Christopher Castelo, a full-stack developer and BS Information Technology student in La Union, Philippines.",

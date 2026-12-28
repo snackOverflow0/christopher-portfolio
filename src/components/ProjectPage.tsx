@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -9,7 +9,7 @@ import type { Project, Shot } from "../types";
 
 // A project's own page, laid out like Marwie Ang's project pages:
 // back link, title and one-line summary, client row with Visit, screenshot gallery,
-// then Overview, Features and Stack.
+// then Overview, Features and Stack. Client projects open with a short case study.
 
 function Lightbox({ shots, index, onClose, onMove }: { shots: Shot[]; index: number; onClose: () => void; onMove: (i: number) => void }) {
   const dialog = useRef<HTMLDivElement>(null);
@@ -96,7 +96,7 @@ function NotFound() {
   return (
     <section className="glass rounded-md p-8 text-center">
       <h1 className="text-xl font-semibold">Project not found</h1>
-      <a href="/#projects" onClick={linkTo("/")} className="mt-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
+      <a href="/projects" onClick={linkTo("/projects")} className="mt-4 inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" /> All projects
       </a>
     </section>
@@ -108,16 +108,12 @@ export default function ProjectPage({ slug }: { slug: string }) {
   const project = projects[index];
 
   if (!project) return <NotFound />;
+  const study = project.caseStudy;
   const next = projects[(index + 1) % projects.length];
-
-  const back = (e: MouseEvent<HTMLAnchorElement>) => {
-    linkTo("/")(e);
-    window.setTimeout(() => document.getElementById("projects")?.scrollIntoView({ block: "start" }), 60);
-  };
 
   return (
     <article>
-      <a href="/#projects" onClick={back} className="link inline-flex items-center gap-1.5 text-sm">
+      <a href="/projects" onClick={linkTo("/projects")} className="link inline-flex items-center gap-1.5 text-sm">
         <ArrowLeft className="size-4" /> All projects
       </a>
 
@@ -151,13 +147,24 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
       <div className="glass overflow-hidden rounded-md">
         <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 text-sm font-semibold">
-          <BookOpen className="size-4 text-muted" /> README
+          <BookOpen className="size-4 text-muted" /> {study ? "Case study" : "README"}
         </div>
         <div className="p-4 sm:p-6">
+      {study && (
+        <dl className="mb-8 space-y-5">
+          {[["The problem", study.problem], ["What I built", study.built], ["The result", study.result]].map(([label, text]) => (
+            <div key={label}>
+              <dt className="text-lg font-semibold">{label}</dt>
+              <dd className="mt-1 text-base leading-relaxed">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       <Gallery project={project} />
 
       <section className="mt-8">
-        <h2 className="border-b border-line pb-2 text-xl font-semibold">Overview</h2>
+        <h2 className="border-b border-line pb-2 text-xl font-semibold">{study ? "More about it" : "Overview"}</h2>
         <div className="mt-3 space-y-3 text-base leading-relaxed">
           {project.overview.map((t) => <p key={t}>{t}</p>)}
         </div>

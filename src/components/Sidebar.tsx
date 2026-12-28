@@ -1,6 +1,5 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import {
-  Activity,
   BookMarked,
   Briefcase,
   BriefcaseBusiness,
@@ -26,24 +25,23 @@ import { profile, projects, involvement, backendProjects, stackGroups, resources
 import type { Theme, ThemeMode } from "../hooks/useTheme";
 import { openPalette } from "./CommandPalette";
 import { openContact } from "./ContactModal";
-import { goToSection, linkTo, usePath } from "../router";
+import { linkTo, usePath } from "../router";
 
 // Marwie Ang's floating sidebar, in GitHub's colors: name and collapse button, Contact,
-// home sections and the Backend and Community pages, an "Explore" and a "Portfolio" group, a box at the bottom (his "Poke"
+// Services, the employers page, Backend and Community, an "Explore" and a "Portfolio" group, a box at the bottom (his "Poke"
 // box, here the AI assistant), then local time, theme, email and LinkedIn.
 
 interface NavItem { label: string; href: string; icon: LucideIcon; count?: number; external?: boolean }
 
 const main: NavItem[] = [
   { label: "Services", href: "/services", icon: BriefcaseBusiness },
-  { label: "Experience", href: "#experience", icon: Briefcase },
+  { label: "For employers", href: "/hire", icon: Briefcase },
   { label: "Backend", href: "/backend", icon: Server, count: backendProjects.length },
   { label: "Community", href: "/community", icon: Users, count: involvement.length },
 ];
 
 const explore: NavItem[] = [
   { label: "Resources", href: "/resources", icon: BookMarked, count: resources.reduce((n, g) => n + g.items.length, 0) },
-  { label: "GitHub", href: "#github", icon: Activity },
   ...(profile.resumeUrl && profile.resumeUrl !== "#"
     ? [{ label: "Resume", href: profile.resumeUrl, icon: FileText, external: true }]
     : []),
@@ -57,26 +55,6 @@ const portfolio: NavItem[] = [
 
 const NEXT: Record<ThemeMode, ThemeMode> = { auto: "light", light: "dark", dark: "auto" };
 const THEME_LABEL: Record<ThemeMode, string> = { auto: "Theme: system", light: "Theme: light", dark: "Theme: dark" };
-
-function useActiveSection(ids: string[], enabled: boolean) {
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    if (!enabled) return;
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-20% 0px -60% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [ids, enabled]);
-  return active;
-}
-
-const sectionIds = [...main, ...explore].filter((i) => i.href.startsWith("#")).map((i) => i.href.slice(1));
 
 function GMT8() {
   const [now, setNow] = useState(() => new Date());
@@ -99,7 +77,6 @@ interface Props {
 export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: Props) {
   const [open, setOpen] = useState(false);
   const path = usePath();
-  const active = useActiveSection(sectionIds, path === "/");
   const linkedIn = profile.socials.find((s) => s.label === "LinkedIn" && s.href !== "#");
 
   useEffect(() => {
@@ -112,16 +89,14 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
 
   const item = (n: NavItem) => {
     const Icon = n.icon;
-    const isActive = n.href.startsWith("#") ? n.href === `#${active}` && path === "/" : n.href === path;
+    const isActive = n.href === path;
     const props = n.external
       ? { target: "_blank", rel: "noreferrer", onClick: close }
-      : n.href.startsWith("#")
-        ? { onClick: (e: MouseEvent) => { e.preventDefault(); close(); goToSection(n.href); } }
-        : { onClick: (e: MouseEvent<HTMLAnchorElement>) => { close(); linkTo(n.href)(e); } };
+      : { onClick: (e: MouseEvent<HTMLAnchorElement>) => { close(); linkTo(n.href)(e); } };
     return (
       <a
         key={n.label}
-        href={n.href.startsWith("#") ? "/" + n.href : n.href}
+        href={n.href}
         {...props}
         aria-current={isActive ? "page" : undefined}
         className={`relative flex items-center gap-3 rounded-md px-3 py-1.5 text-sm transition-colors ${

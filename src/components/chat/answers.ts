@@ -33,7 +33,7 @@ export function builtInAnswer(raw: string): string {
     return `Under the name **${profile.business.name}**, Christopher builds:\n\n${services.map((s) => `- **${s.title}:** ${s.summary}`).join("\n")}\n\nSee the [Services page](/services), or email him at ${email}.`;
   }
   if (has(q, ["hire", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
-    return `Christopher takes on website and system projects under the name ${profile.business.name}, and is also open to developer roles. See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
+    return `Christopher takes on website and system projects under the name ${profile.business.name}, and is also open to developer roles ([page for employers](/hire)). See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
   if (has(q, ["contact", "email", "reach", "message", "messenger", "facebook", "phone", "number", "call", "talk", "linkedin"])) {
     return `You can email Christopher at ${email}, or reach him on ${direct}. He is also on [LinkedIn](${linkedIn}) and [GitHub](https://github.com/${profile.githubUser}).`;

@@ -36,6 +36,7 @@ for (const pr of d.projects) {
   L.push(`${pr.summary}. For: ${pr.client} (${pr.role}).`);
   if (pr.liveUrl) L.push(`Live: ${pr.liveUrl}`);
   if (pr.repoUrl) L.push(`Code: ${pr.repoUrl}`);
+  if (pr.caseStudy) L.push(`Problem: ${pr.caseStudy.problem}`, `What he built: ${pr.caseStudy.built}`, `Result: ${pr.caseStudy.result}`);
   L.push(...pr.overview.map((o) => o));
   L.push("Features: " + pr.features.join(" "));
   L.push("");
@@ -48,7 +49,7 @@ L.push("", "## Services (freelance) — page: /services");
 for (const sv of d.services) L.push(`- ${sv.title}: ${sv.summary} Includes: ${sv.includes.join("; ")}.`);
 L.push("For local businesses: " + d.localUses.map((u) => `${u.title}: ${u.text}`).join(" "));
 L.push("Process: " + d.serviceProcess.map((st, i) => `${i + 1}. ${st.title} — ${st.text}`).join(" "));
-L.push("", "## Site pages", "- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /resources learning resources, /about more about him");
+L.push("", "## Site pages", "- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /hire for employers (experience, resume, code), /resources learning resources, /about more about him");
 L.push("", "## Education");
 for (const e of d.education) if (e.title) L.push(`- ${e.title} — ${e.org}${e.place ? `, ${e.place}` : ""} (${e.date})`);
 L.push("", "## Community and involvement");

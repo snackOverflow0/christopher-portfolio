@@ -8,28 +8,26 @@ import ContactModal from "./components/ContactModal";
 import AboutPage from "./components/AboutPage";
 import Hero from "./components/Hero";
 import HomeServices from "./components/HomeServices";
-import Experience from "./components/Experience";
 import CommunityPage from "./components/Involvement";
 import FeaturedWork from "./components/FeaturedWork";
 import Projects from "./components/Projects";
 import BackendPage from "./components/Backend";
-import MoreWork from "./components/MoreWork";
 import StackPage from "./components/StackPage";
 import ProjectsPage from "./components/ProjectsPage";
 import ServicesPage from "./components/ServicesPage";
 import ResourcesPage from "./components/ResourcesPage";
-import Technologies from "./components/Technologies";
-import GitHubActivity from "./components/GitHubActivity";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
 import ChatWidget from "./components/chat/ChatWidget";
 import ProjectPage from "./components/ProjectPage";
+import HirePage from "./components/HirePage";
+import Process from "./components/Process";
 import NotFoundPage from "./components/NotFoundPage";
 import { useEffect, useState, type ComponentType } from "react";
 import { goToSection, usePath } from "./router";
 
 // Marwie Ang's layout in GitHub's colors and fonts: floating sidebar on the left, one centered
-// 640px column, work before experience so clients see it first. Reorder or remove lines below to change the page.
+// 640px column. The home page is for business owners; employers get /hire. Reorder or remove lines below to change the page.
 export default function App() {
   const { mode, theme, setMode } = useTheme();
   useMotion();
@@ -46,6 +44,7 @@ export default function App() {
     "/projects": ProjectsPage,
     "/services": ServicesPage,
     "/resources": ResourcesPage,
+    "/hire": HirePage,
   };
   const Inner = pages[page];
   // Any other address gets a friendly "not found" page instead of the home page.
@@ -89,11 +88,8 @@ export default function App() {
                 <FeaturedWork />
               </div>
               <HomeServices />
-              <Projects />
-              <Experience />
-              <MoreWork />
-              <Technologies />
-              <GitHubActivity />
+              <Projects kind="client" />
+              <Process />
               <Footer />
             </div>
           )}

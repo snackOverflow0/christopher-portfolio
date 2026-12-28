@@ -6,7 +6,7 @@ import { projects } from "../data/portfolio";
 import type { Project } from "../types";
 import { linkTo } from "../router";
 
-const VISIBLE = 3;
+const VISIBLE = 4;
 
 // List rows with a thumbnail, like Marwie's client and personal projects.
 function ProjectRow({ project, index, onPreview }: { project: Project; index: number; onPreview: (src: string | null) => void }) {
@@ -85,15 +85,14 @@ function ProjectGroup({ title, list, onPreview, filter }: { title: string; list:
   );
 }
 
-export default function Projects() {
+// The home page shows client work only; the /hire page shows both groups.
+export default function Projects({ kind }: { kind: Project["kind"] }) {
   const [preview, setPreview] = useState<string | null>(null);
-  const client = projects.filter((p) => p.kind === "client");
-  const personal = projects.filter((p) => p.kind === "personal");
+  const list = projects.filter((p) => p.kind === kind);
 
   return (
-    <div id="projects" className="scroll-mt-20 space-y-14">
-      <ProjectGroup title="Client projects" list={client} onPreview={setPreview} filter="client" />
-      <ProjectGroup title="Personal projects" list={personal} onPreview={setPreview} filter="personal" />
+    <div id={kind === "client" ? "projects" : "personal-projects"} className="scroll-mt-20">
+      <ProjectGroup title={kind === "client" ? "Client projects" : "Personal projects"} list={list} onPreview={setPreview} filter={kind} />
       <HoverPreview src={preview} />
     </div>
   );

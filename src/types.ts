@@ -10,6 +10,7 @@ export interface Profile {
   name: string; initials: string; avatar: string;
   role: string; specialty: string;
   business: { name: string; tagline: string };
+  pitch: { title: string; text: string }; employerIntro: string;
   intro: string; introChips: Tech[]; outro: string;
   resumeUrl: string; location: string; email: string; phone: { label: string; href: string }; messenger: string; calendarUrl: string; quote: string;
   socials: Social[]; githubUser: string;
@@ -35,6 +36,7 @@ export interface Project {
   image: string;           // list thumbnail
   shots: Shot[];           // gallery on the project page
   note?: string;           // small line under the gallery
+  caseStudy?: { problem: string; built: string; result: string }; // opens a client project's page
   overview: string[];
   features: string[];
   stack: IconType[];
