@@ -60,6 +60,11 @@ export default function ProjectsPage() {
     const f = new URLSearchParams(window.location.search).get("filter");
     return f === "client" || f === "personal" ? f : "all";
   });
+  // Keep the choice in the address, so Back from a project (or a shared link) shows the same list.
+  const choose = (f: Filter) => {
+    setFilter(f);
+    window.history.replaceState(window.history.state, "", f === "all" ? "/projects" : `/projects?filter=${f}`);
+  };
   const list = filter === "all" ? projects : projects.filter((p) => p.kind === filter);
   const clients = projects.filter((p) => p.kind === "client").length;
 
@@ -81,7 +86,7 @@ export default function ProjectsPage() {
                 key={f.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setFilter(f.id)}
+                onClick={() => choose(f.id)}
                 className={`flex items-center gap-1.5 rounded-[5px] px-3 py-1 text-sm ${on ? "border border-line bg-bg font-semibold shadow-sm" : "border border-transparent text-muted hover:text-fg"}`}
               >
                 {f.label} <span className="counter">{n}</span>
