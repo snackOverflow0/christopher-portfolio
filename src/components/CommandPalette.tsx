@@ -43,6 +43,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const actions = useMemo<Action[]>(() => {
     const list: Action[] = [
@@ -113,6 +114,11 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
     return () => window.clearTimeout(id);
   }, [open]);
 
+  // Keep the highlighted row in view while moving with the arrow keys.
+  useEffect(() => {
+    if (open) listRef.current?.querySelector('[data-current="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [open, cursor]);
+
   if (!open) return null;
 
   const run = (a: Action | undefined) => {
@@ -152,7 +158,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
           />
           <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-soft">Esc</kbd>
         </div>
-        <div className="max-h-[50vh] overflow-y-auto p-2">
+        <div ref={listRef} className="max-h-[50vh] overflow-y-auto p-2">
           {results.length === 0 && <p className="px-3 py-6 text-center text-sm text-soft">No results for "{query}".</p>}
           {results.map((a, i) => {
             const Icon = a.icon;
@@ -162,6 +168,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
               <div key={a.id}>
                 {header && <p className="px-3 pb-1 pt-2 text-xs text-soft">{header}</p>}
                 <button
+                  data-current={i === cursor}
                   onMouseMove={() => setCursor(i)}
                   onClick={() => run(a)}
                   className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm ${i === cursor ? "bg-chip" : ""}`}
