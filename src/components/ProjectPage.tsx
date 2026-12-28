@@ -76,7 +76,8 @@ function Gallery({ project }: { project: Project }) {
     <div className="space-y-4">
       {shots.map((s, i) => (
         <figure key={s.src} data-reveal style={{ transitionDelay: `${Math.min(i, 3) * 60}ms` }}>
-          <button onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-md border border-line bg-chip shadow-[0_18px_40px_-24px_rgba(15,23,42,0.55)]" aria-label={`Open ${s.caption}`}>
+          {/* Safari doesn't focus a clicked button, so focus it for the viewer to return to. */}
+          <button onClick={(e) => { e.currentTarget.focus(); setOpen(i); }} className="group block w-full overflow-hidden rounded-md border border-line bg-chip shadow-[0_18px_40px_-24px_rgba(15,23,42,0.55)]" aria-label={`Open ${s.caption}`}>
             <img src={s.src} alt={s.caption} loading={i === 0 ? "eager" : "lazy"} className="w-full transition duration-500 group-hover:scale-[1.015]" />
           </button>
           <figcaption className="mt-2 text-center text-xs text-soft">{s.caption}</figcaption>
