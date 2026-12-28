@@ -3,6 +3,7 @@ import { ArrowUp, MessageCircle, RotateCcw, Sparkles, X } from "lucide-react";
 import { profile } from "../../data/portfolio";
 import { isInternal, linkTo } from "../../router";
 import { builtInAnswer, QUICK_PROMPTS } from "./answers";
+import Picture from "../Picture";
 
 type Msg = { id: number; role: "user" | "assistant"; content: string };
 
@@ -163,7 +164,7 @@ export default function ChatWidget() {
         >
           <header className="flex items-center gap-3 border-b border-line bg-subtle px-4 py-3">
             <div className="relative">
-              <img src={profile.avatar} alt="" className="size-10 rounded-full object-cover" />
+              <Picture src={profile.avatar} alt="" sizes="40px" className="size-10 rounded-full object-cover" />
               <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[var(--bg)] bg-success" />
             </div>
             <div className="min-w-0 flex-1">
@@ -184,7 +185,7 @@ export default function ChatWidget() {
                 </div>
               ) : (
                 <div key={m.id} className="flex items-end gap-2">
-                  <img src={profile.avatar} alt="" className="size-6 shrink-0 rounded-full object-cover" />
+                  <Picture src={profile.avatar} alt="" sizes="24px" className="size-6 shrink-0 rounded-full object-cover" />
                   <div className="max-w-[85%] rounded-md rounded-bl-md border border-line bg-subtle px-3.5 py-2 text-sm leading-relaxed">
                     {m.content ? <Rich text={m.content} /> : (
                       <span className="flex gap-1 py-1.5" aria-label="Typing">

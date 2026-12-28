@@ -49,6 +49,7 @@ L.push("", "## Services (freelance) — page: /services");
 for (const sv of d.services) L.push(`- ${sv.title}: ${sv.summary} Includes: ${sv.includes.join("; ")}.`);
 L.push("For local businesses: " + d.localUses.map((u) => `${u.title}: ${u.text}`).join(" "));
 L.push("Process: " + d.serviceProcess.map((st, i) => `${i + 1}. ${st.title} — ${st.text}`).join(" "));
+L.push("", "## Common questions", ...d.faqs.map((f) => `- ${f.q} ${f.a}`));
 L.push("", "## Site pages", "- /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /hire for employers (experience, resume, code), /resources learning resources, /about more about him");
 L.push("", "## Education");
 for (const e of d.education) if (e.title) L.push(`- ${e.title} — ${e.org}${e.place ? `, ${e.place}` : ""} (${e.date})`);

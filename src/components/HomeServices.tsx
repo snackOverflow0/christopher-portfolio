@@ -1,8 +1,7 @@
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Section from "./Section";
 import { services } from "../data/portfolio";
 import { linkTo } from "../router";
-import { openContact } from "./ContactModal";
 
 // Short version of the Services page for the home page, so business owners see what they can
 // hire me for without opening the menu. The content comes from `services` in portfolio.ts.
@@ -22,10 +21,6 @@ export default function HomeServices() {
           </li>
         ))}
       </ul>
-      <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted">Have a business in La Union or anywhere else? Tell me what you need.</p>
-        <button onClick={openContact} className="btn btn-primary shrink-0"><Mail className="size-4" /> Message me</button>
-      </div>
     </Section>
   );
 }

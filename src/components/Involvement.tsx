@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Section from "./Section";
 import { involvement } from "../data/portfolio";
+import Picture from "./Picture";
 
 // The Community page (/community): hackathons, pitches and events in Marwie's row style. A row
 // opens to show the details, photos and certificate; all event photos follow in a gallery.
@@ -45,7 +46,7 @@ export default function Involvement() {
               className="group flex w-full items-center gap-4 py-3.5 text-left"
             >
               {thumb ? (
-                <img src={thumb} alt="" loading="lazy" className="h-16 w-28 shrink-0 rounded-md border border-line object-cover sm:h-[72px] sm:w-32" />
+                <Picture src={thumb} sizes="130px" alt="" loading="lazy" className="h-16 w-28 shrink-0 rounded-md border border-line object-cover sm:h-[72px] sm:w-32" />
               ) : (
                 <div className="h-16 w-28 shrink-0 rounded-md border border-line bg-subtle sm:h-[72px] sm:w-32" />
               )}
@@ -66,12 +67,12 @@ export default function Involvement() {
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     {e.certificateImage && (
                       <button type="button" onClick={() => setLightbox({ src: e.certificateImage!, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}` })} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View certificate">
-                        <img src={e.certificateImage} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <Picture src={e.certificateImage} sizes="400px" alt="" loading="lazy" className="h-full w-full object-cover" />
                       </button>
                     )}
                     {e.photos.map((ph) => (
                       <button key={ph.src} type="button" onClick={() => setLightbox(ph)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View photo">
-                        <img src={ph.src} alt={ph.alt} loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
+                        <Picture src={ph.src} alt={ph.alt} sizes="300px" loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
                       </button>
                     ))}
                   </div>
@@ -97,7 +98,7 @@ export default function Involvement() {
         <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-3">
           {photos.map((ph) => (
             <button key={ph.src} type="button" onClick={() => setLightbox(ph)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label={ph.alt}>
-              <img src={ph.src} alt={ph.alt} loading="lazy" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
+              <Picture src={ph.src} alt={ph.alt} sizes="400px" loading="lazy" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
             </button>
           ))}
         </div>
