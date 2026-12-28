@@ -21,7 +21,8 @@ The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with 
 - **A section's layout:** `src/components/<SectionName>.tsx`
 - **Images:** put them in `public/images/` (or `public/projects/<slug>/` for screenshots) as **.webp** and reference them as `/images/your-file.webp`. Keep screenshots ≤ 1600 px wide.
 - **Link preview image:** `public/og-image.png` (1200×630), set in `index.html`
-- **Search engines:** `src/lib/seo.ts` holds each page's title and description (projects are added automatically). The build writes them into one HTML file per page, so shared links show the right preview. Also add a line to `public/sitemap.xml` when you add a page or project; the build warns if one is missing.
+- **Search engines:** `src/lib/seo.ts` holds each page's title, description and schema.org facts (projects are added automatically). The build writes one HTML file per page with its full text, plus `sitemap.xml`, `robots.txt` and `404.html`.
+- **Site address (new domain):** change `SITE` in `src/lib/site.ts`. Then run `node scripts/chat/build-knowledge.mjs`, and update the address in `scripts/resume/build_resume.py` and rebuild the resume.
 
 ## Structure
     api/
@@ -61,4 +62,4 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 | `CONTACT_FROM` | Contact forms | Optional. A sender on a domain verified in Resend, e.g. `Portfolio <hello@yourdomain.com>`. Until a domain is verified, Resend only delivers to your Resend account's own email. |
 
 ## Deploy
-Imported on Vercel (framework: Vite). Every push to `main` redeploys automatically. `vercel.json` sends every page address to the app (unknown ones show a "Page not found" page), caches images and built files, and adds basic security headers.
+Imported on Vercel (framework: Vite). Every push to `main` redeploys automatically. Each page is its own file in `dist/`, and unknown addresses get `404.html` with a real 404 status. `vercel.json` caches images and built files, and adds basic security headers.

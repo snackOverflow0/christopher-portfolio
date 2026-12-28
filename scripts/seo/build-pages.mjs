@@ -1,27 +1,43 @@
-// Runs after `vite build`. Copies dist/index.html to one file per page (dist/services/index.html ...)
-// with that page's own title, description and address from src/lib/seo.ts.
+// Runs after `vite build`. Writes one HTML file per page (dist/services/index.html ...) with that
+// page's own title, description, address, schema.org data and full text, so search engines and
+// link previews can read it without running the app. Also writes 404.html, robots.txt and sitemap.xml.
 import { build } from "esbuild";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
 
-const stub = {
-  name: "icon-stub",
+process.env.NODE_ENV = "production";
+
+// Pop-ups draw straight into the browser page, which doesn't exist here, and they start closed.
+const noPopups = {
+  name: "no-popups",
   setup(b) {
-    b.onResolve({ filter: /^react-icons\// }, (a) => ({ path: a.path, namespace: "stub" }));
-    b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({
-      contents: "module.exports = new Proxy({}, { get: (_, k) => k === '__esModule' ? false : function Icon(){} });",
-      loader: "js",
-    }));
+    b.onResolve({ filter: /^react-dom$/ }, () => ({ path: "react-dom", namespace: "stub" }));
+    b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const createPortal = () => null; export const flushSync = (f) => f();" }));
   },
 };
 
-const dir = mkdtempSync(join(tmpdir(), "seo-"));
-const out = join(dir, "seo.mjs");
-await build({ entryPoints: ["src/lib/seo.ts"], bundle: true, format: "esm", platform: "node", outfile: out, plugins: [stub], logLevel: "error" });
-const { SITE, pages } = await import(pathToFileURL(out).href);
-rmSync(dir, { recursive: true, force: true });
+// The few browser values the components read while drawing for the first time.
+globalThis.window = { location: { pathname: "/", hash: "", search: "" }, matchMedia: () => ({ matches: false }) };
+globalThis.document = {};
+
+const out = resolve("node_modules/.cache/build-pages.cjs");
+await build({
+  stdin: {
+    contents: `
+      import { createElement } from "react";
+      import { renderToString } from "react-dom/server";
+      import App from "./src/App";
+      export { SITE, pages, structuredData } from "./src/lib/seo";
+      export const render = (path) => { window.location.pathname = path; return renderToString(createElement(App)); };`,
+    resolveDir: process.cwd(),
+  },
+  bundle: true, format: "cjs", platform: "node", jsx: "automatic", outfile: out, logLevel: "error",
+  external: ["react", "react/jsx-runtime", "react-dom/server"],
+  plugins: [noPopups],
+});
+const { SITE, pages, structuredData, render } = createRequire(import.meta.url)(out);
+rmSync(out);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const template = readFileSync("dist/index.html", "utf8");
@@ -30,6 +46,14 @@ const template = readFileSync("dist/index.html", "utf8");
 function swap(html, pattern, value) {
   if (!pattern.test(html)) throw new Error(`index.html has no match for ${pattern}`);
   return html.replace(pattern, (_, before, after) => before + esc(value) + after);
+}
+
+const ROOT = '<div id="root"></div>';
+function addBody(html, path) {
+  if (!html.includes(ROOT)) throw new Error("index.html has no empty #root");
+  const body = render(path);
+  if (!body.includes("<h1")) throw new Error(`${path} was written without a heading`);
+  return html.replace(ROOT, () => `<div id="root">${body}</div>`);
 }
 
 for (const p of pages) {
@@ -45,12 +69,21 @@ for (const p of pages) {
   html = swap(html, /(<meta name="twitter:description" content=")[^"]*(")/, p.description);
   // The profile photo is only on the home page.
   if (p.path !== "/") html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/, "");
+  html = addBody(html, p.path);
+  const data = JSON.stringify(structuredData(p.path)).replace(/</g, "\\u003c");
+  html = html.replace("</head>", () => `  <script type="application/ld+json">${data}</script>\n  </head>`);
   const folder = join("dist", p.path);
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, "index.html"), html);
 }
 
-const sitemap = readFileSync("public/sitemap.xml", "utf8");
-const missing = pages.filter((p) => !sitemap.includes(`<loc>${SITE}${p.path}</loc>`));
-if (missing.length) console.warn(`sitemap.xml is missing: ${missing.map((p) => p.path).join(", ")}`);
-console.log(`seo: ${pages.length} pages written`);
+// Vercel sends this file, with a real "404 not found" status, for any address that isn't a page.
+let lost = swap(template, /(<title>)[^<]*(<\/title>)/, "Page not found | Christopher Castelo");
+lost = lost.replace(/\s*<link rel="(?:canonical|preload)"[^>]*>/g, "");
+lost = lost.replace("</head>", '  <meta name="robots" content="noindex" />\n  </head>');
+writeFileSync("dist/404.html", addBody(lost, "/404"));
+
+const urls = pages.map((p) => `  <url><loc>${SITE}${p.path}</loc></url>`).join("\n");
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`seo: ${pages.length} pages, 404.html, sitemap.xml and robots.txt written`);
