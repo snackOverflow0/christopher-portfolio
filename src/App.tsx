@@ -21,6 +21,8 @@ import FloatingActions from "./components/FloatingActions";
 import ChatWidget from "./components/chat/ChatWidget";
 import ProjectPage from "./components/ProjectPage";
 import HirePage from "./components/HirePage";
+import LocalUses from "./components/LocalUses";
+import ContactBox from "./components/ContactBox";
 import Process from "./components/Process";
 import NotFoundPage from "./components/NotFoundPage";
 import { useEffect, useState, type ComponentType } from "react";
@@ -89,7 +91,9 @@ export default function App() {
               </div>
               <HomeServices />
               <Projects kind="client" />
+              <LocalUses />
               <Process />
+              <ContactBox title="Have a business in La Union or anywhere else?" />
               <Footer />
             </div>
           )}

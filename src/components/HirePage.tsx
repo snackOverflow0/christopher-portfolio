@@ -28,6 +28,14 @@ export default function HirePage() {
           </div>
         </PageHeader>
         <Stats />
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {p.strengths.map((s) => (
+            <li key={s.title} className="rounded-md border border-line p-4">
+              <h2 className="text-[15px] font-semibold">{s.title}</h2>
+              <p className="mt-1 text-sm text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
       <Experience />
       <Projects kind="client" />

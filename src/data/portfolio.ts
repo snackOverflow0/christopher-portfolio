@@ -95,6 +95,12 @@ export const profile: Profile = {
   employerIntro:
     "I'm a full-stack developer and BS Information Technology student. I build with React, TypeScript, Node.js and PostgreSQL, and my client work includes the management system a US travel agency runs on.",
 
+  strengths: [
+    { title: "Work that people use", text: "I built and maintain the management system a US travel agency runs on, and ship it release by release." },
+    { title: "Front to back", text: "React and TypeScript on the front, Node.js, NestJS and PostgreSQL behind it. My GitHub has 18 REST API projects." },
+    { title: "Tested before release", text: "Automated checks cover money math, roles and every screen of that system on a separate test copy." },
+  ],
+
   intro:
     "I build websites and online systems for small businesses, using",
 
@@ -939,6 +945,16 @@ export const localUses = [
   { title: "Restaurants", text: "Menu, opening hours, map and table requests." },
   { title: "Car and van rentals", text: "Available units, rates and requirements, with pickup dates in the inquiry." },
   { title: "Travel agencies", text: "Tour packages, visa checklists and an inquiry form for travel dates and group size." },
+];
+
+// Common questions on the Services page. Each answer repeats something this site already promises.
+export const faqs = [
+  { q: "How much will it cost?", a: "It depends on what you need, so I don't quote before we've talked. After the first call you get a short written scope with an estimate and milestones. If you have a budget in mind, pick a range in the form below and I'll plan around it." },
+  { q: "I'm not technical. Is that a problem?", a: "No. Tell me how your business works and what takes up your time, and I'll suggest what to build. You see it on a live link as it takes shape." },
+  { q: "Do you only work with businesses in La Union?", a: "No. I'm based in La Union and work with local and remote clients. My client work so far is for two travel agencies in the US." },
+  { q: "Will the website be mine?", a: "Yes. I deploy it, then hand over the code and the documentation." },
+  { q: "What happens after launch?", a: "I stay available for fixes, and you keep dealing directly with me." },
+  { q: "How soon will you reply?", a: "Usually within a day." },
 ];
 
 // Steps shown under "How I work" on the Services page.

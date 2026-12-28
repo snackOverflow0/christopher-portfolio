@@ -10,7 +10,7 @@ export interface Profile {
   name: string; initials: string; avatar: string;
   role: string; specialty: string;
   business: { name: string; tagline: string };
-  pitch: { title: string; text: string }; employerIntro: string;
+  pitch: { title: string; text: string }; employerIntro: string; strengths: { title: string; text: string }[];
   intro: string; introChips: Tech[]; outro: string;
   resumeUrl: string; location: string; email: string; phone: { label: string; href: string }; messenger: string; calendarUrl: string; quote: string;
   socials: Social[]; githubUser: string;
