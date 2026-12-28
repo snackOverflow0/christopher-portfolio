@@ -54,15 +54,15 @@ export default function Backend() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-        <div className="inline-flex rounded-md border border-line bg-subtle p-0.5" role="tablist" aria-label="Filter backend projects">
+        <div className="inline-flex rounded-md border border-line bg-subtle p-0.5" role="group" aria-label="Filter backend projects">
           {FILTERS.map((f) => {
             const n = f === "All" ? backendProjects.length : backendProjects.filter((r) => r.kind === f).length;
             const on = filter === f;
             return (
               <button
                 key={f}
-                role="tab"
-                aria-selected={on}
+                type="button"
+                aria-pressed={on}
                 onClick={() => setFilter(f)}
                 className={`flex items-center gap-1.5 rounded-[5px] px-3 py-1 text-sm ${on ? "border border-line bg-bg font-semibold shadow-sm" : "border border-transparent text-muted hover:text-fg"}`}
               >

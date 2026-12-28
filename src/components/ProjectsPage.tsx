@@ -72,15 +72,15 @@ export default function ProjectsPage() {
       />
 
       <div className="flex items-center border-b border-line pb-4">
-        <div className="inline-flex rounded-md border border-line bg-subtle p-0.5" role="tablist" aria-label="Filter projects">
+        <div className="inline-flex rounded-md border border-line bg-subtle p-0.5" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => {
             const n = f.id === "all" ? projects.length : projects.filter((p) => p.kind === f.id).length;
             const on = filter === f.id;
             return (
               <button
                 key={f.id}
-                role="tab"
-                aria-selected={on}
+                type="button"
+                aria-pressed={on}
                 onClick={() => setFilter(f.id)}
                 className={`flex items-center gap-1.5 rounded-[5px] px-3 py-1 text-sm ${on ? "border border-line bg-bg font-semibold shadow-sm" : "border border-transparent text-muted hover:text-fg"}`}
               >
