@@ -37,7 +37,8 @@ export default function GitHubActivity() {
     if (calendar.current) calendar.current.scrollLeft = calendar.current.scrollWidth;
   }, [days.length]);
   // The grid fills top-to-bottom, so pad the first column so days land on the right weekday.
-  const padding = days.length ? new Date(days[0].date).getDay() : 0;
+  // A plain date is read as midnight UTC, so ask for the UTC weekday: the local one is a day early in the Americas.
+  const padding = days.length ? new Date(days[0].date).getUTCDay() : 0;
   const total = data?.total?.lastYear;
   const label = total !== undefined ? `${total.toLocaleString()} contributions in the last year` : "Contributions in the last year";
 
