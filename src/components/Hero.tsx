@@ -2,6 +2,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { goToSection, linkTo } from "../router";
 import { openContact } from "./ContactModal";
+import Picture from "./Picture";
 
 // The top of the home page speaks to business owners: what they get, then how to get in touch.
 // Employers have their own page at /hire. The words come from `profile.pitch` in portfolio.ts.
@@ -12,7 +13,7 @@ export default function Hero() {
     <section id="top" className="scroll-mt-20">
       <div className="flex items-center gap-4">
         {p.avatar ? (
-          <img src={p.avatar} alt={p.name} width={80} height={80} fetchPriority="high" decoding="async" className="size-20 shrink-0 rounded-full border border-line object-cover" />
+          <Picture src={p.avatar} sizes="80px" alt={p.name} width={80} height={80} fetchPriority="high" decoding="async" className="size-20 shrink-0 rounded-full border border-line object-cover" />
         ) : (
           <div className="grid size-20 shrink-0 place-items-center rounded-full border border-line bg-subtle font-display text-2xl text-muted">{p.initials}</div>
         )}

@@ -5,6 +5,7 @@ import PageHeader from "./PageHeader";
 import { projects, backendProjects } from "../data/portfolio";
 import type { Project } from "../types";
 import { linkTo } from "../router";
+import Picture from "./Picture";
 
 // The Projects page (/projects): every client and personal project as a card with its
 // screenshot, stack and links. Each card opens the project's own page.
@@ -24,7 +25,7 @@ function Card({ p }: { p: Project }) {
     <a href={href} onClick={linkTo(href)} className="repo-card group flex flex-col overflow-hidden rounded-md border border-line bg-bg">
       <div className="aspect-[16/10] overflow-hidden border-b border-line bg-subtle">
         {p.image ? (
-          <img src={src(p.image)} alt="" loading="lazy" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+          <Picture src={src(p.image)} sizes="(min-width: 640px) 440px, 100vw" alt="" loading="lazy" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
         ) : (
           <div className="grid h-full place-items-center font-display text-4xl text-muted">{p.title.charAt(0)}</div>
         )}

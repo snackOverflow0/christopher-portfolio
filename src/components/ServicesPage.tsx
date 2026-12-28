@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { AppWindow, ArrowRight, Check, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
+import { AppWindow, ArrowRight, Check, ChevronDown, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Section from "./Section";
 import Process from "./Process";
-import { services, localUses, projects, profile } from "../data/portfolio";
+import LocalUses from "./LocalUses";
+import { services, faqs, projects, profile } from "../data/portfolio";
 import type { Service } from "../types";
 import { linkTo } from "../router";
 import InquiryForm from "./InquiryForm";
@@ -79,18 +80,20 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <Section title="For local businesses">
-        <dl className="grid sm:grid-cols-2 sm:gap-x-8">
-          {localUses.map((u) => (
-            <div key={u.title} className="border-b border-line py-3.5">
-              <dt className="text-[15px] font-semibold">{u.title}</dt>
-              <dd className="text-sm text-muted">{u.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+      <LocalUses />
 
       <Process />
+
+      <Section title="Common questions">
+        {faqs.map((f) => (
+          <details key={f.q} className="group border-b border-line last:border-0">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-[15px] font-semibold hover:text-accent [&::-webkit-details-marker]:hidden">
+              {f.q} <ChevronDown className="size-4 shrink-0 text-muted transition group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="pb-4 text-[15px] leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </Section>
 
       <InquiryForm key={help.n} initialHelp={help.value} />
     </div>

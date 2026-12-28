@@ -40,7 +40,15 @@ const { SITE, pages, structuredData, render } = createRequire(import.meta.url)(o
 rmSync(out);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const template = readFileSync("dist/index.html", "utf8");
+
+// Put the styles inside the page and ask for the heading font early, so text shows sooner on phones.
+function speedUp(html) {
+  const link = /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/;
+  const css = readFileSync(join("dist", html.match(link)[1]), "utf8");
+  const font = css.match(/\/assets\/mona-sans-latin-wght[^)"']+\.woff2/)[0];
+  return html.replace(link, () => `<link rel="preload" as="font" type="font/woff2" href="${font}" crossorigin />\n    <style>${css}</style>`);
+}
+const template = speedUp(readFileSync("dist/index.html", "utf8"));
 
 // Fails the build if a tag is missing, so a page can never ship with the home page's details.
 function swap(html, pattern, value) {

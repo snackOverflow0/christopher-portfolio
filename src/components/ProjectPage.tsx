@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookMarked, BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects, stackGroups } from "../data/portfolio";
-import { openContact } from "./ContactModal";
+import ContactBox from "./ContactBox";
 import { linkTo } from "../router";
 import type { Project, Shot } from "../types";
+import Picture from "./Picture";
 
 // A project's own page, laid out like Marwie Ang's project pages:
 // back link, title and one-line summary, client row with Visit, screenshot gallery,
@@ -78,7 +79,7 @@ function Gallery({ project }: { project: Project }) {
         <figure key={s.src} data-reveal style={{ transitionDelay: `${Math.min(i, 3) * 60}ms` }}>
           {/* Safari doesn't focus a clicked button, so focus it for the viewer to return to. */}
           <button onClick={(e) => { e.currentTarget.focus(); setOpen(i); }} className="group block w-full overflow-hidden rounded-md border border-line bg-chip shadow-[0_18px_40px_-24px_rgba(15,23,42,0.55)]" aria-label={`Open ${s.caption}`}>
-            <img src={s.src} alt={s.caption} loading={i === 0 ? "eager" : "lazy"} className="w-full transition duration-500 group-hover:scale-[1.015]" />
+            <Picture src={s.src} alt={s.caption} sizes="(min-width: 920px) 820px, 100vw" loading={i === 0 ? "eager" : "lazy"} className="h-auto w-full transition duration-500 group-hover:scale-[1.015]" />
           </button>
           <figcaption className="mt-2 text-center text-xs text-soft">{s.caption}</figcaption>
         </figure>
@@ -193,20 +194,14 @@ export default function ProjectPage({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col items-start gap-3 rounded-md border border-line bg-subtle p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div>
-          <p className="text-[15px] font-semibold">Need something like this?</p>
-          <p className="text-sm text-muted">Tell me about your business and what you want it to do.</p>
-        </div>
-        <button onClick={openContact} className="btn btn-primary shrink-0"><Mail className="size-4" /> Message me</button>
-      </div>
+      <div className="mt-6"><ContactBox title="Need something like this?" /></div>
 
       <a
         href={`/projects/${next.slug}`}
         onClick={linkTo(`/projects/${next.slug}`)}
         className="repo-card group mt-6 flex items-center gap-4 rounded-md border border-line p-3"
       >
-        <img src={next.image} alt="" loading="lazy" decoding="async" className="h-14 w-24 shrink-0 rounded-md border border-line object-cover object-top" />
+        <Picture src={next.image} sizes="140px" alt="" loading="lazy" decoding="async" className="h-14 w-24 shrink-0 rounded-md border border-line object-cover object-top" />
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">Next project</p>
           <p className="truncate font-semibold text-accent group-hover:underline">{next.title}</p>

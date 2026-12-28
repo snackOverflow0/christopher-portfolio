@@ -5,6 +5,7 @@ import Section from "./Section";
 import { projects } from "../data/portfolio";
 import type { Project } from "../types";
 import { linkTo } from "../router";
+import Picture from "./Picture";
 
 const VISIBLE = 4;
 
@@ -24,7 +25,7 @@ function ProjectRow({ project, index, onPreview }: { project: Project; index: nu
       className="group flex items-center gap-4 border-b border-line py-3.5 last:border-0"
     >
       {src ? (
-        <img src={src} alt="" loading="lazy" className="h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 rounded-md border border-line object-cover object-top transition duration-300 group-hover:scale-[1.04] group-hover:shadow-md" />
+        <Picture src={src} alt="" sizes="160px" loading="lazy" className="h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 rounded-md border border-line object-cover object-top transition duration-300 group-hover:scale-[1.04] group-hover:shadow-md" />
       ) : (
         <div className="grid h-16 w-28 sm:h-[72px] sm:w-32 shrink-0 place-items-center rounded-md border border-line bg-chip text-lg font-semibold text-soft">
           {title.charAt(0)}
@@ -59,7 +60,7 @@ function HoverPreview({ src }: { src: string | null }) {
       className={`pointer-events-none fixed left-0 top-0 z-[55] w-64 overflow-hidden rounded-md border border-white/20 shadow-2xl transition-[opacity,scale] duration-300 ${src ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
       style={{ transform: `translate3d(${pos.x + 24}px, ${pos.y - 80}px, 0)` }}
     >
-      {src && <img src={src} alt="" className="aspect-[16/10] w-full object-cover object-top" />}
+      {src && <Picture src={src} alt="" sizes="360px" className="aspect-[16/10] w-full object-cover object-top" />}
     </div>,
     document.body
   );

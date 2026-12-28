@@ -21,7 +21,7 @@ The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with 
 - **Case studies:** `caseStudy` on a client project in `portfolio.ts` (problem, built, result).
 - **Sidebar links:** `src/components/Sidebar.tsx`
 - **A section's layout:** `src/components/<SectionName>.tsx`
-- **Images:** put them in `public/images/` (or `public/projects/<slug>/` for screenshots) as **.webp** and reference them as `/images/your-file.webp`. Keep screenshots ≤ 1600 px wide.
+- **Images:** put them in `public/images/` (or `public/projects/<slug>/` for screenshots) as **.webp** and reference them as `/images/your-file.webp`. Keep screenshots ≤ 1600 px wide, then run `npm run images` to make the smaller copies that phones load. In a component, show them with `<Picture>`.
 - **Link preview image:** `public/og-image.png` (1200×630), set in `index.html`
 - **Search engines:** `src/lib/seo.ts` holds each page's title, description and schema.org facts (projects are added automatically). The build writes one HTML file per page with its full text, plus `sitemap.xml`, `robots.txt` and `404.html`.
 - **Site address (new domain):** change `SITE` in `src/lib/site.ts`. Then run `node scripts/chat/build-knowledge.mjs`, and update the address in `scripts/resume/build_resume.py` and rebuild the resume.

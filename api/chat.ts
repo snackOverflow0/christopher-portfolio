@@ -160,6 +160,14 @@ Features: Sign in, profiles and subscription management. Catalog browsing with h
 For local businesses: Resorts and guest houses: Rooms, rates and photos in one place, with a form for booking requests. Clinics: Services, clinic hours and appointment requests for dental and vet clinics. Events and catering: Packages, menus and past events, with a form for the date and number of guests. Restaurants: Menu, opening hours, map and table requests. Car and van rentals: Available units, rates and requirements, with pickup dates in the inquiry. Travel agencies: Tour packages, visa checklists and an inquiry form for travel dates and group size.
 Process: 1. Discovery call — We talk through the problem, who will use it and what success looks like. 2. Plan and estimate — You get a short written scope with milestones, so there are no surprises. 3. Build in the open — Regular previews on a live link and quick updates in your preferred channel. 4. Launch and support — I deploy, hand over the code and docs, and stay available for fixes.
 
+## Common questions
+- How much will it cost? It depends on what you need, so I don't quote before we've talked. After the first call you get a short written scope with an estimate and milestones. If you have a budget in mind, pick a range in the form below and I'll plan around it.
+- I'm not technical. Is that a problem? No. Tell me how your business works and what takes up your time, and I'll suggest what to build. You see it on a live link as it takes shape.
+- Do you only work with businesses in La Union? No. I'm based in La Union and work with local and remote clients. My client work so far is for two travel agencies in the US.
+- Will the website be mine? Yes. I deploy it, then hand over the code and the documentation.
+- What happens after launch? I stay available for fixes, and you keep dealing directly with me.
+- How soon will you reply? Usually within a day.
+
 ## Site pages
 - /projects all projects, /backend all backend APIs, /community events, /stack full stack, /services services, /hire for employers (experience, resume, code), /resources learning resources, /about more about him
 
