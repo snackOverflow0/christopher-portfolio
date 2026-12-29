@@ -76,7 +76,7 @@ export default function Backend() {
         </a>
       </div>
 
-      <div key={filter} className="grid gap-4 sm:grid-cols-2">
+      <div key={filter} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {list.map((r) => <RepoCard key={r.name} repo={r} />)}
       </div>
     </div>
