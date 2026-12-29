@@ -167,7 +167,7 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
         <kbd className="rounded border border-line px-1.5 font-mono text-[11px]">Ctrl K</kbd>
       </button>
 
-      <nav className="thin-scroll -mx-1 mt-1 flex-1 overflow-y-auto px-1">
+      <nav aria-label="Main" className="thin-scroll -mx-1 mt-1 flex-1 overflow-y-auto px-1">
         {main.map(item)}
         {group("Explore", explore.map(item))}
         {group("Portfolio", portfolio.map(item))}

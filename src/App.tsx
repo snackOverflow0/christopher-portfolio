@@ -60,7 +60,7 @@ export default function App() {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a");
       const href = a?.getAttribute("href");
-      if (!href || !href.startsWith("#") || href.length < 2) return;
+      if (e.defaultPrevented || !href || !href.startsWith("#") || href.length < 2) return;
       e.preventDefault();
       goToSection(href);
     };
@@ -70,9 +70,16 @@ export default function App() {
 
   return (
     <>
+      <a
+        href="#main"
+        onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}
+        className="btn fixed left-4 top-4 z-[90] not-focus:sr-only"
+      >
+        Skip to content
+      </a>
       <Sidebar mode={mode} theme={theme} onMode={setMode} collapsed={collapsed} onCollapse={setCollapsed} />
       <div className={`transition-[padding] duration-300 ${collapsed ? "" : "lg:pl-[272px]"}`}>
-        <main className={`mx-auto px-5 pb-28 pt-24 lg:pb-12 lg:pt-24 ${slug || page === "/backend" || page === "/projects" ? "max-w-[880px]" : "max-w-[640px]"}`}>
+        <main id="main" tabIndex={-1} className={`outline-none mx-auto px-5 pb-28 pt-24 lg:pb-12 lg:pt-24 ${slug || page === "/backend" || page === "/projects" ? "max-w-[880px]" : "max-w-[640px]"}`}>
           {slug ? (
             <div className="space-y-14">
               <ProjectPage slug={slug} />
