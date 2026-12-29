@@ -38,7 +38,7 @@ function Card({ p }: { p: Project }) {
         <p className="mt-1 text-sm text-muted">{p.summary}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-xs text-muted">
           <div className="flex items-center gap-2">
-            {p.stack.slice(0, 5).map((Icon, i) => <Icon key={i} className="size-4" />)}
+            {p.stack.slice(0, 5).map((Icon, i) => <Icon key={i} className="size-4" aria-hidden="true" />)}
             {p.stack.length === 0 && <span>{p.role}</span>}
           </div>
           <div className="flex items-center gap-3">

@@ -33,7 +33,7 @@ function RepoCard({ repo }: { repo: RepoProject }) {
         <span className="inline-flex items-center gap-1.5">
           <span className="lang-dot" style={{ background: LANG_COLOR[repo.language] }} /> {repo.language}
         </span>
-        <span className="inline-flex items-center gap-1.5"><KindIcon /> {repo.kind}</span>
+        <span className="inline-flex items-center gap-1.5"><KindIcon aria-hidden="true" /> {repo.kind}</span>
       </div>
     </a>
   );

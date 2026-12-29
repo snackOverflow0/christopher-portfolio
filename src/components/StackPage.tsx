@@ -18,7 +18,7 @@ export default function StackPage() {
             {g.items.map(({ label, icon: Icon, color, note }) => (
               <div key={label} className="flex items-center gap-3 rounded-md border border-line p-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-md border border-line bg-subtle">
-                  <Icon className={`size-5 ${color}`} />
+                  <Icon className={`size-5 ${color}`} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p className="text-[15px] font-semibold">{label}</p>
