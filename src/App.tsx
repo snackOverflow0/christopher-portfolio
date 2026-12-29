@@ -75,7 +75,7 @@ export default function App() {
         <main className={`mx-auto px-5 pb-28 pt-24 lg:pb-12 lg:pt-24 ${slug || page === "/backend" || page === "/projects" ? "max-w-[880px]" : "max-w-[640px]"}`}>
           {slug ? (
             <div className="space-y-14">
-              <ProjectPage slug={decodeURIComponent(slug)} />
+              <ProjectPage slug={slug} />
               <Footer />
             </div>
           ) : inner ? (
