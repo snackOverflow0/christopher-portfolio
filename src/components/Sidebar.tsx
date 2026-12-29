@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   BookMarked,
   Briefcase,
@@ -76,6 +76,8 @@ interface Props {
 
 export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: Props) {
   const [open, setOpen] = useState(false);
+  const drawer = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const path = usePath();
   const linkedIn = profile.socials.find((s) => s.label === "LinkedIn" && s.href !== "#");
 
@@ -84,7 +86,29 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const close = () => setOpen(false);
+  // Phone menu: focus moves into it, Tab stays inside, and Escape closes it.
+  useEffect(() => {
+    if (!open) return;
+    const items = () => [...(drawer.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])].filter((el) => el.offsetParent);
+    drawer.current?.querySelector<HTMLElement>('[aria-label="Close menu"]')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      const list = items();
+      const edge = e.shiftKey ? list[0] : list[list.length - 1];
+      if (document.activeElement !== edge && drawer.current?.contains(document.activeElement)) return;
+      e.preventDefault();
+      (e.shiftKey ? list[list.length - 1] : list[0])?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Focus goes back to the menu button first, so a pop-up opened from the menu returns there too.
+  const close = () => {
+    if (open) menuButton.current?.focus({ preventScroll: true });
+    setOpen(false);
+  };
   const ThemeIcon = mode === "auto" ? Monitor : theme === "dark" ? Moon : Sun;
 
   const item = (n: NavItem) => {
@@ -192,7 +216,7 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
         <a href="/" onClick={linkTo("/")} className="font-display font-semibold">{profile.name}</a>
         <div className="flex items-center gap-2">
           <button onClick={openPalette} aria-label="Search" className="btn size-8 !p-0 text-muted"><Search className="size-4" /></button>
-          <button onClick={() => setOpen(true)} aria-label="Open menu" className="btn size-8 !p-0 text-muted"><Menu className="size-4" /></button>
+          <button ref={menuButton} onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="btn size-8 !p-0 text-muted"><Menu className="size-4" /></button>
         </div>
       </header>
 
@@ -214,7 +238,7 @@ export default function Sidebar({ mode, theme, onMode, collapsed, onCollapse }: 
       {/* Mobile: slide-in drawer */}
       <div inert={!open} className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`}>
         <div onClick={close} className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside className={`absolute bottom-3 left-3 top-3 w-[min(300px,calc(100vw-24px))] transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-[110%]"}`}>
+        <aside ref={drawer} className={`absolute bottom-3 left-3 top-3 w-[min(300px,calc(100vw-24px))] transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-[110%]"}`}>
           {panel}
         </aside>
       </div>
