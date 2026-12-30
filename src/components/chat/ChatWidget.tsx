@@ -55,9 +55,10 @@ function Rich({ text }: { text: string }) {
 // Floating support chat: a bubble in the corner that opens a chat panel.
 // Uses the AI endpoint (/api/chat) when it's configured, otherwise built-in answers.
 export default function ChatWidget() {
+  // Restoring skips replies that were still empty when the page reloaded; they would show typing dots forever.
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>(() => {
-    try { const s = sessionStorage.getItem(STORE); if (s) return JSON.parse(s) as Msg[]; } catch { /* ignore */ }
+    try { const s = sessionStorage.getItem(STORE); if (s) return (JSON.parse(s) as Msg[]).filter((m) => m.content); } catch { /* ignore */ }
     return [WELCOME];
   });
   const [input, setInput] = useState("");

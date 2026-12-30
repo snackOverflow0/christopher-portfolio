@@ -2,7 +2,9 @@
 // (or can't be reached). They read straight from the portfolio data, so they stay current.
 import { backendProjects, education, experience, involvement, profile, projects, services, stackGroups } from "../../data/portfolio";
 
-const has = (q: string, words: string[]) => words.some((w) => q.includes(w));
+// Matches from the start of a word, so "rate" isn't found in "integrate". Words of up to four letters
+// must match whole (or with an "s"), so "app" isn't found in "apply".
+const has = (q: string, words: string[]) => words.some((w) => new RegExp(`\\b${w}${w.length <= 4 ? "s?\\b" : ""}`).test(q));
 const projectLink = (p: (typeof projects)[number]) => `[${p.title}](/projects/${p.slug})`;
 const email = `[${profile.email}](mailto:${profile.email})`;
 const direct = `[Messenger](${profile.messenger}) or [${profile.phone.label}](${profile.phone.href})`;
@@ -32,7 +34,17 @@ export function builtInAnswer(raw: string): string {
   if (has(q, ["my business", "service", "tidewright"])) {
     return `Under the name **${profile.business.name}**, Christopher builds:\n\n${services.map((s) => `- **${s.title}:** ${s.summary}`).join("\n")}\n\nSee the [Services page](/services), or email him at ${email}.`;
   }
-  if (has(q, ["hire", "hiring", "freelance", "available", "availability", "work with", "rate", "price", "cost", "quote", "job", "opportunit"])) {
+  // The same promises as "Common questions" on the Services page.
+  if (has(q, ["rate", "price", "pricing", "cost", "quote", "budget", "how much"])) {
+    return `It depends on what you need, so Christopher doesn't quote before talking with you. After the first call you get a short written scope with an estimate and milestones. You can pick a budget range in the form on the [Services page](/services), or email him at ${email}.`;
+  }
+  if (has(q, ["after launch", "after the launch", "maintain", "maintenance"])) {
+    return `He stays available for fixes after launch, and you keep dealing directly with him. The [Services page](/services) has more common questions.`;
+  }
+  if (has(q, ["be mine", "own the", "source code", "hand over"])) {
+    return `Yes, the website is yours. Christopher deploys it, then hands over the code and the documentation. The [Services page](/services) has more common questions.`;
+  }
+  if (has(q, ["hire", "hired", "hiring", "freelance", "available", "availability", "work with", "job", "opportunit"])) {
     return `Christopher takes on website and system projects under the name ${profile.business.name}, and is also open to developer roles ([page for employers](/hire)). See [what he can build](/services) (web apps, websites, backend APIs and integrations). The best way to reach him is email: ${email}. You can also grab his [resume](${profile.resumeUrl}).`;
   }
   if (has(q, ["contact", "email", "reach", "message", "messenger", "facebook", "phone", "number", "call", "talk", "linkedin"])) {
@@ -47,7 +59,7 @@ export function builtInAnswer(raw: string): string {
   if (has(q, ["backend", "api", "nestjs", "nest", "prisma", "redis", "database", "server"])) {
     return `He has built ${backendProjects.length} backend APIs with NestJS, Prisma and PostgreSQL, for example:\n\n${backendProjects.slice(0, 4).map((r) => `- [${r.title}](https://github.com/${profile.githubUser}/${r.name}): ${r.description}`).join("\n")}\n\nAll of them are on the [Backend page](/backend).`;
   }
-  if (has(q, ["skill", "stack", "tech", "language", "framework", "know", "tools", "react", "typescript", "next", "supabase"])) {
+  if (has(q, ["skill", "stack", "tech", "technolog", "language", "framework", "know", "tools", "react", "typescript", "next", "supabase"])) {
     return `His main stack is React, TypeScript and Node.js.\n\n${stackGroups.map((g) => `- **${g.label}:** ${g.items.map((t) => t.label).join(", ")}`).join("\n")}\n\nThe [Stack page](/stack) shows where he uses each one.`;
   }
   if (has(q, ["project", "portfolio", "built", "build", "made", "app", "website", "show"])) {

@@ -43,6 +43,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const input = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const actions = useMemo<Action[]>(() => {
     const list: Action[] = [
@@ -75,7 +76,8 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
       { id: "theme-dark", group: "Theme", label: "Dark", icon: Moon, run: () => onMode("dark") },
     ];
     if (profile.resumeUrl && profile.resumeUrl !== "#") {
-      list.splice(9, 0, { id: "resume", group: "Actions", label: "Open resume", icon: FileText, run: () => window.open(profile.resumeUrl, "_blank", "noreferrer") });
+      // First under "Actions", so the "Go to" and "Actions" groups each stay in one piece.
+      list.splice(list.findIndex((a) => a.group === "Actions"), 0, { id: "resume", group: "Actions", label: "Open resume", icon: FileText, run: () => window.open(profile.resumeUrl, "_blank", "noreferrer") });
     }
     return list;
   }, [onMode]);
@@ -106,11 +108,20 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
 
   useEffect(() => {
     if (!open) return;
+    const opener = document.activeElement as HTMLElement | null; // gets focus back when the palette closes
     setQuery("");
     setCursor(0);
     const id = window.setTimeout(() => input.current?.focus(), 20);
-    return () => window.clearTimeout(id);
+    return () => {
+      window.clearTimeout(id);
+      opener?.focus({ preventScroll: true });
+    };
   }, [open]);
+
+  // Keep the highlighted row in view while moving with the arrow keys.
+  useEffect(() => {
+    if (open) listRef.current?.querySelector('[data-current="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [open, cursor]);
 
   if (!open) return null;
 
@@ -122,6 +133,7 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
 
   const onKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "Escape") setOpen(false);
+    else if (e.key === "Tab") e.preventDefault(); // rows are reached with the arrow keys, so focus stays in the search box
     else if (e.key === "ArrowDown") { e.preventDefault(); setCursor((c) => Math.min(c + 1, results.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setCursor((c) => Math.max(c - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); run(results[cursor]); }
@@ -147,20 +159,29 @@ export default function CommandPalette({ onMode }: { onMode: (m: ThemeMode) => v
             onChange={(e) => { setQuery(e.target.value); setCursor(0); }}
             placeholder="Search sections and actions…"
             aria-label="Search"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="palette-results"
+            aria-activedescendant={results[cursor] ? `palette-${results[cursor].id}` : undefined}
             className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-soft"
           />
           <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-soft">Esc</kbd>
         </div>
-        <div className="max-h-[50vh] overflow-y-auto p-2">
+        <div ref={listRef} id="palette-results" role="listbox" aria-label="Sections and actions" className="max-h-[50vh] overflow-y-auto p-2">
           {results.length === 0 && <p className="px-3 py-6 text-center text-sm text-soft">No results for "{query}".</p>}
           {results.map((a, i) => {
             const Icon = a.icon;
             const header = a.group !== lastGroup ? a.group : null;
             lastGroup = a.group;
             return (
-              <div key={a.id}>
+              <div key={a.id} role="presentation">
                 {header && <p className="px-3 pb-1 pt-2 text-xs text-soft">{header}</p>}
                 <button
+                  id={`palette-${a.id}`}
+                  role="option"
+                  aria-selected={i === cursor}
+                  tabIndex={-1}
+                  data-current={i === cursor}
                   onMouseMove={() => setCursor(i)}
                   onClick={() => run(a)}
                   className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm ${i === cursor ? "bg-chip" : ""}`}

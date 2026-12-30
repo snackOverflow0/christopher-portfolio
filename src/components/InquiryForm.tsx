@@ -94,12 +94,12 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
       <form onSubmit={submit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="iq-name" className={label}>Name{req}</label>
-          <input id="iq-name" className="gh-input" placeholder="Your name" autoComplete="name" value={v.name} onChange={set("name")} {...invalid("name")} />
+          <input id="iq-name" required className="gh-input" placeholder="Your name" autoComplete="name" value={v.name} onChange={set("name")} {...invalid("name")} />
           {err("name")}
         </div>
         <div>
           <label htmlFor="iq-email" className={label}>Email{req}</label>
-          <input id="iq-email" type="email" className="gh-input" placeholder="you@company.com" autoComplete="email" value={v.email} onChange={set("email")} {...invalid("email")} />
+          <input id="iq-email" required type="email" className="gh-input" placeholder="you@company.com" autoComplete="email" value={v.email} onChange={set("email")} {...invalid("email")} />
           {err("email")}
         </div>
         <div>
@@ -132,7 +132,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
               ))}
             </div>
           </div>
-          <select id="iq-budget" required className={select} style={chevron} value={v.budget} onChange={set("budget")}>
+          <select id="iq-budget" className={`${select} ${v.budget ? "" : "text-muted"}`} style={chevron} value={v.budget} onChange={set("budget")}>
             <option value="">Select one (optional)</option>
             {BUDGETS[currency].map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
@@ -145,6 +145,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
           <label htmlFor="iq-details" className={label}>Details{req}</label>
           <textarea
             id="iq-details"
+            required
             className="gh-input min-h-36 resize-y"
             placeholder="What do you need, who is it for, and what would a good result look like?"
             value={v.details}

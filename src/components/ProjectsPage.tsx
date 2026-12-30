@@ -38,7 +38,7 @@ function Card({ p }: { p: Project }) {
         <p className="mt-1 text-sm text-muted">{p.summary}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-xs text-muted">
           <div className="flex items-center gap-2">
-            {p.stack.slice(0, 5).map((Icon, i) => <Icon key={i} className="size-4" />)}
+            {p.stack.slice(0, 5).map((Icon, i) => <Icon key={i} className="size-4" aria-hidden="true" />)}
             {p.stack.length === 0 && <span>{p.role}</span>}
           </div>
           <div className="flex items-center gap-3">
@@ -60,6 +60,11 @@ export default function ProjectsPage() {
     const f = new URLSearchParams(window.location.search).get("filter");
     return f === "client" || f === "personal" ? f : "all";
   });
+  // Keep the choice in the address, so Back from a project (or a shared link) shows the same list.
+  const choose = (f: Filter) => {
+    setFilter(f);
+    window.history.replaceState(window.history.state, "", f === "all" ? "/projects" : `/projects?filter=${f}`);
+  };
   const list = filter === "all" ? projects : projects.filter((p) => p.kind === filter);
   const clients = projects.filter((p) => p.kind === "client").length;
 
@@ -72,16 +77,16 @@ export default function ProjectsPage() {
       />
 
       <div className="flex items-center border-b border-line pb-4">
-        <div className="inline-flex rounded-md border border-line bg-subtle p-0.5" role="tablist" aria-label="Filter projects">
+        <div className="inline-flex rounded-md border border-line bg-subtle p-0.5" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => {
             const n = f.id === "all" ? projects.length : projects.filter((p) => p.kind === f.id).length;
             const on = filter === f.id;
             return (
               <button
                 key={f.id}
-                role="tab"
-                aria-selected={on}
-                onClick={() => setFilter(f.id)}
+                type="button"
+                aria-pressed={on}
+                onClick={() => choose(f.id)}
                 className={`flex items-center gap-1.5 rounded-[5px] px-3 py-1 text-sm ${on ? "border border-line bg-bg font-semibold shadow-sm" : "border border-transparent text-muted hover:text-fg"}`}
               >
                 {f.label} <span className="counter">{n}</span>

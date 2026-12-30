@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:crm": "node --test scripts/crm/crm.test.mjs",
+    "test:chat": "node --test scripts/chat/answers.test.mjs",
     "images": "node scripts/images/build-sizes.mjs"
   },
   "dependencies": {

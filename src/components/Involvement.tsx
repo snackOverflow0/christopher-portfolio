@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useState, type MouseEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Section from "./Section";
 import { involvement } from "../data/portfolio";
+import Lightbox from "./Lightbox";
 import Picture from "./Picture";
+import type { Shot } from "../types";
 
 // The Community page (/community): hackathons, pitches and events in Marwie's row style. A row
 // opens to show the details, photos and certificate; all event photos follow in a gallery.
@@ -12,17 +13,16 @@ import Picture from "./Picture";
 
 export default function Involvement() {
   const [open, setOpen] = useState<string | null>(() => (involvement[0] ? involvement[0].title + involvement[0].date : null));
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
-
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && setLightbox(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox]);
+  const [viewer, setViewer] = useState<{ shots: Shot[]; index: number } | null>(null);
+  // Safari doesn't focus a clicked button, so focus it for the viewer to return to.
+  const view = (shots: Shot[], index: number) => (ev: MouseEvent<HTMLButtonElement>) => {
+    ev.currentTarget.focus();
+    setViewer({ shots, index });
+  };
 
   if (involvement.length === 0) return null;
   const photos = involvement.flatMap((e) => e.photos);
+  const gallery = photos.map((ph) => ({ src: ph.src, caption: ph.alt }));
   const kinds = Array.from(new Set(involvement.map((e) => e.category.toLowerCase())));
 
   return (
@@ -36,6 +36,8 @@ export default function Involvement() {
       {involvement.map((e) => {
         const key = e.title + e.date;
         const isOpen = open === key;
+        const certificate = e.certificateImage ? [{ src: e.certificateImage, caption: `${e.certificateLabel ?? "Certificate"}, ${e.title}` }] : [];
+        const shots = [...certificate, ...e.photos.map((ph) => ({ src: ph.src, caption: ph.alt }))];
         const thumb = e.photos[0]?.src ?? e.certificateImage;
         return (
           <div key={key} className="border-b border-line last:border-0">
@@ -66,12 +68,12 @@ export default function Involvement() {
                 {(e.photos.length > 0 || e.certificateImage) && (
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     {e.certificateImage && (
-                      <button type="button" onClick={() => setLightbox({ src: e.certificateImage!, alt: `${e.certificateLabel ?? "Certificate"} — ${e.title}` })} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View certificate">
+                      <button type="button" onClick={view(shots, 0)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View certificate">
                         <Picture src={e.certificateImage} sizes="400px" alt="" loading="lazy" className="h-full w-full object-cover" />
                       </button>
                     )}
-                    {e.photos.map((ph) => (
-                      <button key={ph.src} type="button" onClick={() => setLightbox(ph)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label="View photo">
+                    {e.photos.map((ph, i) => (
+                      <button key={ph.src} type="button" onClick={view(shots, certificate.length + i)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label={`Open ${ph.alt}`}>
                         <Picture src={ph.src} alt={ph.alt} sizes="300px" loading="lazy" className="h-full w-full object-cover transition hover:scale-105" />
                       </button>
                     ))}
@@ -83,26 +85,21 @@ export default function Involvement() {
           </div>
         );
       })}
-
-      {lightbox && createPortal(
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4" onClick={() => setLightbox(null)}>
-          <button type="button" aria-label="Close" className="absolute right-4 top-4 text-2xl text-white" onClick={() => setLightbox(null)}>×</button>
-          <img src={lightbox.src} alt={lightbox.alt} className="max-h-[90vh] max-w-full rounded-md object-contain" onClick={(ev) => ev.stopPropagation()} />
-        </div>,
-        document.body
-      )}
     </Section>
 
     {photos.length > 0 && (
       <Section title="Photos" count={photos.length}>
         <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-3">
-          {photos.map((ph) => (
-            <button key={ph.src} type="button" onClick={() => setLightbox(ph)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label={ph.alt}>
+          {photos.map((ph, i) => (
+            <button key={ph.src} type="button" onClick={view(gallery, i)} className="aspect-[4/3] overflow-hidden rounded-md border border-line" aria-label={`Open ${ph.alt}`}>
               <Picture src={ph.src} alt={ph.alt} sizes="400px" loading="lazy" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
             </button>
           ))}
         </div>
       </Section>
+    )}
+    {viewer && (
+      <Lightbox shots={viewer.shots} index={viewer.index} onClose={() => setViewer(null)} onMove={(index) => setViewer({ ...viewer, index })} />
     )}
     </div>
   );
