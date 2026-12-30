@@ -163,7 +163,7 @@ export default function ChatWidget() {
           aria-label="Support chat"
           className="chat-in fixed inset-x-0 bottom-0 z-[70] flex h-[min(640px,88dvh)] flex-col overflow-hidden rounded-t-xl border border-line bg-bg shadow-[var(--overlay-shadow)] sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[390px] sm:rounded-md"
         >
-          <header className="flex items-center gap-3 border-b border-line bg-subtle px-4 py-3">
+          <div className="flex items-center gap-3 border-b border-line bg-subtle px-4 py-3">
             <div className="relative">
               <Picture src={profile.avatar} alt="" sizes="40px" className="size-10 rounded-full object-cover" />
               <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[var(--bg)] bg-success" />
@@ -176,7 +176,7 @@ export default function ChatWidget() {
             </div>
             <button onClick={reset} aria-label="Start over" title="Start over" className="rounded-full p-2 text-soft transition hover:bg-neutral-muted hover:text-fg"><RotateCcw className="size-4" /></button>
             <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-2 text-soft transition hover:bg-neutral-muted hover:text-fg"><X className="size-4" /></button>
-          </header>
+          </div>
 
           <div ref={listRef} className="thin-scroll flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {messages.map((m) =>
