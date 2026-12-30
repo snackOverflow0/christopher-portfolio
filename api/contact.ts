@@ -25,6 +25,8 @@ const json = (status: number, data: object) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
 const clean = (s: unknown, max: number) => String(s ?? "").replace(/\r/g, "").trim().slice(0, max);
+// Names and subjects go into the email's subject line, which can't hold line breaks.
+const oneLine = (s: unknown, max: number) => clean(String(s ?? "").replace(/\s+/g, " "), max);
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 
 export default async function handler(req: Request): Promise<Response> {
@@ -38,7 +40,7 @@ export default async function handler(req: Request): Promise<Response> {
   // Honeypot: a hidden field real visitors never fill in. Pretend it worked so bots don't retry.
   if (clean(b.website, 200)) return json(200, { ok: true });
 
-  const name = clean(b.name, 120);
+  const name = oneLine(b.name, 120);
   const email = clean(b.email, 200);
   const message = clean(b.message, 5000);
   const lines = Array.isArray(b.lines) ? b.lines.map((l) => clean(l, 300)).filter(Boolean).slice(0, 12) : [];
@@ -48,7 +50,7 @@ export default async function handler(req: Request): Promise<Response> {
   if (limited(ip)) return json(429, { error: "Too many messages. Please try again later or email me directly." });
 
   const kind = b.kind === "inquiry" ? "Project inquiry" : "Portfolio message";
-  const subject = clean(b.subject, 160) || `${kind} from ${name}`;
+  const subject = oneLine(b.subject, 160) || `${kind} from ${name}`;
   const text = [...lines, ...(lines.length ? [""] : []), message, "", `— ${name} <${email}>`].join("\n");
   const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.55;color:#1f2328">
 <p style="margin:0 0 12px;color:#59636e;font-size:13px">${escape(kind)} from your portfolio</p>
@@ -67,7 +69,7 @@ ${lines.length ? `<table style="border-collapse:collapse;margin:0 0 14px">${line
       text,
       html,
     }),
-  });
-  if (!res.ok) return json(502, { error: "The message couldn't be sent right now." });
+  }).catch(() => null); // Resend can't be reached
+  if (!res?.ok) return json(502, { error: "The message couldn't be sent right now." });
   return json(200, { ok: true });
 }

@@ -55,6 +55,9 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 ## Chat answers
 `npm run test:chat` checks the built-in replies in `src/components/chat/answers.ts`, which the chat uses when the AI is unavailable.
 
+## Contact form
+`npm run test:contact` checks `api/contact.ts` without sending any email. It needs Node 22.18 or newer.
+
 ## Environment variables (Vercel → Settings → Environment Variables)
 | Name | Needed for | Notes |
 |---|---|---|
