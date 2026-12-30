@@ -3,7 +3,7 @@ import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "vite";
 
-const vite = await createServer({ server: { middlewareMode: true, ws: false, watch: null }, appType: "custom", logLevel: "error" });
+const vite = await createServer({ server: { middlewareMode: true, ws: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true }, logLevel: "error" });
 const { builtInAnswer, QUICK_PROMPTS } = await vite.ssrLoadModule("/src/components/chat/answers.ts");
 after(() => vite.close());
 
