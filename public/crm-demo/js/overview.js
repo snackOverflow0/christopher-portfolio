@@ -13,7 +13,7 @@ export function overview() {
   const contacted = leads.filter((x) => x.status !== 'To contact').length;
   const dated = leads.filter((x) => x.next >= today() && x.next <= plus(14)).sort(byDue);
   const late = lateCount(), fresh = foundThisWeek(), next = ready()[0], shown = groupLeads(), list = days();
-  $('#view').innerHTML = `<div class="cols"><div class="col"><div class="stats">
+  $('#view').innerHTML = `<h1 class="sr">Overview</h1><div class="cols"><div class="col"><div class="stats">
     ${stat('Leads', fresh ? `+${fresh}` : '', false, leads.length, fresh ? 'new ones from the last 7 days' : 'open right now')}
     ${stat('Contacted', leads.length ? `${Math.round((contacted / leads.length) * 100)}%` : '', false, contacted, `${leads.length - contacted} still to contact`)}
     ${stat('Follow-ups', late ? `${late} late` : '', true, dated.length, dated[0] ? `in 14 days, next on ${due(dated[0])}` : 'in the next 14 days')}</div>
