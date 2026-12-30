@@ -46,9 +46,9 @@ export default function GitHubActivity() {
     <Section id="github" title="GitHub" action={{ label, href: `https://github.com/${profile.githubUser}` }}>
       {/* Contribution calendar */}
       <div className="pt-4">
-        <div ref={calendar} className="thin-scroll overflow-x-auto pb-1">
+        <div ref={calendar} tabIndex={0} role="region" aria-label="Contribution calendar" className="thin-scroll overflow-x-auto pb-1">
           {days.length ? (
-            <div className="grid w-max grid-flow-col grid-rows-7 gap-[3px]">
+            <div role="img" aria-label={label} className="grid w-max grid-flow-col grid-rows-7 gap-[3px]">
               {Array.from({ length: padding }).map((_, i) => <span key={"p" + i} className="size-[9px]" />)}
               {days.map((d) => (
                 <span
