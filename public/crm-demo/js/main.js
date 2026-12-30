@@ -36,7 +36,7 @@ function draw() {
   keepFocus(() => { places(); views[view](); });
 }
 
-const TINT = ['#2f9be0', '#12a875', '#d9763f', '#cf4aa8'];
+const TINT = ['#1b70ad', '#0b7a55', '#b0521d', '#b33a90'];
 function places() {
   const list = provinces();
   const letters = (p) => (p.includes(' ') ? p.split(' ').map((w) => w[0]).join('') : p.slice(0, 2));
