@@ -29,6 +29,14 @@ test('filters narrow the wall', () => {
   assert.ok(search({ type: 'Vet clinic' }).every((x) => x.type === 'Vet clinic'));
 });
 
+test('a lead that said no is never due', () => {
+  search();
+  const lead = state.leads.find((x) => x.next && x.next <= plus(7));
+  state.filter = 'due';
+  assert.ok(matches(lead));
+  assert.ok(!matches({ ...lead, status: 'Not interested' }));
+});
+
 test('a high priority draft comes first', () => {
   search();
   assert.equal(nextUp().name, 'Paper Lantern Grill');

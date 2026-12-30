@@ -42,7 +42,7 @@ export function matches(x) {
     if (!text.includes(q) && !phone) return false;
   }
   if (state.type && x.type !== state.type) return false;
-  if (state.filter === 'due') return Boolean(x.next) && x.next <= plus(7);
+  if (state.filter === 'due') return Boolean(x.next) && x.next <= plus(7) && x.status !== 'Not interested';
   if (state.filter === 'phone') return !x.email && isOpen(x);
   return state.filter === 'all' || x.prov === state.filter;
 }
