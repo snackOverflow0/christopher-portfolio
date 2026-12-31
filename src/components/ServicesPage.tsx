@@ -6,6 +6,7 @@ import Process from "./Process";
 import LocalUses from "./LocalUses";
 import { services, faqs, projects, profile } from "../data/portfolio";
 import type { Service } from "../types";
+import { scrollStyle } from "../lib/scroll";
 import { linkTo } from "../router";
 import InquiryForm from "./InquiryForm";
 
@@ -28,7 +29,7 @@ export default function ServicesPage() {
     window.setTimeout(() => {
       const form = document.getElementById("inquiry");
       form?.focus({ preventScroll: true }); // so Tab continues inside the form
-      form?.scrollIntoView({ behavior: "smooth", block: "start" });
+      form?.scrollIntoView({ behavior: scrollStyle(), block: "start" });
     }, 30);
   };
 

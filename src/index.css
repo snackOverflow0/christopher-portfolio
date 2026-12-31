@@ -172,3 +172,8 @@ textarea:focus-visible, input:focus-visible { outline: none; }
 /* Support chat panel opening */
 @keyframes chat-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 .chat-in { animation: chat-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom right; }
+
+/* Visitors who ask their device for less motion get pop-ups and menus without the movement. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

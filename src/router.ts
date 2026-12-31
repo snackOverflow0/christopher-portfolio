@@ -1,3 +1,4 @@
+import { scrollStyle } from "./lib/scroll";
 import { useEffect, useState, type MouseEvent } from "react";
 
 // Tiny router: the home page lives at "/", "More about me" at "/about" and each project at
@@ -42,8 +43,8 @@ export function goToSection(target: string) {
   const hash = i >= 0 ? target.slice(i) : "";
   const scroll = () => {
     const el = hash && document.querySelector(hash);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    if (el) el.scrollIntoView({ behavior: scrollStyle(), block: "start" });
+    else window.scrollTo({ top: 0, behavior: scrollStyle() });
   };
   if (window.location.pathname === page) return scroll();
   navigate(page + hash);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUp, MessageCircle, RotateCcw, Sparkles, X } from "lucide-react";
 import { profile } from "../../data/portfolio";
+import { scrollStyle } from "../../lib/scroll";
 import { isInternal, linkTo } from "../../router";
 import { builtInAnswer, QUICK_PROMPTS } from "./answers";
 import Picture from "../Picture";
@@ -70,7 +71,7 @@ export default function ChatWidget() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => { try { sessionStorage.setItem(STORE, JSON.stringify(messages.slice(-30))); } catch { /* ignore */ } }, [messages]);
-  useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }); }, [messages, busy, open]);
+  useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: scrollStyle() }); }, [messages, busy, open]);
   useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 150); }, [open]);
 
   // A small "Ask me anything" hint after a few seconds, once per visit.
