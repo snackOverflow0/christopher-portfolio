@@ -1,6 +1,7 @@
 // Checks the chat's built-in answers, used when the AI is unavailable: npm run test:chat
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createServer } from "vite";
 
 const vite = await createServer({ server: { middlewareMode: true, ws: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true }, logLevel: "error" });
@@ -34,4 +35,8 @@ test("clients' common questions get their own answer", () => {
   assert.match(builtInAnswer("How much will it cost?"), /written scope with an estimate/);
   assert.match(builtInAnswer("What happens after launch?"), /available for fixes/);
   assert.match(builtInAnswer("Will the website be mine?"), /hands over the code/);
+});
+
+test("the AI assistant knows the site's current facts", () => {
+  execFileSync(process.execPath, ["scripts/chat/build-knowledge.mjs", "--check"], { stdio: "pipe" });
 });

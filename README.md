@@ -53,7 +53,7 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 - `npm run test:crm` checks the search, filters, CSV export and demo data.
 
 ## Chat answers
-`npm run test:chat` checks the built-in replies in `src/components/chat/answers.ts`, which the chat uses when the AI is unavailable.
+`npm run test:chat` checks the built-in replies in `src/components/chat/answers.ts`, which the chat uses when the AI is unavailable. It also fails when `portfolio.ts` has changed and `node scripts/chat/build-knowledge.mjs` hasn't been run since.
 
 ## Contact form
 `npm run test:contact` checks `api/contact.ts` without sending any email. It needs Node 22.18 or newer.
