@@ -21,11 +21,15 @@ function exampleLink(ref: string) {
 }
 
 export default function ServicesPage() {
-  // Picking "Inquire" on a service pre-selects it in the form; the key remounts the form.
+  // Picking "Inquire" on a service pre-selects it in the form and keeps anything already typed.
   const [help, setHelp] = useState({ value: "", n: 0 });
   const inquire = (value = "") => {
     setHelp((h) => ({ value, n: h.n + 1 }));
-    window.setTimeout(() => document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+    window.setTimeout(() => {
+      const form = document.getElementById("inquiry");
+      form?.focus({ preventScroll: true }); // so Tab continues inside the form
+      form?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 30);
   };
 
   return (
@@ -95,7 +99,7 @@ export default function ServicesPage() {
         ))}
       </Section>
 
-      <InquiryForm key={help.n} initialHelp={help.value} />
+      <InquiryForm pick={help} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRight, Check, Loader2, MessageSquareText } from "lucide-react";
 import { profile, services } from "../data/portfolio";
@@ -31,13 +31,22 @@ function localCurrency(): Currency {
 type Field = "name" | "email" | "company" | "help" | "budget" | "timeline" | "details";
 const empty: Record<Field, string> = { name: "", email: "", company: "", help: "", budget: "", timeline: "", details: "" };
 
-export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string }) {
-  const [v, setV] = useState({ ...empty, help: initialHelp });
+export default function InquiryForm({ pick }: { pick: { value: string; n: number } }) {
+  const [v, setV] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [sent, setSent] = useState<"" | "sending" | "sent" | "mailto">("");
   const [failure, setFailure] = useState("");
   const [trap, setTrap] = useState("");
   const [currency, setCurrency] = useState<Currency>(localCurrency);
+
+  // A service picked on the page fills in "help" only; n changes with each press, even on the same service.
+  useEffect(() => {
+    if (!pick.n) return;
+    setSent((s) => (s === "sending" ? s : ""));
+    if (!pick.value) return;
+    setV((x) => ({ ...x, help: pick.value }));
+    setErrors((er) => ({ ...er, help: undefined }));
+  }, [pick]);
 
   const set = (f: Field) => (e: { target: { value: string } }) => {
     setV((x) => ({ ...x, [f]: e.target.value }));
@@ -65,7 +74,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
     const r = await sendMessage({ kind: "inquiry", name: v.name.trim(), email: v.email.trim(), subject: `Project inquiry: ${v.help} — ${v.name.trim()}`, lines, message: v.details.trim(), website: trap });
     if (r.status === "error") { setSent(""); setFailure(r.error); return; }
     setSent(r.status);
-    if (r.status === "sent") setV({ ...empty, help: initialHelp });
+    if (r.status === "sent") setV(empty);
   };
 
   const label = "mb-1.5 flex h-5 items-center text-xs font-semibold uppercase tracking-wide text-muted";
@@ -79,7 +88,7 @@ export default function InquiryForm({ initialHelp = "" }: { initialHelp?: string
   };
 
   return (
-    <section id="inquiry" className="scroll-mt-20 rounded-xl border border-line bg-subtle p-5 sm:p-7">
+    <section id="inquiry" tabIndex={-1} aria-label="Project inquiry" className="outline-none scroll-mt-20 rounded-xl border border-line bg-subtle p-5 sm:p-7">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Inquiry</p>
