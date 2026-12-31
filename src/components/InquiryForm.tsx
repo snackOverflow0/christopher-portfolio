@@ -126,13 +126,12 @@ export default function InquiryForm({ pick }: { pick: { value: string; n: number
         <div>
           <div className="mb-1.5 flex h-5 items-center justify-between gap-2">
             <label htmlFor="iq-budget" className={`${label} !mb-0`}>Budget range</label>
-            <div className="inline-flex rounded-md border border-line bg-bg p-px text-[11px]" role="radiogroup" aria-label="Currency">
+            <div className="inline-flex rounded-md border border-line bg-bg p-px text-[11px]" role="group" aria-label="Currency">
               {(Object.keys(BUDGETS) as Currency[]).map((c) => (
                 <button
                   key={c}
                   type="button"
-                  role="radio"
-                  aria-checked={currency === c}
+                  aria-pressed={currency === c}
                   onClick={() => { setCurrency(c); setV((x) => ({ ...x, budget: "" })); }}
                   className={`rounded-[5px] px-1.5 font-semibold leading-4 ${currency === c ? "bg-neutral-muted text-fg" : "text-muted hover:text-fg"}`}
                 >
