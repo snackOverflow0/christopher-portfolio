@@ -9,6 +9,7 @@ React 19 + TypeScript + Vite + Tailwind CSS v4. Marwie Ang's layout (floating si
     npm run dev        # http://localhost:5173
     npm run build      # type-check + production build into dist/
     npm run typecheck  # type-check only
+    npm test           # all checks (Node 22.18 or newer)
 
 The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with plain `npm run dev` the chat answers from its built-in replies and the forms open your email app.
 
