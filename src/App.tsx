@@ -25,7 +25,7 @@ import LocalUses from "./components/LocalUses";
 import ContactBox from "./components/ContactBox";
 import Process from "./components/Process";
 import NotFoundPage from "./components/NotFoundPage";
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { goToSection, usePath } from "./router";
 
 // Marwie Ang's layout in GitHub's colors and fonts: floating sidebar on the left, one centered
@@ -53,6 +53,15 @@ export default function App() {
   const notFound = !slug && !Inner && page !== "/";
   const inner = Inner ? <Inner /> : notFound ? <NotFoundPage /> : null;
   const [collapsed, setCollapsed] = useState(false);
+
+  // After moving to another page, start keyboard and screen reader users at its top, as a full page
+  // load would. Otherwise focus stays on the old link, or is lost when that link disappears.
+  const shown = useRef(path);
+  useEffect(() => {
+    if (shown.current === path) return;
+    shown.current = path;
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }, [path]);
 
   // On a project page, section links like "#stack" (sidebar, footer) go back home first.
   useEffect(() => {
