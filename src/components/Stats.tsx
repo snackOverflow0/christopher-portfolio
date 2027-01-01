@@ -4,8 +4,10 @@ import { isInternal, linkTo } from "../router";
 import CountUp from "./CountUp";
 
 // Three numbers with small arrows, shown to employers on the /hire page.
+// The list gives a start year without a month, so the first calendar year doesn't count as a full one.
+// Otherwise the number would jump every January 1, before the year is up.
 const startYear = parseInt(education[0]?.date ?? "", 10);
-const years = Number.isFinite(startYear) ? Math.max(1, new Date().getFullYear() - startYear) : 0;
+const years = Number.isFinite(startYear) ? Math.max(1, new Date().getFullYear() - startYear - 1) : 0;
 
 const stats = [
   { value: String(githubStats.publicRepos), label: "GitHub repos", href: `https://github.com/${profile.githubUser}?tab=repositories` },

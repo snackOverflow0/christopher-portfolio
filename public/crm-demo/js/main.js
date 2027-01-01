@@ -13,6 +13,7 @@ import { watchPanel, closePanel } from './dialog.js';
 import { onChange } from './update.js';
 import { matches, isLate, ready, provinces } from './leads.js';
 import { days } from './chart.js';
+import { keepFocus } from './focus.js';
 import { shortcuts } from './shortcuts.js';
 import { exportCsv } from './export.js';
 import { icon } from './icons.js';
@@ -32,11 +33,10 @@ function draw() {
   const late = state.leads.filter(isLate).length;
   $('#late').innerHTML = `${icon('bell', 17)}${late ? `<em>${late}</em>` : ''}`;
   $('#late').setAttribute('aria-label', late ? `${late} late follow-ups` : 'No late follow-ups');
-  places();
-  views[view]();
+  keepFocus(() => { places(); views[view](); });
 }
 
-const TINT = ['#2f9be0', '#12a875', '#d9763f', '#cf4aa8'];
+const TINT = ['#1b70ad', '#0b7a55', '#b0521d', '#b33a90'];
 function places() {
   const list = provinces();
   const letters = (p) => (p.includes(' ') ? p.split(' ').map((w) => w[0]).join('') : p.slice(0, 2));

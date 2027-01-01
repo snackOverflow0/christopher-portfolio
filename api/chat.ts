@@ -237,12 +237,13 @@ export default async function handler(req: Request): Promise<Response> {
         headers: { "content-type": "application/json", authorization: `Bearer ${geminiKey}` },
         // The limit also covers the model's own thinking, so it is higher than the reply needs.
         body: JSON.stringify({ model: GEMINI_MODEL, max_tokens: 1500, reasoning_effort: "low", messages: [{ role: "system", content: SYSTEM }, ...messages], stream: true }),
-      })
+      }).catch(() => null)
     : await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": claudeKey as string, "anthropic-version": "2023-06-01" },
         body: JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 450, temperature: 0.3, system: SYSTEM, messages, stream: true }),
-      });
+      }).catch(() => null);
+  if (!upstream) return bad(502, "upstream_unreachable");
   if (!upstream.ok || !upstream.body) return bad(502, `upstream_${upstream.status}`);
 
   const decoder = new TextDecoder();

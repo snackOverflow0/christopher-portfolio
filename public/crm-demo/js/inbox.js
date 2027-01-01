@@ -17,7 +17,7 @@ export function inbox() {
   $('#view').innerHTML = `<div class="inbox ${state.open ? 'open' : ''}"><section class="pane talkpane" id="talk"></section><section class="pane listpane"><div class="ph"><div><h1 style="font-size:16px">Messages</h1></div><select class="pick" id="show" aria-label="Which messages">${Object.entries(SHOW).map(([key, [text]]) => `<option value="${key}"${key === state.channel ? ' selected' : ''}>${text}</option>`).join('')}</select></div>
     <ul class="rows">${list.map((l) => `<li><button type="button" data-write="${esc(l.id)}"${l === x ? ' aria-current="true"' : ''}>${avatar(l)}<span class="g"><b class="cut">${esc(l.short)}</b><span class="small mute cut" style="display:block">${ready().includes(l) ? 'Email ready to check' : esc(l.step || l.status)}</span></span><span class="e">${l.next ? esc(due(l)) : ''}${ready().includes(l) ? '<i title="Ready"></i>' : ''}</span></button></li>`).join('') || '<li class="mute" style="padding:16px 8px">Nothing here right now.</li>'}</ul></section></div>`;
   $('.rows').scrollTop = scroll;
-  $('#show').onchange = (e) => { state.channel = e.target.value; state.open = ''; inbox(); };
+  $('#show').onchange = (e) => { state.channel = e.target.value; state.open = ''; inbox(); $('#show').focus(); };
   if (x) talk(x);
   else $('#talk').innerHTML = '<p class="mute" style="padding:24px">Pick someone to write to.</p>';
 }

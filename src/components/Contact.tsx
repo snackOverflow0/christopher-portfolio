@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { Check, Loader2, Send } from "lucide-react";
 import { profile } from "../data/portfolio";
@@ -8,10 +8,14 @@ import { sendMessage } from "../lib/sendMessage";
 type Field = "first" | "last" | "email" | "message";
 const empty: Record<Field, string> = { first: "", last: "", email: "", message: "" };
 
+// What the visitor has typed, kept while the pop-up is closed so a stray click or Escape loses nothing.
+let draft = empty;
+
 // Contact form like Marwie's, shown in the Contact pop-up (ContactModal). Send goes through /api/contact
 // (Resend); when that isn't set up it opens the visitor's email app with the message filled in instead.
 export default function Contact() {
-  const [values, setValues] = useState(empty);
+  const [values, setValues] = useState(draft);
+  useEffect(() => { draft = values; }, [values]);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "mailto">("idle");
   const [failure, setFailure] = useState("");

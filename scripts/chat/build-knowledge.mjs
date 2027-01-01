@@ -60,5 +60,10 @@ L.push("", "## Outside coding", d.hobbies.text, "Interests: " + d.hobbies.tags.j
 const kb = L.join("\n").replace(/`/g, "'").replace(/\$\{/g, "$ {");
 const api = readFileSync("api/chat.ts", "utf8");
 const next = api.replace(/(\/\/ KNOWLEDGE:START\n)[\s\S]*?(\n\/\/ KNOWLEDGE:END)/, `$1const KNOWLEDGE = \`${kb}\`;$2`);
-writeFileSync("api/chat.ts", next);
-console.log(`knowledge: ${kb.length} chars`);
+// With --check, only report whether api/chat.ts is up to date.
+if (process.argv.includes("--check")) {
+  if (next !== api) throw new Error("api/chat.ts is out of date. Run: node scripts/chat/build-knowledge.mjs");
+} else {
+  writeFileSync("api/chat.ts", next);
+  console.log(`knowledge: ${kb.length} chars`);
+}

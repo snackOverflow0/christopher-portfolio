@@ -9,6 +9,7 @@ React 19 + TypeScript + Vite + Tailwind CSS v4. Marwie Ang's layout (floating si
     npm run dev        # http://localhost:5173
     npm run build      # type-check + production build into dist/
     npm run typecheck  # type-check only
+    npm test           # all checks (Node 22.18 or newer)
 
 The `/api` functions run on Vercel. Locally, use `vercel dev` to try them; with plain `npm run dev` the chat answers from its built-in replies and the forms open your email app.
 
@@ -53,7 +54,10 @@ Plain JavaScript modules served as they are at `/crm-demo/`, with no build step.
 - `npm run test:crm` checks the search, filters, CSV export and demo data.
 
 ## Chat answers
-`npm run test:chat` checks the built-in replies in `src/components/chat/answers.ts`, which the chat uses when the AI is unavailable.
+`npm run test:chat` checks the built-in replies in `src/components/chat/answers.ts`, which the chat uses when the AI is unavailable, and `api/chat.ts` without calling an AI service. It also fails when `portfolio.ts` has changed and `node scripts/chat/build-knowledge.mjs` hasn't been run since.
+
+## Contact form
+`npm run test:contact` checks `api/contact.ts` without sending any email. It needs Node 22.18 or newer.
 
 ## Environment variables (Vercel → Settings → Environment Variables)
 | Name | Needed for | Notes |

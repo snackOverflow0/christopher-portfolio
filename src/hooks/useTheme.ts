@@ -34,7 +34,8 @@ export default function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", META[theme]);
+    // index.html has one tag for light systems and one for dark; a locked theme needs both to match.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", META[theme]));
   }, [theme]);
 
   const setMode = (next: ThemeMode) => {
